@@ -87,9 +87,9 @@ Deployed at https://somasawa.vercel.app as the Vercel project `somasawa`, connec
 4. `npx vercel --prod`.
 5. In Firebase console, Authentication, Settings, Authorized domains, add the Vercel domain (and any custom domain). Sign-in fails on a domain that is not listed.
 
-## Node version
+## A pinned dependency
 
-`package.json` pins Node 24. The Firebase Admin SDK depends on a package that older Node versions cannot load ("ERR_REQUIRE_ESM" in the server log), so the admin server fails on Node 20.
+`package.json` has `"overrides": {"jwks-rsa": "3.2.0"}`. The Firebase Admin SDK's newer copy of that package loads an ES-module-only library with `require()`, which fails on Vercel ("ERR_REQUIRE_ESM" in the runtime log) and takes the whole admin server down. Remove the override only after checking `/api/admin` on a preview deployment.
 
 ## Known gaps
 
