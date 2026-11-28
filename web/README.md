@@ -4,8 +4,11 @@ One site with two parts:
 
 | Address | What | Who |
 | --- | --- | --- |
-| `/app` (and `/`) | The SomaSawa app in a browser: the same app as on the phones, built from `../new_app` | Every educator |
-| `/admin` | Admin dashboard (this Next.js project) | People with admin access |
+| `/` | Sign-in page, laid out for a computer screen | Everyone |
+| `/app` | The SomaSawa app in a browser: the same app as on the phones, built from `../new_app`. On a wide window it uses a sidebar, a top bar with the account menu, and centred pages; on a narrow one it keeps the phone layout | Every educator |
+| `/admin` | Admin dashboard (this Next.js project), with its own sidebar and top bar | People with admin access |
+
+There is one sign-in page. A signed-out visitor to `/app` or `/admin` is sent to `/`, and after signing in goes to the app, or to `/admin` if that is where they were headed. An admin with no educator position goes straight to `/admin`. Admins switch between the two from the account menu (the avatar, top right).
 
 Both use the same Firebase project and the same sign-in. Signing in on one part signs you in on the other.
 
@@ -79,7 +82,7 @@ FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:909
 
 ## Deploying to Vercel
 
-Deployed at https://somasawa.vercel.app as the Vercel project `somasawa`, connected to the GitHub repository `skylurk/somasawa` with root directory `web`. Every push to `main` redeploys. To set it up again from scratch:
+Deployed at https://app.sawaafrica.org (also https://somasawa.vercel.app) as the Vercel project `somasawa`, connected to the GitHub repository `skylurk/somasawa` with root directory `web`. Every push to `main` redeploys. To set it up again from scratch:
 
 1. `npm run sync-app` so `public/app` holds the current app.
 2. `npx vercel` from this folder and sign in. `.vercelignore` keeps `secrets/` and `.env*` from being uploaded.

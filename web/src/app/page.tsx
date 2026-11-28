@@ -1,7 +1,152 @@
-import { redirect } from "next/navigation";
+"use client";
+// The site's front door: sign in, then on to the app. The app itself (the
+// same one educators have on their phones) lives at /app; admins reach the
+// admin dashboard from the account menu there, or directly at /admin.
+import { useEffect, useState } from "react";
+import {
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut,
+  type User,
+} from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import { loginEmailFor } from "@/lib/shared";
 
-// The site's front door is the app itself, the same one educators have on
-// their phones. The admin pages live under /admin.
-export default function Home() {
-  redirect("/app");
+const PROFILE =
+  "https://firestore.googleapis.com/v1/projects/somasawa/databases/(default)/documents/educators/";
+
+/** Where this person belongs, or why they cannot come in. */
+async function destination(user: User): Promise<{ go?: string; error?: string }> {
+  const token = await user.getIdTokenResult();
+  const admin = token.claims.admin === true;
+  const next = new URLSearchParams(window.location.search).get("next");
+  const res = await fetch(PROFILE + user.uid, {
+    headers: { Authorization: `Bearer ${token.token}` },
+  });
+  if (res.ok) {
+    const active = (await res.json()).fields?.active?.booleanValue !== false;
+    if (active) return { go: next === "/admin" && admin ? "/admin" : "/app" };
+    return {
+      error: "This account is inactive. Ask your program coordinator for help.",
+    };
+  }
+  // No educator profile: only an admin has somewhere to go.
+  if (admin) return { go: "/admin" };
+  return { error: "This account has no access yet. Ask an admin for help." };
+}
+
+export default function Login() {
+  const [ready, setReady] = useState(false);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(
+    () =>
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) return setReady(true);
+        try {
+          const d = await destination(user);
+          if (d.go) return window.location.replace(d.go);
+          await signOut(auth);
+          setError(d.error ?? "");
+        } catch {
+          setError("You need an internet connection to sign in.");
+        }
+        setBusy(false);
+        setReady(true);
+      }),
+    [],
+  );
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      // onAuthStateChanged above takes it from here.
+      await signInWithEmailAndPassword(auth, loginEmailFor(username), password);
+    } catch (err) {
+      const code = (err as { code?: string }).code ?? "";
+      setError(
+        code === "auth/network-request-failed"
+          ? "You need an internet connection to sign in."
+          : code === "auth/user-disabled"
+            ? "This account is inactive. Ask your program coordinator for help."
+            : "Username or password is incorrect.",
+      );
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="front">
+      <section className="front-brand">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="front-logo" src="/logo.png" alt="" width={96} />
+        <div>
+          <h1>SomaSawa</h1>
+          <p>
+            Lesson planning, attendance and student progress for Sawa Africa
+            educators.
+          </p>
+        </div>
+        <ul>
+          <li>Plan each week and each day</li>
+          <li>Record attendance and hours</li>
+          <li>Follow every student’s progress</li>
+        </ul>
+      </section>
+      <section className="front-form">
+        {!ready ? (
+          <p className="muted">Loading…</p>
+        ) : (
+          <form onSubmit={submit}>
+            <h2>Sign in</h2>
+            <p className="muted">Use your SomaSawa username or email.</p>
+            <label className="field">
+              <span>Username</span>
+              <input
+                type="text"
+                autoComplete="username"
+                autoCapitalize="none"
+                autoFocus
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                required
+              />
+            </label>
+            <label className="field">
+              <span>Password</span>
+              <input
+                type={show ? "text" : "password"}
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={show}
+                onChange={(e) => setShow(e.target.checked)}
+              />
+              Show password
+            </label>
+            {error && <p className="error">{error}</p>}
+            <button className="btn wide" disabled={busy}>
+              {busy ? "Signing in…" : "Sign in"}
+            </button>
+            <p className="muted small" style={{ marginTop: 16 }}>
+              Forgot your password? Ask your program coordinator or an admin to
+              reset it.
+            </p>
+          </form>
+        )}
+      </section>
+    </div>
+  );
 }

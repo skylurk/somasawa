@@ -27,6 +27,15 @@ class ViewModeScope extends InheritedWidget {
   bool updateShouldNotify(ViewModeScope old) => old.active != active;
 }
 
+/// True on screens wide enough for the desktop layout (a browser window on
+/// a computer): a sidebar instead of the bottom tabs, and pages laid out as a
+/// centred column under a banner instead of filling a phone screen.
+bool isWideLayout(BuildContext context) =>
+    MediaQuery.sizeOf(context).width >= 900;
+
+/// Widest a page's content grows on a desktop.
+const double desktopContentWidth = 760;
+
 class HeaderScaffold extends StatelessWidget {
   const HeaderScaffold({
     super.key,
@@ -77,6 +86,59 @@ class HeaderScaffold extends StatelessWidget {
             ?trailing,
           ],
         );
+
+    if (isWideLayout(context)) {
+      // Desktop: the header becomes a banner card and the page is a centred
+      // column on the light background.
+      final banner = Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          gradient: viewMode
+              ? null
+              : const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [AppColors.headerTop, AppColors.primary500],
+                ),
+          color: viewMode ? AppColors.viewMode : null,
+        ),
+        padding: EdgeInsets.fromLTRB(
+          header == null && canPop ? 8 : 24,
+          20,
+          24,
+          20,
+        ),
+        child: headerContent,
+      );
+      Widget column(List<Widget> children) => Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: desktopContentWidth),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: children,
+          ),
+        ),
+      );
+      return Scaffold(
+        backgroundColor: AppColors.neutral100,
+        body: SafeArea(
+          child: scrollable
+              ? SingleChildScrollView(
+                  padding: const EdgeInsets.all(24),
+                  child: column([banner, const SizedBox(height: 24), body]),
+                )
+              : Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+                  child: column([
+                    banner,
+                    const SizedBox(height: 16),
+                    Expanded(child: body),
+                  ]),
+                ),
+        ),
+      );
+    }
 
     final sheet = Container(
       width: double.infinity,

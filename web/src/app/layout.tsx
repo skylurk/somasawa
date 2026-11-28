@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SomaSawa admin",
-  description: "Manage SomaSawa schools, educators and access.",
+  title: "SomaSawa",
+  description: "Lesson planning, attendance and student progress for Sawa Africa educators.",
 };
 
 export default function RootLayout({

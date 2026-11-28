@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/theme/app_text_styles.dart';
 import '../../core/widgets/app_text_field.dart';
@@ -22,6 +24,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   String? _passwordError;
   String? _formError;
   bool _busy = false;
+
+  /// On the website the app lives under /app and the site has its own
+  /// sign-in page at the front door, laid out for a computer screen.
+  /// Signed-out visitors are sent there instead of seeing this phone form.
+  static final bool _siteHasLoginPage =
+      kIsWeb && Uri.base.path.startsWith('/app');
+
+  @override
+  void initState() {
+    super.initState();
+    if (_siteHasLoginPage) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => launchUrl(Uri.base.resolve('/'), webOnlyWindowName: '_self'),
+      );
+    }
+  }
 
   @override
   void dispose() {
@@ -72,7 +90,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   );
 
   @override
-  Widget build(BuildContext context) => HeaderScaffold(
+  Widget build(BuildContext context) => _siteHasLoginPage
+      ? const Scaffold(body: SizedBox.shrink())
+      : _form(context);
+
+  Widget _form(BuildContext context) => HeaderScaffold(
     title: 'Login',
     body: AutofillGroup(
       child: Column(

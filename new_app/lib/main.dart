@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/theme/app_theme.dart';
+import 'core/widgets/header_scaffold.dart';
 import 'data/doc_store.dart';
 import 'data/firebase_backend.dart';
 import 'data/local_repositories.dart';
@@ -100,9 +101,9 @@ class SomaSawaApp extends ConsumerWidget {
     debugShowCheckedModeBanner: false,
     theme: AppTheme.light(),
     routerConfig: ref.watch(routerProvider),
-    // In a browser the app keeps its phone shape, centred on the page,
-    // instead of stretching across a wide screen.
-    builder: (context, child) => kIsWeb
+    // A narrow browser window keeps the phone shape, centred. A wide one
+    // gets the desktop layout (see `isWideLayout`).
+    builder: (context, child) => kIsWeb && !isWideLayout(context)
         ? ColoredBox(
             color: const Color(0xFFE7ECEC),
             child: Center(

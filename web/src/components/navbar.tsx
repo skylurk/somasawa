@@ -5,12 +5,49 @@ import { useEffect, useRef, useState } from "react";
 import { useSession } from "./session";
 
 const adminLinks = [
-  { href: "/admin", label: "Dashboard" },
-  { href: "/admin/educators", label: "People" },
-  { href: "/admin/schools", label: "Schools" },
-  { href: "/admin/import", label: "Import" },
+  { href: "/admin", label: "Dashboard", icon: "M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z" },
+  { href: "/admin/educators", label: "People", icon: "M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z" },
+  { href: "/admin/schools", label: "Schools", icon: "M12 3 2 8v2h20V8zM4 11v7h3v-7zm6.5 0v7h3v-7zM17 11v7h3v-7zM2 20v2h20v-2z" },
+  { href: "/admin/import", label: "Import", icon: "M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z" },
 ];
+const isOn = (path: string, href: string) =>
+  href === "/admin" ? path === href : path.startsWith(href);
 
+function Icon({ d }: { d: string }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d={d} />
+    </svg>
+  );
+}
+
+/** Left-hand menu of the admin area. */
+export function Sidebar() {
+  const { admin } = useSession();
+  const path = usePathname();
+  return (
+    <aside className="side">
+      <a className="side-brand" href="/app">
+        SomaSawa <span>admin</span>
+      </a>
+      <nav>
+        {admin &&
+          adminLinks.map((l) => (
+            <Link key={l.href} href={l.href} className={isOn(path, l.href) ? "on" : ""}>
+              <Icon d={l.icon} />
+              {l.label}
+            </Link>
+          ))}
+      </nav>
+      <a className="side-foot" href="/app">
+        <Icon d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z" />
+        Back to the app
+      </a>
+    </aside>
+  );
+}
+
+/** Top bar: the page's name on the left, the account menu on the right. */
 export function Navbar() {
   const { user, admin, signOut } = useSession();
   const path = usePathname();
@@ -26,28 +63,13 @@ export function Navbar() {
   }, []);
 
   const name = user?.displayName || user?.email || "";
+  const title =
+    path === "/admin/profile"
+      ? "Profile"
+      : (adminLinks.find((l) => isOn(path, l.href))?.label ?? "Admin");
   return (
-    <nav className="nav">
-      <a className="brand" href="/app">
-        SomaSawa
-      </a>
-      <div className="links">
-        <a href="/app">App</a>
-        {admin &&
-          adminLinks.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={
-                (l.href === "/admin" ? path === l.href : path.startsWith(l.href))
-                  ? "on"
-                  : ""
-              }
-            >
-              {l.label}
-            </Link>
-          ))}
-      </div>
+    <header className="top">
+      <div className="top-title">{title}</div>
       <div className="menu-wrap" ref={wrap}>
         <button
           className="avatar"
@@ -71,12 +93,15 @@ export function Navbar() {
                 Admin dashboard
               </Link>
             )}
+            <a href="/app" role="menuitem">
+              Open the app
+            </a>
             <button role="menuitem" onClick={signOut}>
               Sign out
             </button>
           </div>
         )}
       </div>
-    </nav>
+    </header>
   );
 }

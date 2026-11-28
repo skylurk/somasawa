@@ -25,21 +25,32 @@ p { margin: 0 0 12px; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
 
-.nav {
+.shell { display: flex; min-height: 100vh; }
+.side {
+  width: 240px; flex: none; color: #cfd6f4; display: flex; flex-direction: column;
   background: linear-gradient(180deg, var(--brand-dark), var(--brand));
-  color: #fff;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 0 24px;
-  height: 60px;
+  position: sticky; top: 0; height: 100vh;
 }
-.nav .brand { font-weight: 500; font-size: 18px; color: #fff; text-decoration: none; }
-.nav .links { display: flex; gap: 4px; flex: 1; }
-.nav .links a {
-  color: #cfd6f4; text-decoration: none; padding: 8px 12px; border-radius: 999px;
+.side-brand {
+  display: block; padding: 22px 26px; color: #fff; font-size: 20px; font-weight: 500;
+  text-decoration: none;
 }
-.nav .links a.on, .nav .links a:hover { color: #fff; background: rgba(255,255,255,.14); }
+.side-brand span { font-size: 12px; font-weight: 400; color: var(--accent); margin-left: 4px; text-transform: uppercase; letter-spacing: .08em; }
+.side nav { flex: 1; padding: 0 12px; }
+.side nav a, .side-foot {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin: 2px 0;
+  border-radius: 10px; color: #cfd6f4; text-decoration: none;
+}
+.side nav a:hover, .side-foot:hover { background: rgba(255,255,255,.08); color: #fff; }
+.side nav a.on { background: rgba(255,255,255,.14); color: #fff; font-weight: 500; }
+.side nav a.on svg { color: var(--accent); }
+.side-foot { margin: 12px; }
+.shell-main { flex: 1; min-width: 0; }
+.top {
+  height: 60px; background: #fff; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; padding: 0 24px; position: sticky; top: 0; z-index: 10;
+}
+.top-title { flex: 1; font-size: 18px; font-weight: 500; }
 .avatar {
   width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
   background: var(--accent); color: var(--brand-dark); font-weight: 700; font-size: 15px;
@@ -112,13 +123,37 @@ textarea { min-height: 180px; font-family: ui-monospace, Menlo, monospace; font-
 .dialog .foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 
 .center { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-.login { width: 100%; max-width: 380px; }
-.login .mark {
-  width: 56px; height: 56px; border-radius: 14px; background: var(--brand);
-  color: #fff; font-weight: 700; font-size: 26px; display: grid; place-items: center; margin-bottom: 16px;
+.front { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.front-brand {
+  background: linear-gradient(160deg, var(--brand-dark), var(--brand) 70%);
+  color: #fff; padding: 64px; display: flex; flex-direction: column; justify-content: center; gap: 28px;
 }
-@media (max-width: 640px) {
-  .nav { gap: 10px; padding: 0 12px; }
-  .nav .links a { padding: 8px; font-size: 13px; }
+.front-logo { width: 96px; height: auto; display: block; }
+.front-brand h1 { font-size: 40px; font-weight: 500; margin-bottom: 8px; }
+.front-brand p { font-size: 18px; color: #cfd6f4; max-width: 420px; margin: 0; }
+.front-brand ul { list-style: none; padding: 0; margin: 0; color: #cfd6f4; }
+.front-brand li { padding: 6px 0 6px 28px; position: relative; }
+.front-brand li::before {
+  content: ""; position: absolute; left: 0; top: 13px; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--accent);
+}
+.front-form { display: flex; align-items: center; justify-content: center; padding: 48px 24px; background: #fff; }
+.front-form form { width: 100%; max-width: 360px; }
+.front-form h2 { font-size: 26px; margin-bottom: 4px; }
+.front-form input[type="text"], .front-form input[type="password"] { padding: 12px 14px; }
+label.check { display: flex; gap: 8px; align-items: center; margin: -4px 0 16px; font-size: 14px; cursor: pointer; }
+button.btn.wide { width: 100%; padding: 12px 18px; }
+
+@media (max-width: 800px) {
+  .shell { display: block; }
+  .side { width: auto; height: auto; position: static; flex-direction: row; align-items: center; overflow-x: auto; }
+  .side-brand { padding: 14px 16px; white-space: nowrap; }
+  .side nav { display: flex; padding: 0; }
+  .side nav a { padding: 8px 10px; white-space: nowrap; }
+  .side nav a svg, .side-foot { display: none; }
   .two { grid-template-columns: 1fr; }
+  .front { grid-template-columns: 1fr; }
+  .front-brand { padding: 32px 24px; gap: 16px; }
+  .front-brand ul { display: none; }
+  .front-brand h1 { font-size: 30px; }
 }
