@@ -79,13 +79,17 @@ FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:909
 
 ## Deploying to Vercel
 
-Not deployed yet. Steps:
+Deployed at https://somasawa.vercel.app as the Vercel project `somasawa`, connected to the GitHub repository `skylurk/somasawa` with root directory `web`. Every push to `main` redeploys. To set it up again from scratch:
 
 1. `npm run sync-app` so `public/app` holds the current app.
 2. `npx vercel` from this folder and sign in. `.vercelignore` keeps `secrets/` and `.env*` from being uploaded.
 3. In the Vercel project, Settings, Environment Variables, add `FIREBASE_SERVICE_ACCOUNT` with the whole contents of the key file (plain JSON or base64), for Production. Mark it Sensitive.
 4. `npx vercel --prod`.
 5. In Firebase console, Authentication, Settings, Authorized domains, add the Vercel domain (and any custom domain). Sign-in fails on a domain that is not listed.
+
+## Node version
+
+`package.json` pins Node 24. The Firebase Admin SDK depends on a package that older Node versions cannot load ("ERR_REQUIRE_ESM" in the server log), so the admin server fails on Node 20.
 
 ## Known gaps
 
