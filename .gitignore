@@ -1,0 +1,22 @@
+# This repository holds the SomaSawa app (new_app) and its website (web).
+# Everything else in this folder is local reference material.
+/*
+!/.gitignore
+!/README.md
+!/new_app/
+!/web/
+
+.DS_Store
+
+# Built install files: too large for git, rebuilt with the commands in
+# new_app/README.md.
+/new_app/release/
+
+# Signing keys and service account keys must never be committed.
+*.jks
+*.keystore
+key.properties
+/web/secrets/
+.env*
+*-firebase-adminsdk-*.json
+*service-account*.json

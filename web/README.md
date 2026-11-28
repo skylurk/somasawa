@@ -1,0 +1,96 @@
+# SomaSawa on the web
+
+One site with two parts:
+
+| Address | What | Who |
+| --- | --- | --- |
+| `/app` (and `/`) | The SomaSawa app in a browser: the same app as on the phones, built from `../new_app` | Every educator |
+| `/admin` | Admin dashboard (this Next.js project) | People with admin access |
+
+Both use the same Firebase project and the same sign-in. Signing in on one part signs you in on the other.
+
+## Access: position and admin are separate
+
+- **Position** (teacher, lead teacher, mentor, program coordinator) is stored in the person's `educators/{uid}` record and decides what they see in the app.
+- **Admin** is a sign-in claim (`admin: true`), set only by this site's server. Only an admin can make, change or remove a program coordinator, give or remove admin access, and reset someone's password.
+- A person can be an admin, a coordinator, both or neither. An admin with no position signs in at `/admin` only.
+
+In the app, a coordinator without admin access cannot choose "Program coordinator" as a position and cannot edit a coordinator's account. The security rules (`../new_app/firebase/firestore.rules`) enforce the same thing.
+
+## What the admin dashboard does
+
+- **People**: create accounts, edit name, contact details, position and schools, make or remove admin, reset a password (signs the person out and makes them choose a new one), inactivate and reactivate.
+- **Schools**: add, edit, inactivate, reactivate.
+- **Import**: paste rows from a spreadsheet or open a `.csv` file to add schools, educators or students in bulk. Rows that fail are reported by line; the rest are saved.
+- **Avatar menu** in the navbar: Profile, Admin dashboard (admins only), Sign out.
+
+Every admin action goes through one server endpoint, `src/app/api/admin/route.ts`, which checks the caller's admin claim on every request.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `src/app/admin/` | Pages: dashboard, `educators` (People), `schools`, `import`, `profile`; `layout.tsx` holds sign-in and the admin gate |
+| `src/app/api/admin/route.ts` | The admin server |
+| `src/lib/shared.ts` | Types and rules shared by browser and server |
+| `src/lib/firebase.ts` | Browser sign-in and the `api()` helper |
+| `src/lib/server.ts` | Firebase Admin SDK set-up (server only) |
+| `src/components/` | Navbar and the signed-in session |
+| `public/app/` | The built browser app, copied from `../new_app/build/web` |
+| `scripts/` | `set-admin.mjs`, `publish-rules.mjs`, `api-test.mjs` |
+| `secrets/` | The service account key. Ignored by git and by Vercel uploads |
+
+## Running it here
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+```
+
+Needs `.env.local` with `FIREBASE_SERVICE_ACCOUNT_FILE=<path to the key file>`. The key is `secrets/somasawa-service-account.json`.
+
+**The service account key gives full access to the project.** Keep it out of git, chat and email. If it leaks, delete it in Google Cloud console (IAM, Service accounts, Keys) and make a new one.
+
+After changing the phone app, rebuild its browser version into this site:
+
+```bash
+npm run sync-app
+```
+
+## Scripts
+
+```bash
+node scripts/set-admin.mjs <login email>        # give admin access (first admin, or lock-out)
+node scripts/set-admin.mjs <login email> off    # remove it
+node scripts/publish-rules.mjs                  # publish ../new_app/firebase/firestore.rules and confirm
+```
+
+Testing the admin server, against local emulators only (it refuses to run otherwise):
+
+```bash
+# terminal 1
+cd ../new_app/firebase && npm run emulators -- --project somasawa
+# terminal 2
+npm run build
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 npx next start -p 3100
+# terminal 3
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 node scripts/api-test.mjs
+```
+
+## Deploying to Vercel
+
+Not deployed yet. Steps:
+
+1. `npm run sync-app` so `public/app` holds the current app.
+2. `npx vercel` from this folder and sign in. `.vercelignore` keeps `secrets/` and `.env*` from being uploaded.
+3. In the Vercel project, Settings, Environment Variables, add `FIREBASE_SERVICE_ACCOUNT` with the whole contents of the key file (plain JSON or base64), for Production. Mark it Sensitive.
+4. `npx vercel --prod`.
+5. In Firebase console, Authentication, Settings, Authorized domains, add the Vercel domain (and any custom domain). Sign-in fails on a domain that is not listed.
+
+## Known gaps
+
+- The browser app keeps its phone layout, centred on the page. It is not redesigned for wide screens.
+- No delete for accounts or schools; they are inactivated.
+- The People list reads up to 1000 logins.
+- Imported educators cannot be given admin access in the same step.
+- An admin-only login cannot use the app at `/app`, which needs a position.

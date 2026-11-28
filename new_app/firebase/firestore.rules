@@ -1,0 +1,207 @@
+rules_version = '2';
+
+// Security rules for SomaSawa.
+//
+// Who someone is comes from their profile document educators/{uid}: role,
+// schools and whether the account is active. The app cannot change those
+// fields for itself, so it cannot grant itself access.
+//
+//   teacher             their own classes and the students of their school
+//   leadTeacher, mentor also read every class in their school(s)
+//   programCoordinator  every school; manages schools and every educator
+//                       except other program coordinators
+//
+// "Admin" is a separate access, not a position: a sign-in claim (admin: true)
+// set only from the admin website's server. An admin manages everyone,
+// including adding and removing program coordinators. A person can be an
+// admin, a coordinator, both or neither.
+//
+// Tested by rules.test.mjs. Run `npm test` in this folder after any change.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function me() {
+      return get(/databases/$(database)/documents/educators/$(request.auth.uid)).data;
+    }
+    function active() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/educators/$(request.auth.uid))
+        && me().active == true;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+    function isCoordinator() {
+      return active() && me().role == 'programCoordinator';
+    }
+    function isSupervisor() {
+      return active() && me().role in ['leadTeacher', 'mentor', 'programCoordinator'];
+    }
+    function seesSchool(schoolId) {
+      return active() && (me().role == 'programCoordinator' || schoolId in me().schoolIds);
+    }
+    function classDoc(classId) {
+      return get(/databases/$(database)/documents/classes/$(classId)).data;
+    }
+    function ownsClass(classId) {
+      return active() && classDoc(classId).teacherId == request.auth.uid;
+    }
+    // The teacher, or a supervisor of the class's school.
+    function canReadClass(classId) {
+      return ownsClass(classId)
+        || (isSupervisor() && seesSchool(classDoc(classId).schoolId));
+    }
+    function onlyChanges(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+    function keeps(field) {
+      return request.resource.data[field] == resource.data[field];
+    }
+
+    // ---- people and places -------------------------------------------------
+
+    match /educators/{uid} {
+      // Everyone can read their own profile, even when deactivated, so the
+      // app can tell them why they cannot get in.
+      allow get: if signedIn() && request.auth.uid == uid;
+      // Active educators can look each other up (for @tagging).
+      allow read: if active() || isAdmin();
+      // You may edit your own contact details and clear the
+      // "must change password" flag, nothing else.
+      allow update: if active() && request.auth.uid == uid
+        && onlyChanges(['email', 'phone', 'mustChangePassword']);
+      // A coordinator manages everyone below coordinator. Making, changing
+      // or removing a program coordinator is for admins only.
+      allow create: if isCoordinator()
+        && request.resource.data.role != 'programCoordinator';
+      allow update: if isCoordinator()
+        && resource.data.role != 'programCoordinator'
+        && request.resource.data.role != 'programCoordinator';
+      allow create, update: if isAdmin();
+      // Accounts are deactivated, never deleted.
+      allow delete: if false;
+    }
+
+    match /schools/{schoolId} {
+      allow read: if active() || isAdmin();
+      allow create, update: if isCoordinator() || isAdmin();
+      allow delete: if false;
+    }
+
+    match /students/{studentId} {
+      allow read: if seesSchool(resource.data.schoolId);
+      allow create: if seesSchool(request.resource.data.schoolId);
+      allow update: if seesSchool(resource.data.schoolId) && keeps('schoolId');
+      allow delete: if false;
+    }
+
+    // ---- classes and what hangs off them ------------------------------------
+
+    match /classes/{classId} {
+      allow read: if active() && (
+        resource.data.teacherId == request.auth.uid
+        || (isSupervisor() && seesSchool(resource.data.schoolId)));
+      allow create: if active()
+        && request.resource.data.teacherId == request.auth.uid
+        && request.resource.data.schoolId in me().schoolIds;
+      allow update: if active()
+        && resource.data.teacherId == request.auth.uid
+        && keeps('teacherId') && keeps('schoolId');
+      allow delete: if false;
+    }
+
+    match /groups/{id} {
+      allow read: if canReadClass(resource.data.classId);
+      allow create: if ownsClass(request.resource.data.classId);
+      allow update: if ownsClass(resource.data.classId) && keeps('classId');
+      allow delete: if ownsClass(resource.data.classId);
+    }
+    match /objectives/{id} {
+      allow read: if canReadClass(resource.data.classId);
+      allow create: if ownsClass(request.resource.data.classId);
+      allow update: if ownsClass(resource.data.classId) && keeps('classId');
+      allow delete: if ownsClass(resource.data.classId);
+    }
+    match /activities/{id} {
+      allow read: if canReadClass(resource.data.classId);
+      allow create: if ownsClass(request.resource.data.classId);
+      allow update: if ownsClass(resource.data.classId) && keeps('classId');
+      allow delete: if ownsClass(resource.data.classId);
+    }
+    match /assessments/{id} {
+      allow read: if canReadClass(resource.data.classId);
+      allow create: if ownsClass(request.resource.data.classId);
+      allow update: if ownsClass(resource.data.classId) && keeps('classId');
+      allow delete: if false;
+    }
+    match /progressNotes/{id} {
+      allow read: if canReadClass(resource.data.classId);
+      allow create: if ownsClass(request.resource.data.classId);
+      allow update: if ownsClass(resource.data.classId) && keeps('classId');
+      allow delete: if false;
+    }
+
+    // A supervisor may record attendance when covering an absent teacher;
+    // recordedBy must be the person doing it.
+    match /studentAttendance/{id} {
+      allow read: if canReadClass(resource.data.classId);
+      allow create: if canReadClass(request.resource.data.classId)
+        && request.resource.data.recordedBy == request.auth.uid;
+      allow update: if canReadClass(resource.data.classId) && keeps('classId')
+        && request.resource.data.recordedBy == request.auth.uid;
+      allow delete: if false;
+    }
+
+    // ---- an educator's own records ------------------------------------------
+
+    match /teacherAttendance/{id} {
+      allow read: if active() && (
+        resource.data.educatorId == request.auth.uid
+        || canReadClass(resource.data.classId));
+      allow create: if active() && request.resource.data.educatorId == request.auth.uid;
+      allow update: if active() && resource.data.educatorId == request.auth.uid
+        && keeps('educatorId');
+      allow delete: if false;
+    }
+
+    match /lessonOffRequests/{id} {
+      allow read: if active() && (
+        resource.data.educatorId == request.auth.uid
+        || (isSupervisor() && seesSchool(resource.data.schoolId)));
+      // The request records the asker's real role, so the rule below can
+      // tell a mentor's request from a teacher's.
+      allow create: if active()
+        && request.resource.data.educatorId == request.auth.uid
+        && request.resource.data.educatorRole == me().role
+        && request.resource.data.status == 'pending';
+      // A supervisor of the school decides; nobody decides their own request,
+      // and only a program coordinator decides a mentor's.
+      allow update: if isSupervisor() && seesSchool(resource.data.schoolId)
+        && resource.data.educatorId != request.auth.uid
+        && (resource.data.educatorRole != 'mentor' || isCoordinator())
+        && onlyChanges(['status', 'decidedBy', 'decidedAt']);
+      allow delete: if false;
+    }
+
+    // ---- talking to each other ----------------------------------------------
+
+    match /comments/{id} {
+      allow read: if canReadClass(resource.data.classId);
+      allow create: if canReadClass(request.resource.data.classId)
+        && request.resource.data.authorId == request.auth.uid;
+      allow delete: if active() && resource.data.authorId == request.auth.uid;
+      allow update: if false;
+    }
+
+    match /notifications/{id} {
+      allow read: if active() && resource.data.recipientId == request.auth.uid;
+      allow create: if active() && request.resource.data.senderId == request.auth.uid;
+      allow update: if active() && resource.data.recipientId == request.auth.uid
+        && onlyChanges(['read']);
+      allow delete: if false;
+    }
+  }
+}

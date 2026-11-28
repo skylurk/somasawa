@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "484315227354",
+    "project_id": "somasawa",
+    "storage_bucket": "somasawa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:484315227354:android:5a24807fb2315a3b12b1e3",
+        "android_client_info": {
+          "package_name": "org.sawaafrica.somasawa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAc_haHbz10VWqfGrAenVlctqs47F5xu8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

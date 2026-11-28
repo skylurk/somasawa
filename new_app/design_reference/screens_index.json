@@ -1,0 +1,5928 @@
+[
+ {
+  "section": "Regular teacher's view",
+  "folder": "screens/01_regular_teacher_s_view",
+  "figma_node": "3015:171158",
+  "screens": [
+   {
+    "file": "001_home.png",
+    "name": "🏠 Home",
+    "figma_node": "3015:181502",
+    "width": 2681,
+    "height": 1127,
+    "type": "FRAME",
+    "texts": [
+     "Home (Flow 3)",
+     "Click      for prototype",
+     "View as prototype"
+    ]
+   },
+   {
+    "file": "002_0_home.png",
+    "name": "0. Home",
+    "figma_node": "3643:26806",
+    "width": 360,
+    "height": 868,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "003_home_clocked_in.png",
+    "name": "Home / Clocked In",
+    "figma_node": "3643:27424",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Successfully clocked in",
+     "8:00 AM",
+     "Clock in",
+     "XX:XX PM",
+     "Clock Out"
+    ]
+   },
+   {
+    "file": "004_11_home_after_clocked_in.png",
+    "name": "11.Home - After Clocked In",
+    "figma_node": "3643:27473",
+    "width": 360,
+    "height": 868,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "005_1_home_after_attendance_recorded.png",
+    "name": "1. Home - After Attendance Recorded",
+    "figma_node": "3643:28109",
+    "width": 360,
+    "height": 868,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "006_home_clocked_out.png",
+    "name": "Home / Clocked Out",
+    "figma_node": "3643:28705",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Successfully clocked out",
+     "8:00 AM",
+     "Clock in",
+     "12:00 PM",
+     "Clock out"
+    ]
+   },
+   {
+    "file": "007_home_after_clocked_out.png",
+    "name": "Home - After Clocked Out",
+    "figma_node": "3643:28754",
+    "width": 360,
+    "height": 824,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "008_bottom_sheets_class_switch.png",
+    "name": "Bottom Sheets / Class switch",
+    "figma_node": "3928:172773",
+    "width": 360,
+    "height": 288,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "009_home_addition_home.png",
+    "name": "Home - Addition Home",
+    "figma_node": "3928:173493",
+    "width": 360,
+    "height": 868,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "010_home_apply_for_lesson_off.png",
+    "name": "Home / Apply for Lesson Off",
+    "figma_node": "5093:57828",
+    "width": 360,
+    "height": 868,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "011_home_clocked_in_2.png",
+    "name": "Home / Clocked In",
+    "figma_node": "3546:52440",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Successfully clocked in",
+     "12:00 PM",
+     "Clock in",
+     "XX:XX PM",
+     "Clock out"
+    ]
+   },
+   {
+    "file": "012_home_after_clocked_in.png",
+    "name": "Home - After Clocked In",
+    "figma_node": "3928:173632",
+    "width": 360,
+    "height": 868,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "013_home_after_attendance_recorded.png",
+    "name": "Home - After Attendance Recorded",
+    "figma_node": "3928:173757",
+    "width": 360,
+    "height": 868,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "014_home_clocked_in_3.png",
+    "name": "Home / Clocked In",
+    "figma_node": "3546:53187",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Successfully clocked out",
+     "12:00 PM",
+     "Clock in",
+     "5:00 PM",
+     "Clock out"
+    ]
+   },
+   {
+    "file": "015_home_after_clocked_out_2.png",
+    "name": "Home - After Clocked Out",
+    "figma_node": "3928:173884",
+    "width": 360,
+    "height": 824,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "016_home_apply_for_a_lesson_off_default.png",
+    "name": "Home / Apply for a Lesson Off (Default)",
+    "figma_node": "4022:34427",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "017_home_apply_for_a_lesson_off_active_date_picker.png",
+    "name": "Home / Apply for a Lesson Off (Active Date Picker)",
+    "figma_node": "4022:61073",
+    "width": 360,
+    "height": 1060,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "018_home_apply_for_lesson_off_date_selected.png",
+    "name": "Home / Apply for Lesson Off (Date Selected)",
+    "figma_node": "4249:151575",
+    "width": 360,
+    "height": 1060,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "019_home_apply_for_lesson_off_date_inputted.png",
+    "name": "Home / Apply for Lesson Off (Date Inputted)",
+    "figma_node": "4039:37881",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "020_home_apply_for_lesson_off_active_note_form.png",
+    "name": "Home / Apply for Lesson Off (Active Note Form)",
+    "figma_node": "4249:151883",
+    "width": 360,
+    "height": 825,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "021_home_apply_for_lesson_off_typing_note.png",
+    "name": "Home / Apply for Lesson Off (Typing Note)",
+    "figma_node": "4249:152168",
+    "width": 360,
+    "height": 825,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "022_home_apply_for_lesson_off_note_inputted.png",
+    "name": "Home / Apply for Lesson Off (Note Inputted)",
+    "figma_node": "4249:152476",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "023_home_apply_for_lesson_off_multi_date_selected_example.png",
+    "name": "Home / Apply for Lesson Off (Multi Date Selected - Example)",
+    "figma_node": "4249:152777",
+    "width": 360,
+    "height": 1060,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "024_home_apply_for_a_lesson_off_missing_field.png",
+    "name": "Home / Apply for a Lesson Off (Missing field)",
+    "figma_node": "5267:39245",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "025_home_notification.png",
+    "name": "Home / Notification",
+    "figma_node": "3935:174210",
+    "width": 360,
+    "height": 904,
+    "type": "FRAME",
+    "texts": [
+     "New",
+     "Joyce Wood commented on your Daily Agenda on JUL 11",
+     "You haven’t clocked in yet.",
+     "Clocked in at",
+     "12:00 PM",
+     "Clocked out at",
+     "5:00 PM",
+     "Sure! Can you update the daily agenda before you leave? Thanks. Today",
+     "Earlier",
+     "Your request for a lesson off on 07/09/23 is approved. 4d",
+     "Joyce Wood commented on your Week 1 Curriculum",
+     "The objectives you have set for Week 1 are great! Let me know if you need a...1w",
+     "Complete 3 objectives by the end of 16/07/23",
+     "Sure! Can you update the daily agenda before you leave? Thanks. 1mo"
+    ]
+   },
+   {
+    "file": "026_home_notification_none.png",
+    "name": "Home / Notification (none)",
+    "figma_node": "9424:34619",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "No notification",
+     "You will get notifications later for shared lesson plans, lesson off request, and school notification."
+    ]
+   },
+   {
+    "file": "027_home_teacher_s_profile.png",
+    "name": "Home / Teacher's Profile",
+    "figma_node": "3928:172990",
+    "width": 360,
+    "height": 816,
+    "type": "FRAME",
+    "texts": [
+     "Personal information",
+     "Account"
+    ]
+   },
+   {
+    "file": "028_home_teacher_s_profile_full_name.png",
+    "name": "Home / Teacher's Profile / Full name",
+    "figma_node": "8829:68083",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Edit name",
+     "Type your full name (First and Last) and save."
+    ]
+   },
+   {
+    "file": "029_home_teacher_s_profile_full_name_typing.png",
+    "name": "Home / Teacher's Profile / Full name (Typing)",
+    "figma_node": "8835:68642",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Edit name",
+     "Type your full name (First and Last) and save."
+    ]
+   },
+   {
+    "file": "030_home_teacher_s_profile_school.png",
+    "name": "Home / Teacher's Profile / School",
+    "figma_node": "8833:68544",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Edit school",
+     "Use the dropdown to select your school and save."
+    ]
+   },
+   {
+    "file": "031_home_teacher_s_profile_school_dropdown_activate.png",
+    "name": "Home / Teacher's Profile / School (dropdown activate)",
+    "figma_node": "8835:68719",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Edit school",
+     "Use the dropdown to select your school and save."
+    ]
+   },
+   {
+    "file": "032_home_teacher_s_profile_email.png",
+    "name": "Home / Teacher's Profile / Email",
+    "figma_node": "8835:68850",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Edit email",
+     "Type your email and save."
+    ]
+   },
+   {
+    "file": "033_home_teacher_s_profile_phone.png",
+    "name": "Home / Teacher's Profile / Phone",
+    "figma_node": "8835:68968",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Edit phone number",
+     "Type your phone number and save."
+    ]
+   },
+   {
+    "file": "034_home_teacher_s_profile_password.png",
+    "name": "Home / Teacher's Profile / Password",
+    "figma_node": "8835:69036",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Change password",
+     "Type new password and save."
+    ]
+   },
+   {
+    "file": "035_opening_the_app.png",
+    "name": "Opening the app",
+    "figma_node": "8835:69181",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "036_login.png",
+    "name": "Login",
+    "figma_node": "8835:69668",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "037_new_password.png",
+    "name": "New password",
+    "figma_node": "8835:69787",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Setting a new password",
+     "Type new password and login."
+    ]
+   },
+   {
+    "file": "038_attendance.png",
+    "name": "✅ Attendance",
+    "figma_node": "4509:39482",
+    "width": 2681,
+    "height": 1127,
+    "type": "FRAME",
+    "texts": [
+     "Attendance (Flow 4)",
+     "Click      for prototype",
+     "View as prototype"
+    ]
+   },
+   {
+    "file": "039_attendance_dafault.png",
+    "name": "Attendance - Dafault",
+    "figma_node": "3015:178182",
+    "width": 360,
+    "height": 1296,
+    "type": "FRAME",
+    "texts": [
+     "Check the attended students and press the confirm button below.",
+     "0",
+     "Students attended",
+     "Select All",
+     "Deselect All",
+     "Sort"
+    ]
+   },
+   {
+    "file": "040_attendance_select_all.png",
+    "name": "Attendance - Select all",
+    "figma_node": "4315:154708",
+    "width": 360,
+    "height": 1296,
+    "type": "FRAME",
+    "texts": [
+     "14",
+     "Students attended",
+     "Select All",
+     "Deselect All",
+     "Sort"
+    ]
+   },
+   {
+    "file": "041_bottom_sheets_text_based_menu.png",
+    "name": "Bottom Sheets / Text based menu",
+    "figma_node": "4315:155176",
+    "width": 360,
+    "height": 240,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "042_attendance_sort_by_first_name.png",
+    "name": "Attendance - Sort by first name",
+    "figma_node": "4315:154977",
+    "width": 360,
+    "height": 1296,
+    "type": "FRAME",
+    "texts": [
+     "14",
+     "Students attended",
+     "Select All",
+     "Deselect All",
+     "Sort"
+    ]
+   },
+   {
+    "file": "043_attendance_sort_by_last_name.png",
+    "name": "Attendance - Sort by last name",
+    "figma_node": "4315:155470",
+    "width": 360,
+    "height": 1296,
+    "type": "FRAME",
+    "texts": [
+     "14",
+     "Students attended",
+     "Select All",
+     "Deselect All",
+     "Sort"
+    ]
+   },
+   {
+    "file": "044_attendance_uncheck_student.png",
+    "name": "Attendance - Uncheck student",
+    "figma_node": "4315:155773",
+    "width": 360,
+    "height": 1296,
+    "type": "FRAME",
+    "texts": [
+     "13",
+     "Students attended",
+     "Select All",
+     "Deselect All",
+     "Sort"
+    ]
+   },
+   {
+    "file": "045_attendance_uncheck_student_2.png",
+    "name": "Attendance - Uncheck student",
+    "figma_node": "4315:155977",
+    "width": 360,
+    "height": 1296,
+    "type": "FRAME",
+    "texts": [
+     "12",
+     "Students attended",
+     "Select All",
+     "Deselect All",
+     "Sort"
+    ]
+   },
+   {
+    "file": "046_attendance_uncheck_student_3.png",
+    "name": "Attendance - Uncheck student",
+    "figma_node": "4315:156180",
+    "width": 360,
+    "height": 1296,
+    "type": "FRAME",
+    "texts": [
+     "11",
+     "Students attended",
+     "Select All",
+     "Deselect All",
+     "Sort"
+    ]
+   },
+   {
+    "file": "047_bottom_sheets_text_based_menu_2.png",
+    "name": "Bottom Sheets / Text based menu",
+    "figma_node": "4315:156382",
+    "width": 360,
+    "height": 240,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "048_attendance_sort_by_absent_first.png",
+    "name": "Attendance - Sort by Absent First",
+    "figma_node": "4315:156403",
+    "width": 360,
+    "height": 1296,
+    "type": "FRAME",
+    "texts": [
+     "11",
+     "Students attended",
+     "Select All",
+     "Deselect All",
+     "Sort"
+    ]
+   },
+   {
+    "file": "049_attendance_submitted.png",
+    "name": "Attendance / Submitted",
+    "figma_node": "3015:178626",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Successfully submitted attendance",
+     "Level of student: Addition",
+     "July 11, 12pm session"
+    ]
+   },
+   {
+    "file": "050_agenda.png",
+    "name": "📆 Agenda",
+    "figma_node": "4509:39492",
+    "width": 2681,
+    "height": 1127,
+    "type": "FRAME",
+    "texts": [
+     "Agenda (Flow 2)",
+     "Click      for prototype",
+     "View as prototype"
+    ]
+   },
+   {
+    "file": "051_0_daily_agenda_no_class_founded.png",
+    "name": "0.Daily Agenda (no class founded)",
+    "figma_node": "4190:29136",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "No class founded",
+     "Please set up a new class first to plan a daily agenda."
+    ]
+   },
+   {
+    "file": "052_8_daily_agenda_empty_daily_agenda_for_selected_date.png",
+    "name": "8.Daily Agenda (empty daily agenda for selected date)",
+    "figma_node": "3015:185894",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 11, Tuesday",
+     "Start planning the daily agenda by adding daily activities."
+    ]
+   },
+   {
+    "file": "053_daily_agenda_adding_a_daily_activity_1.png",
+    "name": "Daily Agenda / Adding a daily activity - 1",
+    "figma_node": "3015:181862",
+    "width": 360,
+    "height": 1004,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "054_daily_agenda_adding_a_daily_activity_2.png",
+    "name": "Daily Agenda / Adding a daily activity - 2",
+    "figma_node": "4196:110366",
+    "width": 360,
+    "height": 1149,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "055_daily_agenda_adding_a_daily_activity_3.png",
+    "name": "Daily Agenda / Adding a daily activity - 3",
+    "figma_node": "4196:110884",
+    "width": 360,
+    "height": 1249,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "056_daily_agenda_adding_a_daily_activity_4.png",
+    "name": "Daily Agenda / Adding a daily activity - 4",
+    "figma_node": "4196:111244",
+    "width": 360,
+    "height": 1052,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "057_daily_agenda_adding_a_daily_activity_5.png",
+    "name": "Daily Agenda / Adding a daily activity - 5",
+    "figma_node": "4196:111608",
+    "width": 360,
+    "height": 1205,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "058_daily_agenda_adding_a_daily_activity_6.png",
+    "name": "Daily Agenda / Adding a daily activity - 6",
+    "figma_node": "4196:111950",
+    "width": 360,
+    "height": 1257,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "059_daily_agenda_adding_a_daily_activity_7.png",
+    "name": "Daily Agenda / Adding a daily activity - 7",
+    "figma_node": "4196:112305",
+    "width": 360,
+    "height": 1052,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "060_daily_agenda_adding_a_daily_activity_8.png",
+    "name": "Daily Agenda / Adding a daily activity - 8",
+    "figma_node": "4196:112666",
+    "width": 360,
+    "height": 1184,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "061_daily_agenda_adding_a_daily_activity_9.png",
+    "name": "Daily Agenda / Adding a daily activity - 9",
+    "figma_node": "4196:112840",
+    "width": 360,
+    "height": 1337,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "062_daily_agenda_adding_a_daily_activity_10.png",
+    "name": "Daily Agenda / Adding a daily activity - 10",
+    "figma_node": "4196:113692",
+    "width": 360,
+    "height": 1605,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "063_daily_agenda_adding_a_daily_activity_11.png",
+    "name": "Daily Agenda / Adding a daily activity - 11",
+    "figma_node": "4217:114190",
+    "width": 360,
+    "height": 1216,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "064_daily_agenda_adding_a_daily_activity_12.png",
+    "name": "Daily Agenda / Adding a daily activity - 12",
+    "figma_node": "4217:115043",
+    "width": 360,
+    "height": 1369,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "065_daily_agenda_adding_a_daily_activity_13.png",
+    "name": "Daily Agenda / Adding a daily activity - 13",
+    "figma_node": "4217:115442",
+    "width": 360,
+    "height": 1671,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "066_daily_agenda_adding_a_daily_activity_14.png",
+    "name": "Daily Agenda / Adding a daily activity - 14",
+    "figma_node": "4217:115879",
+    "width": 360,
+    "height": 1216,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "067_daily_agenda_adding_a_daily_activity_error.png",
+    "name": "Daily Agenda / Adding a daily activity - Error",
+    "figma_node": "5267:41351",
+    "width": 360,
+    "height": 1112,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "068_9_daily_agenda_to_do_list_for_selected_date.png",
+    "name": "9.Daily Agenda / To-do list for Selected date",
+    "figma_node": "4217:148601",
+    "width": 360,
+    "height": 1024,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 11, Tuesday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "069_daily_agenda_add_an_activity_of_existing_group_1.png",
+    "name": "Daily Agenda / Add an activity of existing group - 1",
+    "figma_node": "3015:182712",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a new activity"
+    ]
+   },
+   {
+    "file": "070_daily_agenda_add_an_activity_of_existing_group_2.png",
+    "name": "Daily Agenda / Add an activity of existing group - 2",
+    "figma_node": "4217:148991",
+    "width": 360,
+    "height": 909,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a new activity"
+    ]
+   },
+   {
+    "file": "071_daily_agenda_add_an_activity_of_existing_group_3.png",
+    "name": "Daily Agenda / Add an activity of existing group - 3",
+    "figma_node": "4217:149470",
+    "width": 360,
+    "height": 1272,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a new activity"
+    ]
+   },
+   {
+    "file": "072_daily_agenda_add_an_activity_of_existing_group_completed.png",
+    "name": "Daily Agenda / Add an activity of existing group - Completed",
+    "figma_node": "4249:156607",
+    "width": 360,
+    "height": 1088,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 11, Tuesday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "073_daily_agenda_today_s_daily_agenda.png",
+    "name": "Daily Agenda / Today's Daily Agenda",
+    "figma_node": "4578:116888",
+    "width": 360,
+    "height": 1088,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - Today",
+     "July 11, Tuesday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "074_daily_agenda_complete_activities_1.png",
+    "name": "Daily Agenda / Complete Activities - 1",
+    "figma_node": "4249:156818",
+    "width": 360,
+    "height": 1088,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - Today",
+     "July 11, Tuesday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "075_daily_agenda_complete_activities_2.png",
+    "name": "Daily Agenda / Complete Activities - 2",
+    "figma_node": "4249:157033",
+    "width": 360,
+    "height": 1088,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - Today",
+     "July 11, Tuesday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "076_daily_agenda_multiple_group_renaming_example_1.png",
+    "name": "Daily Agenda / Multiple group & renaming example - 1",
+    "figma_node": "4249:157463",
+    "width": 360,
+    "height": 1006,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "077_daily_agenda_multiple_group_renaming_example_2.png",
+    "name": "Daily Agenda / Multiple group & renaming example - 2",
+    "figma_node": "4249:158492",
+    "width": 360,
+    "height": 1006,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "078_daily_agenda_editing_assigned_objective_example_1.png",
+    "name": "Daily Agenda / Editing assigned objective example - 1",
+    "figma_node": "4315:138652",
+    "width": 360,
+    "height": 1218,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "079_daily_agenda_editing_assigned_objective_example_2.png",
+    "name": "Daily Agenda / Editing assigned objective example - 2",
+    "figma_node": "4404:115740",
+    "width": 360,
+    "height": 1218,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 11/07/2023",
+     "Add a daily activity",
+     "Create a daily activity for the assigned weekly objective and group of students.",
+     "Add students",
+     "Assign weekly objective"
+    ]
+   },
+   {
+    "file": "080_2_daily_agenda_comment_enable.png",
+    "name": "2. Daily Agenda / comment enable",
+    "figma_node": "4315:157275",
+    "width": 360,
+    "height": 1368,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 12, Wednesday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "081_daily_agenda_comment_form_focused.png",
+    "name": "Daily Agenda / comment form focused",
+    "figma_node": "4315:157658",
+    "width": 360,
+    "height": 1613,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 12, Wednesday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "082_daily_agenda_comment_with_tagging_someone.png",
+    "name": "Daily Agenda / comment with tagging someone",
+    "figma_node": "4315:157958",
+    "width": 360,
+    "height": 1613,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 12, Wednesday",
+     "Add a Group"
+    ]
+   },
+   {
+    "file": "083_daily_agenda_comment_with_tag.png",
+    "name": "Daily Agenda / comment with tag",
+    "figma_node": "4315:158502",
+    "width": 360,
+    "height": 1613,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 12, Wednesday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "084_daily_agenda_comment_typing.png",
+    "name": "Daily Agenda / comment typing",
+    "figma_node": "4315:159044",
+    "width": 360,
+    "height": 1637,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 12, Wednesday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "085_daily_agenda_comment_uploaded.png",
+    "name": "Daily Agenda / comment uploaded",
+    "figma_node": "4315:159552",
+    "width": 360,
+    "height": 1560,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 12, Wednesday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "086_daily_agenda_how_completed_incompleted_activity_works_1.png",
+    "name": "Daily Agenda / How completed/incompleted activity works - 1",
+    "figma_node": "4578:117267",
+    "width": 360,
+    "height": 1988,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 13, Thursday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "087_daily_agenda_how_completed_incompleted_activity_works_2.png",
+    "name": "Daily Agenda / How completed/incompleted activity works - 2",
+    "figma_node": "4578:117812",
+    "width": 360,
+    "height": 1988,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - Today",
+     "July 13, Thursday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "088_daily_agenda_how_completed_incompleted_activity_works_3.png",
+    "name": "Daily Agenda / How completed/incompleted activity works - 3",
+    "figma_node": "4578:118308",
+    "width": 360,
+    "height": 1476,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - Today",
+     "July 14, Friday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "089_daily_agenda_how_completed_incompleted_activity_works_4.png",
+    "name": "Daily Agenda / How completed/incompleted activity works - 4",
+    "figma_node": "4661:35055",
+    "width": 360,
+    "height": 1200,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 2",
+     "July 17, Monday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "090_daily_agenda_how_completed_incompleted_activity_works_5.png",
+    "name": "Daily Agenda / How completed/incompleted activity works - 5",
+    "figma_node": "4674:39148",
+    "width": 360,
+    "height": 1732,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 13, Thursday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "091_daily_agenda.png",
+    "name": "Daily Agenda",
+    "figma_node": "4661:35603",
+    "width": 360,
+    "height": 1356,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 13, Thursday",
+     "Add a group"
+    ]
+   },
+   {
+    "file": "092_daily_agenda_active_more_button_for_a_selected_group.png",
+    "name": "Daily Agenda / Active More button for a Selected Group",
+    "figma_node": "4601:119102",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 13, Thursday",
+     "Add a Group"
+    ]
+   },
+   {
+    "file": "093_daily_agenda_active_more_button_for_selected_activity.png",
+    "name": "Daily Agenda / Active More button for Selected Activity",
+    "figma_node": "4601:119450",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1",
+     "July 13, Thursday",
+     "Add a Group"
+    ]
+   },
+   {
+    "file": "094_daily_agenda_edit_the_activity.png",
+    "name": "Daily Agenda / Edit the activity",
+    "figma_node": "4674:35961",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 13/07/2023",
+     "Edit the activity"
+    ]
+   },
+   {
+    "file": "095_daily_agenda_edit_the_activity_2.png",
+    "name": "Daily Agenda / Edit the activity",
+    "figma_node": "5267:41553",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - 13/07/2023",
+     "Edit the activity"
+    ]
+   },
+   {
+    "file": "096_curriculum_lesson_plan.png",
+    "name": "📑 Curriculum (Lesson Plan)",
+    "figma_node": "4509:39502",
+    "width": 2681,
+    "height": 1127,
+    "type": "FRAME",
+    "texts": [
+     "Curriculum (Flow 1)",
+     "Click      for prototype",
+     "View as prototype"
+    ]
+   },
+   {
+    "file": "097_unnamed.png",
+    "name": "*",
+    "figma_node": "3015:173927",
+    "width": 600,
+    "height": 70,
+    "type": "FRAME",
+    "texts": [
+     "1st Step"
+    ]
+   },
+   {
+    "file": "098_curriculum_objectives_empty.png",
+    "name": "Curriculum / Objectives (Empty)",
+    "figma_node": "3015:171159",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "No class",
+     "Please set up a new class in our learning app to start."
+    ]
+   },
+   {
+    "file": "099_curriculum_set_up_a_class_add_a_class_info_1.png",
+    "name": "Curriculum / Set up a class / Add a class info - 1",
+    "figma_node": "3015:171175",
+    "width": 360,
+    "height": 1112,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "100_curriculum_set_up_a_class_add_a_class_info_2.png",
+    "name": "Curriculum / Set up a class / Add a class info - 2",
+    "figma_node": "3348:21706",
+    "width": 360,
+    "height": 1260,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "101_curriculum_set_up_a_class_add_a_class_info_3.png",
+    "name": "Curriculum / Set up a class / Add a class info - 3",
+    "figma_node": "4155:155108",
+    "width": 360,
+    "height": 1112,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "102_curriculum_set_up_a_class_add_a_class_info_4.png",
+    "name": "Curriculum / Set up a class / Add a class info - 4",
+    "figma_node": "4155:155318",
+    "width": 360,
+    "height": 1260,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "103_curriculum_set_up_a_class_add_a_class_info_5.png",
+    "name": "Curriculum / Set up a class / Add a class info - 5",
+    "figma_node": "4155:155537",
+    "width": 360,
+    "height": 1112,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "104_curriculum_set_up_a_class_add_a_class_info_6.png",
+    "name": "Curriculum / Set up a class / Add a class info - 6",
+    "figma_node": "4155:155747",
+    "width": 360,
+    "height": 1512,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "105_curriculum_set_up_a_class_add_a_class_info_7.png",
+    "name": "Curriculum / Set up a class / Add a class info - 7",
+    "figma_node": "4155:156165",
+    "width": 360,
+    "height": 1112,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "106_curriculum_set_up_a_class_add_a_class_info_8.png",
+    "name": "Curriculum / Set up a class / Add a class info - 8",
+    "figma_node": "4155:156738",
+    "width": 360,
+    "height": 1212,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "107_curriculum_set_up_a_class_add_a_class_info_9.png",
+    "name": "Curriculum / Set up a class / Add a class info - 9",
+    "figma_node": "4155:156957",
+    "width": 360,
+    "height": 1112,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "108_curriculum_set_up_a_class_add_a_class_info_10.png",
+    "name": "Curriculum / Set up a class / Add a class info - 10",
+    "figma_node": "4155:157164",
+    "width": 360,
+    "height": 1212,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "109_curriculum_set_up_a_class_add_a_class_info_11.png",
+    "name": "Curriculum / Set up a class / Add a class info - 11",
+    "figma_node": "4155:157383",
+    "width": 360,
+    "height": 1112,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "110_curriculum_set_up_a_class_add_a_class_info_12.png",
+    "name": "Curriculum / Set up a class / Add a class info - 12",
+    "figma_node": "4155:157590",
+    "width": 360,
+    "height": 1404,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "111_curriculum_set_up_a_class_add_a_class_info_13.png",
+    "name": "Curriculum / Set up a class / Add a class info - 13",
+    "figma_node": "4155:157843",
+    "width": 360,
+    "height": 1404,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "112_curriculum_set_up_a_class_add_a_class_info_14.png",
+    "name": "Curriculum / Set up a class / Add a class info - 14",
+    "figma_node": "4155:161391",
+    "width": 360,
+    "height": 1112,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "113_curriculum_set_up_a_class_add_a_class_info_error.png",
+    "name": "Curriculum / Set up a class / Add a class info - error",
+    "figma_node": "5267:41724",
+    "width": 360,
+    "height": 1212,
+    "type": "FRAME",
+    "texts": [
+     "Add a class information",
+     "Input a class information assigned to you for upcoming term.",
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "114_level_of_student_numeracy_math.png",
+    "name": "Level of student - Numeracy (math)",
+    "figma_node": "4512:43934",
+    "width": 328,
+    "height": 364,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "115_unnamed_2.png",
+    "name": "*",
+    "figma_node": "3015:173929",
+    "width": 600,
+    "height": 70,
+    "type": "FRAME",
+    "texts": [
+     "2st Step"
+    ]
+   },
+   {
+    "file": "116_curriculum_set_up_a_class_add_student_1.png",
+    "name": "Curriculum / Set up a class / Add student - 1",
+    "figma_node": "3356:156751",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Add students",
+     "Add students for the class by searching the student’s full name.",
+     "*Tip: You can skip this step for now and add students by editing class before planning daily agenda."
+    ]
+   },
+   {
+    "file": "117_curriculum_set_up_a_class_add_student_2.png",
+    "name": "Curriculum / Set up a class / Add student - 2",
+    "figma_node": "3015:172198",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Add students",
+     "Add students for the class by searching the student’s full name."
+    ]
+   },
+   {
+    "file": "118_curriculum_set_up_a_class_add_student_3.png",
+    "name": "Curriculum / Set up a class / Add student - 3",
+    "figma_node": "3921:177097",
+    "width": 360,
+    "height": 921,
+    "type": "FRAME",
+    "texts": [
+     "Add students",
+     "Add students for the class by searching the student’s full name."
+    ]
+   },
+   {
+    "file": "119_curriculum_set_up_a_class_add_student_4.png",
+    "name": "Curriculum / Set up a class / Add student - 4",
+    "figma_node": "3921:177513",
+    "width": 360,
+    "height": 897,
+    "type": "FRAME",
+    "texts": [
+     "Add students",
+     "Add students for the class by searching the student’s full name.",
+     "1",
+     "Students added"
+    ]
+   },
+   {
+    "file": "120_curriculum_set_up_a_class_add_student_5.png",
+    "name": "Curriculum / Set up a class / Add student - 5",
+    "figma_node": "3015:172425",
+    "width": 360,
+    "height": 1472,
+    "type": "FRAME",
+    "texts": [
+     "Add students",
+     "Add students for the class by searching the student’s full name.",
+     "14",
+     "Students added"
+    ]
+   },
+   {
+    "file": "121_unnamed_3.png",
+    "name": "*",
+    "figma_node": "3015:173931",
+    "width": 600,
+    "height": 70,
+    "type": "FRAME",
+    "texts": [
+     "3rd Step"
+    ]
+   },
+   {
+    "file": "122_curriculum_set_up_a_class_add_a_goal_1.png",
+    "name": "Curriculum / Set up a class / Add a goal - 1",
+    "figma_node": "3015:172593",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Add a goal of the term",
+     "Input a goal sentence of the term for this class.",
+     "*Tip: You can skip this step for now and add a goal of the term after setting up a class."
+    ]
+   },
+   {
+    "file": "123_curriculum_set_up_a_class_add_a_goal_2.png",
+    "name": "Curriculum / Set up a class / Add a goal - 2",
+    "figma_node": "3270:155140",
+    "width": 360,
+    "height": 857,
+    "type": "FRAME",
+    "texts": [
+     "Add a goal of the term",
+     "Input a goal sentence of the term for this class."
+    ]
+   },
+   {
+    "file": "124_curriculum_set_up_a_class_add_a_goal_3.png",
+    "name": "Curriculum / Set up a class / Add a goal - 3",
+    "figma_node": "3270:155433",
+    "width": 360,
+    "height": 857,
+    "type": "FRAME",
+    "texts": [
+     "Add a goal of the term",
+     "Input a goal sentence of the term for this class."
+    ]
+   },
+   {
+    "file": "125_curriculum_set_up_a_class_add_a_goal_4.png",
+    "name": "Curriculum / Set up a class / Add a goal - 4",
+    "figma_node": "3270:155719",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Add a goal of the term",
+     "Input a goal sentence of the term for this class."
+    ]
+   },
+   {
+    "file": "126_unnamed_4.png",
+    "name": "*",
+    "figma_node": "3015:173933",
+    "width": 600,
+    "height": 70,
+    "type": "FRAME",
+    "texts": [
+     "4th Step"
+    ]
+   },
+   {
+    "file": "127_curriculum_set_up_a_class_confirm_1.png",
+    "name": "Curriculum / Set up a class / Confirm - 1",
+    "figma_node": "3015:172724",
+    "width": 360,
+    "height": 1864,
+    "type": "FRAME",
+    "texts": [
+     "Confirm to set up a class",
+     "Please review and confirm to set up a class as below.",
+     "Class information",
+     "Term",
+     "Term 2, 2023",
+     "Start date",
+     "July 10, 2023",
+     "Subject",
+     "Literacy",
+     "Class time",
+     "AM",
+     "Level of students",
+     "Paragraph",
+     "Students",
+     "14 Students added",
+     "Goal of the term"
+    ]
+   },
+   {
+    "file": "128_curriculum_set_up_a_class_confirm_2.png",
+    "name": "Curriculum / Set up a class / Confirm - 2",
+    "figma_node": "3015:172912",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Class is all set",
+     "Literacy class for Term 2, 2023 has been created."
+    ]
+   },
+   {
+    "file": "129_3_curriculum_objectives.png",
+    "name": "3. Curriculum / Objectives",
+    "figma_node": "3015:172941",
+    "width": 360,
+    "height": 1316,
+    "type": "FRAME",
+    "texts": [
+     "Term goal",
+     "Weekly objectives",
+     "Start planning the class by setting objectives",
+     "Add extra week",
+     "Edit the class setting",
+     "You can edit the class setting such as student lists, level of students."
+    ]
+   },
+   {
+    "file": "130_curriculum_objectives_week_1_when_no_objective_created.png",
+    "name": "Curriculum / Objectives / Week 1 (When no objective created)",
+    "figma_node": "3015:173397",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "No objectives",
+     "Please add your teaching objectives in our learning app to start planning.",
+     "July 10 - July 16, 2023"
+    ]
+   },
+   {
+    "file": "131_curriculum_objectives_week_1_add_a_weekly_objective_enable.png",
+    "name": "Curriculum / Objectives / Week 1 / Add a weekly objective (enable)",
+    "figma_node": "3624:160904",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Add a weekly objective"
+    ]
+   },
+   {
+    "file": "132_curriculum_objectives_week_1_add_a_weekly_objective_focused.png",
+    "name": "Curriculum / Objectives / Week 1 / Add a weekly objective (focused)",
+    "figma_node": "3356:158925",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Add a weekly objective"
+    ]
+   },
+   {
+    "file": "133_curriculum_objectives_week_1_add_a_weekly_objective_typing_w.png",
+    "name": "Curriculum / Objectives / Week 1 / Add a weekly objective (typing with keyword suggestions)",
+    "figma_node": "3624:159092",
+    "width": 360,
+    "height": 1007,
+    "type": "FRAME",
+    "texts": [
+     "Add a weekly objective"
+    ]
+   },
+   {
+    "file": "134_curriculum_objectives_week_1_add_a_weekly_objective_objectiv.png",
+    "name": "Curriculum / Objectives / Week 1 / Add a weekly objective (objective created)",
+    "figma_node": "3015:173257",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "July 10 - July 16, 2023",
+     "You can leave a comment or tag @ a mentor, teacher, or program coordinator to share this page."
+    ]
+   },
+   {
+    "file": "135_snackbar.png",
+    "name": "Snackbar",
+    "figma_node": "4661:33371",
+    "width": 328,
+    "height": 112,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "136_curriculum_objectives_week_1_comment_form_focused.png",
+    "name": "Curriculum / Objectives / Week 1 (Comment form focused)",
+    "figma_node": "3015:173277",
+    "width": 360,
+    "height": 1037,
+    "type": "FRAME",
+    "texts": [
+     "July 10 - July 16, 2023",
+     "You can leave a comment or tag @ a mentor, teacher, or program coordinator to share this page."
+    ]
+   },
+   {
+    "file": "137_curriculum_objectives_week_1_tag_someone.png",
+    "name": "Curriculum / Objectives / Week 1 (Tag someone)",
+    "figma_node": "3015:173295",
+    "width": 360,
+    "height": 1037,
+    "type": "FRAME",
+    "texts": [
+     "July 10 - July 16, 2023",
+     "You can leave a comment or tag @ a mentor, teacher, or program coordinator to share this page."
+    ]
+   },
+   {
+    "file": "138_curriculum_objectives_week_1_typing_to_tag.png",
+    "name": "Curriculum / Objectives / Week 1 (Typing to tag)",
+    "figma_node": "4635:33163",
+    "width": 360,
+    "height": 1037,
+    "type": "FRAME",
+    "texts": [
+     "July 10 - July 16, 2023",
+     "You can leave a comment or tag @ a mentor, teacher, or program coordinator to share this page."
+    ]
+   },
+   {
+    "file": "139_curriculum_objectives_week_1_tagged_someone.png",
+    "name": "Curriculum / Objectives / Week 1 (Tagged someone)",
+    "figma_node": "3015:173319",
+    "width": 360,
+    "height": 1037,
+    "type": "FRAME",
+    "texts": [
+     "July 10 - July 16, 2023",
+     "You can leave a comment or tag @ a mentor, teacher, or program coordinator to share this page."
+    ]
+   },
+   {
+    "file": "140_curriculum_objectives_week_1_typing_comment.png",
+    "name": "Curriculum / Objectives / Week 1 (Typing comment)",
+    "figma_node": "3843:134321",
+    "width": 360,
+    "height": 1085,
+    "type": "FRAME",
+    "texts": [
+     "July 10 - July 16, 2023",
+     "You can leave a comment or tag @ a mentor, teacher, or program coordinator to share this page."
+    ]
+   },
+   {
+    "file": "141_curriculum_objectives_week_1_after_comment.png",
+    "name": "Curriculum / Objectives / Week 1 (After Comment)",
+    "figma_node": "3015:173365",
+    "width": 360,
+    "height": 880,
+    "type": "FRAME",
+    "texts": [
+     "July 10 - July 16, 2023"
+    ]
+   },
+   {
+    "file": "142_curriculum_calendar_monthly.png",
+    "name": "Curriculum / Calendar (Monthly)",
+    "figma_node": "3015:173457",
+    "width": 360,
+    "height": 1260,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "143_curriculum_calendar_weekly.png",
+    "name": "Curriculum / Calendar (Weekly)",
+    "figma_node": "3015:173588",
+    "width": 360,
+    "height": 1020,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "144_curriculum_calendar_weekly_no_daily_agenda.png",
+    "name": "Curriculum / Calendar (Weekly, No daily agenda))",
+    "figma_node": "3015:173696",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "145_curriculum_calendar_weekly_no_class.png",
+    "name": "Curriculum / Calendar (Weekly, No class)",
+    "figma_node": "4738:35168",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "146_curriculum_calendar_weekly_navigate_to_previous_week.png",
+    "name": "Curriculum / Calendar (Weekly, navigate to previous week)",
+    "figma_node": "3871:164534",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "147_curriculum_calendar_weekly_absent_class.png",
+    "name": "Curriculum / Calendar (Weekly, Absent class)",
+    "figma_node": "3487:31226",
+    "width": 360,
+    "height": 1048,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "148_curriculum_calendar_daily.png",
+    "name": "Curriculum / Calendar (Daily)",
+    "figma_node": "3015:173796",
+    "width": 360,
+    "height": 1840,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "149_curriculum_objectives_with_comment_notification_for_week_1.png",
+    "name": "Curriculum / Objectives (with comment notification for Week 1)",
+    "figma_node": "3015:173174",
+    "width": 360,
+    "height": 1312,
+    "type": "FRAME",
+    "texts": [
+     "Term goal",
+     "Weekly objectives",
+     "Start planning the class by setting objectives",
+     "Add extra week",
+     "Edit the class setting",
+     "You can edit the class setting such as student lists, level of students."
+    ]
+   },
+   {
+    "file": "150_curriculum_objectives_edit_the_term_goal.png",
+    "name": "Curriculum / Objectives / Edit the term goal",
+    "figma_node": "4661:33379",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "151_curriculum_objectives_edit_the_class.png",
+    "name": "Curriculum / Objectives / Edit the class",
+    "figma_node": "4661:33475",
+    "width": 360,
+    "height": 1708,
+    "type": "FRAME",
+    "texts": [
+     "Class information",
+     "Term",
+     "Term 2, 2023",
+     "Start date",
+     "July 10, 2023",
+     "Subject",
+     "Literacy",
+     "Class time",
+     "AM",
+     "Level of students",
+     "Paragraph",
+     "Students",
+     "14 Students added",
+     "Finish the class",
+     "After AUG 20, 2023, you can mark as completed.",
+     "Delete class",
+     "It will permanently delete the class."
+    ]
+   },
+   {
+    "file": "152_curriculum_objectives_edit_the_class_class_information.png",
+    "name": "Curriculum / Objectives / Edit the class / Class information",
+    "figma_node": "4661:34100",
+    "width": 360,
+    "height": 888,
+    "type": "FRAME",
+    "texts": [
+     "*Tip: Remember to create separate classes for each subject, like one for Literacy and another for Numeracy."
+    ]
+   },
+   {
+    "file": "153_curriculum_objectives_edit_the_class_edit_students.png",
+    "name": "Curriculum / Objectives / Edit the class / Edit students",
+    "figma_node": "4661:34357",
+    "width": 360,
+    "height": 1248,
+    "type": "FRAME",
+    "texts": [
+     "14",
+     "Students added"
+    ]
+   },
+   {
+    "file": "154_curriculum_objectives_week_3_more_comments_and_objectives.png",
+    "name": "Curriculum / Objectives / Week 3 (More comments and objectives)",
+    "figma_node": "3843:136492",
+    "width": 360,
+    "height": 1328,
+    "type": "FRAME",
+    "texts": [
+     "July 24 - July 30, 2023"
+    ]
+   },
+   {
+    "file": "155_curriculum_objectives_week_3_menu_for_the_selected_objective.png",
+    "name": "Curriculum / Objectives / Week 3 (Menu for the selected objective)",
+    "figma_node": "4661:34838",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "July 24 - July 30, 2023"
+    ]
+   },
+   {
+    "file": "156_curriculum_objectives_week_3_edit_the_weekly_objective.png",
+    "name": "Curriculum / Objectives / Week 3 / Edit the weekly objective",
+    "figma_node": "4674:36690",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Edit the weekly objective"
+    ]
+   },
+   {
+    "file": "157_curriculum_objectives_week_3_menu_for_the_selected_comment.png",
+    "name": "Curriculum / Objectives / Week 3 (Menu for the selected comment)",
+    "figma_node": "4661:35403",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "July 24 - July 30, 2023"
+    ]
+   },
+   {
+    "file": "158_curriculum_objectives_week_3_comment_section_active.png",
+    "name": "Curriculum / Objectives / Week 3 (Comment section active)",
+    "figma_node": "4674:36790",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "July 24 - July 30, 2023"
+    ]
+   },
+   {
+    "file": "159_curriculum_objectives_week_3.png",
+    "name": "Curriculum / Objectives / Week 3",
+    "figma_node": "4674:38760",
+    "width": 360,
+    "height": 1328,
+    "type": "FRAME",
+    "texts": [
+     "July 24 - July 30, 2023"
+    ]
+   },
+   {
+    "file": "160_curriculum_objectives_week_5.png",
+    "name": "Curriculum / Objectives / Week 5",
+    "figma_node": "8893:35464",
+    "width": 360,
+    "height": 1328,
+    "type": "FRAME",
+    "texts": [
+     "July 24 - July 30, 2023"
+    ]
+   },
+   {
+    "file": "161_profile.png",
+    "name": "Profile",
+    "figma_node": "8893:35642",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Joyce Wood"
+    ]
+   },
+   {
+    "file": "162_curriculum_objectives_week_4.png",
+    "name": "Curriculum / Objectives / Week 4",
+    "figma_node": "4674:38957",
+    "width": 360,
+    "height": 948,
+    "type": "FRAME",
+    "texts": [
+     "July 31 - August 6, 2023",
+     "You can leave a comment or tag @ a mentor, teacher, or program coordinator to share this page."
+    ]
+   },
+   {
+    "file": "163_student_student_profile.png",
+    "name": "🙍 Student (Student Profile)",
+    "figma_node": "4509:39513",
+    "width": 3136,
+    "height": 1127,
+    "type": "FRAME",
+    "texts": [
+     "Student Profile (Flow 5)",
+     "Click      for prototype",
+     "View as prototype"
+    ]
+   },
+   {
+    "file": "164_student_profiles_empty.png",
+    "name": "Student Profiles / Empty",
+    "figma_node": "4844:32152",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "No students",
+     "Please set up a new class in our learning app to view your students."
+    ]
+   },
+   {
+    "file": "165_student_first_students_roster_literacy.png",
+    "name": "Student / First Students Roster/Literacy",
+    "figma_node": "3908:34344",
+    "width": 360,
+    "height": 1404,
+    "type": "FRAME",
+    "texts": [
+     "14",
+     "Students",
+     "Go to all student lists to find all student profiles of your school."
+    ]
+   },
+   {
+    "file": "166_all_student_lists_create_profile.png",
+    "name": "All student lists + Create profile",
+    "figma_node": "10320:56348",
+    "width": 328,
+    "height": 232,
+    "type": "FRAME",
+    "texts": [
+     "Go to all student lists to find all student profiles of your school."
+    ]
+   },
+   {
+    "file": "167_bottom_sheets_text_based_menu_3.png",
+    "name": "Bottom Sheets / Text based menu",
+    "figma_node": "4315:156671",
+    "width": 360,
+    "height": 288,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "168_student_after_sorted_literacy.png",
+    "name": "Student / After sorted/Literacy",
+    "figma_node": "4404:115327",
+    "width": 360,
+    "height": 1404,
+    "type": "FRAME",
+    "texts": [
+     "14",
+     "Students",
+     "Go to all student lists to find all student profiles of your school."
+    ]
+   },
+   {
+    "file": "169_student_first_students_roster_addition.png",
+    "name": "Student / First Students Roster/Addition",
+    "figma_node": "4881:34299",
+    "width": 360,
+    "height": 1404,
+    "type": "FRAME",
+    "texts": [
+     "14",
+     "Students",
+     "Go to all student lists to find all student profiles of your school."
+    ]
+   },
+   {
+    "file": "170_bottom_sheets_text_based_menu_4.png",
+    "name": "Bottom Sheets / Text based menu",
+    "figma_node": "4881:34324",
+    "width": 360,
+    "height": 288,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "171_student_after_sorted_addition.png",
+    "name": "Student / After sorted/Addition",
+    "figma_node": "4881:34325",
+    "width": 360,
+    "height": 1404,
+    "type": "FRAME",
+    "texts": [
+     "14",
+     "Students",
+     "Go to all student lists to find all student profiles of your school."
+    ]
+   },
+   {
+    "file": "172_student_individual_student_profile_no_record_of_class_yet.png",
+    "name": "Student / Individual student profile - no record of class yet",
+    "figma_node": "3920:35389",
+    "width": 360,
+    "height": 904,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "173_student_individual_student_profile_showing_records.png",
+    "name": "Student / Individual student profile - showing records",
+    "figma_node": "4054:180204",
+    "width": 360,
+    "height": 904,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "174_student_individual_studnet_profile_progress_1.png",
+    "name": "Student / Individual studnet profile / Progress - 1",
+    "figma_node": "3924:41567",
+    "width": 360,
+    "height": 840,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "175_student_individual_student_profile_progress_3.png",
+    "name": "Student / Individual student profile / Progress - 3",
+    "figma_node": "4797:124031",
+    "width": 360,
+    "height": 1040,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "176_student_individual_studnet_profile_progress_add_progress_1.png",
+    "name": "Student / Individual studnet profile / Progress / Add progress - 1",
+    "figma_node": "3928:166509",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Progress"
+    ]
+   },
+   {
+    "file": "177_student_individual_studnet_profile_progress_add_progress_2.png",
+    "name": "Student / Individual studnet profile / Progress / Add progress - 2",
+    "figma_node": "3928:167933",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Progress"
+    ]
+   },
+   {
+    "file": "178_student_individual_studnet_profile_progress_add_progress_3.png",
+    "name": "Student / Individual studnet profile / Progress / Add progress - 3",
+    "figma_node": "3928:168929",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Progress"
+    ]
+   },
+   {
+    "file": "179_student_individual_studnet_profile_progress_add_progress_4.png",
+    "name": "Student / Individual studnet profile / Progress / Add progress - 4",
+    "figma_node": "3928:169424",
+    "width": 360,
+    "height": 835,
+    "type": "FRAME",
+    "texts": [
+     "Progress"
+    ]
+   },
+   {
+    "file": "180_student_individual_studnet_profile_progress_add_progress_5.png",
+    "name": "Student / Individual studnet profile / Progress / Add progress - 5",
+    "figma_node": "3928:171228",
+    "width": 360,
+    "height": 835,
+    "type": "FRAME",
+    "texts": [
+     "Progress"
+    ]
+   },
+   {
+    "file": "181_student_individual_studnet_profile_progress_add_progress_6.png",
+    "name": "Student / Individual studnet profile / Progress / Add progress - 6",
+    "figma_node": "3928:171896",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Progress"
+    ]
+   },
+   {
+    "file": "182_student_individual_studnet_profile_progress_add_progress_7.png",
+    "name": "Student / Individual studnet profile / Progress / Add progress - 7",
+    "figma_node": "3928:172553",
+    "width": 360,
+    "height": 840,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "183_student_individual_studnet_profile_progress_add_progress_8.png",
+    "name": "Student / Individual studnet profile / Progress / Add progress - 8",
+    "figma_node": "4534:39219",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Progress"
+    ]
+   },
+   {
+    "file": "184_student_individual_studnet_profile_progress_add_progress_err.png",
+    "name": "Student / Individual studnet profile / Progress / Add progress - Error",
+    "figma_node": "5267:42028",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Progress"
+    ]
+   },
+   {
+    "file": "185_student_individual_student_profile_attendance.png",
+    "name": "Student / Individual student profile / Attendance",
+    "figma_node": "3947:32653",
+    "width": 360,
+    "height": 860,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "186_student_individual_student_profile_assessments_incomplete.png",
+    "name": "Student / Individual student profile / Assessments - Incomplete",
+    "figma_node": "3947:32815",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Baseline",
+     "Jason’s baseline level has not been assessed yet.",
+     "Endline",
+     "Jason’s endline level has not been assessed yet."
+    ]
+   },
+   {
+    "file": "187_student_individual_student_profile_assessments_incomplete_2.png",
+    "name": "Student / Individual student profile / Assessments - Incomplete",
+    "figma_node": "9799:71713",
+    "width": 360,
+    "height": 976,
+    "type": "FRAME",
+    "texts": [
+     "Update student’s grade",
+     "Input grade number (from 2 to 8) to update grade.",
+     "Student grade history",
+     "3rd grade",
+     "Updated by Jane at 17/12/2023",
+     "He attended all classes required for 2nd grade and ready for 3rd grade.",
+     "2nd grade",
+     "Updated by Katie at 23/07/2023",
+     "Initial update"
+    ]
+   },
+   {
+    "file": "188_student_individual_student_profile_assessments_baseline_asse.png",
+    "name": "Student / Individual student profile / Assessments / Baseline Assessment",
+    "figma_node": "3947:33161",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Basic english learning levels",
+     "Overline",
+     "Story",
+     "Supporting line text lorem ipsum dolor sit amet, consectetur.",
+     "100+"
+    ]
+   },
+   {
+    "file": "189_student_individual_student_profile_assessments_baseline_fill.png",
+    "name": "Student / Individual student profile / Assessments / Baseline - Filled",
+    "figma_node": "3947:33437",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Baseline",
+     "Endline",
+     "Jason’s endline level has not been assessed yet."
+    ]
+   },
+   {
+    "file": "190_student_individual_student_profile_assessments_numeracy_base.png",
+    "name": "Student / Individual student profile / Assessments / Numeracy / Baseline - Filled",
+    "figma_node": "5100:56985",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Baseline",
+     "Number recognition",
+     "1 Digit",
+     "2 Digit",
+     "3 Digit",
+     "Paragraph",
+     "Story",
+     "100%",
+     "Operations",
+     "Addition",
+     "Subtraction",
+     "Multiplication",
+     "Division",
+     "WP 1",
+     "WP 2",
+     "17%",
+     "Endline",
+     "Jason’s endline level has not been assessed yet."
+    ]
+   },
+   {
+    "file": "191_student_individual_student_profile_assessments_numeracy_endl.png",
+    "name": "Student / Individual student profile / Assessments / Numeracy / Endline - Filled",
+    "figma_node": "5100:57164",
+    "width": 360,
+    "height": 996,
+    "type": "FRAME",
+    "texts": [
+     "Baseline",
+     "Number Recognition",
+     "1 Digit",
+     "2 Digit",
+     "3 Digit",
+     "Paragraph",
+     "Story",
+     "100%",
+     "Operations",
+     "Addition",
+     "Subtraction",
+     "Multiplication",
+     "Division",
+     "WP 1",
+     "WP 2",
+     "17%",
+     "Endline",
+     "33%"
+    ]
+   },
+   {
+    "file": "192_student_individual_student_profile_assessments_endline_asses.png",
+    "name": "Student / Individual student profile / Assessments / Endline Assessment",
+    "figma_node": "3947:33723",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Basic english learning levels",
+     "Overline",
+     "Story",
+     "Supporting line text lorem ipsum dolor sit amet, consectetur.",
+     "100+",
+     "Story Level Questions"
+    ]
+   },
+   {
+    "file": "193_student_individual_student_profile_assessments_baseline_asse_2.png",
+    "name": "Student / Individual student profile / Assessments / Baseline Assessment - Numeracy",
+    "figma_node": "5100:56425",
+    "width": 360,
+    "height": 1104,
+    "type": "FRAME",
+    "texts": [
+     "Number recognition",
+     "Level 1",
+     "Operations",
+     "Level 2",
+     "Level 3",
+     "Level 4",
+     "Level 5"
+    ]
+   },
+   {
+    "file": "194_student_individual_student_profile_assessments_endline_asses_2.png",
+    "name": "Student / Individual student profile / Assessments / Endline Assessment - Numeracy",
+    "figma_node": "5100:56777",
+    "width": 360,
+    "height": 1094,
+    "type": "FRAME",
+    "texts": [
+     "Number recognition",
+     "Level 1",
+     "Operations",
+     "Level 2",
+     "Level 3",
+     "Level 4",
+     "Level 5"
+    ]
+   },
+   {
+    "file": "195_student_individual_student_profile_assessments_completed.png",
+    "name": "Student / Individual student profile / Assessments - Completed",
+    "figma_node": "3947:34032",
+    "width": 360,
+    "height": 1024,
+    "type": "FRAME",
+    "texts": [
+     "Baseline",
+     "Endline",
+     "Story-Level Questions",
+     "Question 1",
+     "Question 2",
+     "50%"
+    ]
+   },
+   {
+    "file": "196_home_apply_for_lesson_off_completed.png",
+    "name": "Home / Apply for Lesson Off / Completed",
+    "figma_node": "5093:57955",
+    "width": 360,
+    "height": 868,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "197_lead_teacher_view_home.png",
+    "name": "Lead teacher view / Home",
+    "figma_node": "9718:39779",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "No class set for this term.",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "198_studnet_profiles_empty.png",
+    "name": "Studnet Profiles / Empty",
+    "figma_node": "10320:54995",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "No students assigned",
+     "Set up a new class in our learning app to view your students.",
+     "All school students",
+     "Go to all student lists to find all student profiles of your school."
+    ]
+   },
+   {
+    "file": "199_student_after_sorted_addition_2.png",
+    "name": "Student / After sorted/Addition",
+    "figma_node": "10320:55503",
+    "width": 360,
+    "height": 1420,
+    "type": "FRAME",
+    "texts": [
+     "14",
+     "Students",
+     "Go to all student lists to find all student profiles of your school."
+    ]
+   },
+   {
+    "file": "200_student_create_student_profile.png",
+    "name": "Student / Create student profile",
+    "figma_node": "10320:55533",
+    "width": 360,
+    "height": 1196,
+    "type": "FRAME",
+    "texts": [
+     "* Input number only from date, month, and year"
+    ]
+   },
+   {
+    "file": "201_student_all_student_lists_default.png",
+    "name": "Student / All student lists (default)",
+    "figma_node": "10320:55555",
+    "width": 360,
+    "height": 1268,
+    "type": "FRAME",
+    "texts": [
+     "89",
+     "Students"
+    ]
+   },
+   {
+    "file": "202_student_all_student_lists_student_profile.png",
+    "name": "Student / All student lists / Student profile",
+    "figma_node": "10320:55582",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Additional Notes",
+     "He transferred from Okore"
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Add / Navigate to archived classes",
+  "folder": "screens/02_add_navigate_to_archived_classes",
+  "figma_node": "9261:34099",
+  "screens": [
+   {
+    "file": "001_bottom_sheets.png",
+    "name": "Bottom sheets",
+    "figma_node": "9011:36773",
+    "width": 360,
+    "height": 569,
+    "type": "FRAME",
+    "texts": [
+     "Current Classes",
+     "Past Classes",
+     "VIEW ONLY",
+     "TERM 2, 2022 - MATH (PM)",
+     "Addition",
+     "TERM 1, 2022 - LITERACY (PM)",
+     "Paragraph"
+    ]
+   },
+   {
+    "file": "002_3_curriculum_objectives.png",
+    "name": "3. Curriculum / Objectives",
+    "figma_node": "8930:34454",
+    "width": 360,
+    "height": 1316,
+    "type": "FRAME",
+    "texts": [
+     "Term Goal",
+     "Weekly Objectives",
+     "Start planning the class by setting objectives",
+     "Add extra week",
+     "Edit the class setting",
+     "You can edit the class setting such as student lists, level of students."
+    ]
+   },
+   {
+    "file": "003_past_classes_objectives_view_default.png",
+    "name": "Past classes - Objectives view (default)",
+    "figma_node": "9566:36321",
+    "width": 360,
+    "height": 1104,
+    "type": "FRAME",
+    "texts": [
+     "Term goal",
+     "Weekly objectives",
+     "Click below to view past objectives for each week",
+     "Student List",
+     "Term 1, 2022",
+     "View"
+    ]
+   },
+   {
+    "file": "004_past_classes_calendar_monthly.png",
+    "name": "Past Classes - Calendar (Monthly)",
+    "figma_node": "9566:36383",
+    "width": 360,
+    "height": 1136,
+    "type": "FRAME",
+    "texts": [
+     "Past class"
+    ]
+   },
+   {
+    "file": "005_past_classes_calendar_weekly_no_daily_agenda.png",
+    "name": "Past Classes - Calendar (Weekly, No daily agenda))",
+    "figma_node": "9566:36396",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Past class"
+    ]
+   },
+   {
+    "file": "006_past_classes_calendar_daily.png",
+    "name": "Past Classes - Calendar (Daily)",
+    "figma_node": "9566:36409",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Past class"
+    ]
+   },
+   {
+    "file": "007_past_classes_objectives_week_2.png",
+    "name": "Past Classes / Objectives / Week 2",
+    "figma_node": "9566:36421",
+    "width": 360,
+    "height": 1028,
+    "type": "FRAME",
+    "texts": [
+     "July 10 - July 16, 2022",
+     "Week 1 objectives"
+    ]
+   },
+   {
+    "file": "008_past_classes_selected_date_s_daily_activity.png",
+    "name": "Past classes / Selected date's daily activity",
+    "figma_node": "9575:38649",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - Today",
+     "July 11, Tuesday",
+     "Past class"
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Lead teacher / Home",
+  "folder": "screens/03_lead_teacher_home",
+  "figma_node": "8991:36130",
+  "screens": [
+   {
+    "file": "001_home.png",
+    "name": "Home",
+    "figma_node": "8926:37369",
+    "width": 360,
+    "height": 868,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "002_home_lead_teacher_admin.png",
+    "name": "Home / Lead teacher admin",
+    "figma_node": "8926:43218",
+    "width": 360,
+    "height": 1052,
+    "type": "FRAME",
+    "texts": [
+     "Manage students",
+     "View student lists or create new student profiles of Kodiaga.",
+     "Manage teachers",
+     "View all teacher lists and their classes, or lesson off request from Kodiaga.",
+     "Manage school",
+     "View Kodiaga’s school reports or send a notification to all teachers."
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Lead teacher / Managing studens",
+  "folder": "screens/04_lead_teacher_managing_studens",
+  "figma_node": "9614:67740",
+  "screens": [
+   {
+    "file": "001_create_student_profile_default.png",
+    "name": "Create student profile (default)",
+    "figma_node": "8964:44210",
+    "width": 360,
+    "height": 1392,
+    "type": "FRAME",
+    "texts": [
+     "Add student at Kodiaga",
+     "Input student information to create a student profile at Kodiaga.",
+     "* Input number only from date, month, and year",
+     "Continue add another students at the selected school, or save the profile and finish."
+    ]
+   },
+   {
+    "file": "002_create_student_profile_in_process.png",
+    "name": "Create student profile (in process)",
+    "figma_node": "8977:35432",
+    "width": 360,
+    "height": 1492,
+    "type": "FRAME",
+    "texts": [
+     "Add student at Kodiaga",
+     "Input student information to create a student profile at Kodiaga.",
+     "* Input number only from date, month, and year",
+     "Continue add another students at the selected school, or save the profile and finish."
+    ]
+   },
+   {
+    "file": "003_create_student_profile_in_process_2.png",
+    "name": "Create student profile (in process)",
+    "figma_node": "10168:50836",
+    "width": 360,
+    "height": 1636,
+    "type": "FRAME",
+    "texts": [
+     "Add student at Kodiaga",
+     "Input student information to create a student profile at Kodiaga.",
+     "* Input number only from date, month, and year",
+     "Continue add another students at the selected school, or save the profile and finish."
+    ]
+   },
+   {
+    "file": "004_create_student_profile_filled.png",
+    "name": "Create student profile (filled)",
+    "figma_node": "9770:70248",
+    "width": 360,
+    "height": 1392,
+    "type": "FRAME",
+    "texts": [
+     "Add student at Kodiaga",
+     "Input student information to create a student profile at Kodiaga.",
+     "* Input number only from date, month, and year",
+     "Continue add another students at the selected school, or save the profile and finish."
+    ]
+   },
+   {
+    "file": "005_create_student_profile_filled_2.png",
+    "name": "Create student profile (filled)",
+    "figma_node": "10033:80115",
+    "width": 360,
+    "height": 1196,
+    "type": "FRAME",
+    "texts": [
+     "Edit student profile",
+     "* Input number only from date, month, and year"
+    ]
+   },
+   {
+    "file": "006_create_student_profile_missing_fields.png",
+    "name": "Create student profile (missing fields)",
+    "figma_node": "9770:70616",
+    "width": 360,
+    "height": 1492,
+    "type": "FRAME",
+    "texts": [
+     "Add student at Kodiaga",
+     "Input student information to create a student profile at Kodiaga.",
+     "* Input number only from date, month, and year",
+     "Continue add another students at the selected school, or save the profile and finish."
+    ]
+   },
+   {
+    "file": "007_student_lists_default.png",
+    "name": "Student lists (default)",
+    "figma_node": "8977:35740",
+    "width": 360,
+    "height": 1268,
+    "type": "FRAME",
+    "texts": [
+     "89",
+     "Students"
+    ]
+   },
+   {
+    "file": "008_student_lists_student_profile.png",
+    "name": "Student lists / Student profile",
+    "figma_node": "8984:36037",
+    "width": 360,
+    "height": 1160,
+    "type": "FRAME",
+    "texts": [
+     "Additional Notes",
+     "He transferred from Okore",
+     "Current class",
+     "Click below button to see Jason’s progress on each class for Term 2, 2023.",
+     "Literacy",
+     "13/14 presented",
+     "Paragraph",
+     "Teacher: Jane",
+     "Math",
+     "Subtraction",
+     "Teacher: Davison",
+     "Past class",
+     "Click below button to see Jason’s record for previous classes."
+    ]
+   },
+   {
+    "file": "009_student_lists_student_profile_past_class.png",
+    "name": "Student lists / Student profile / Past class",
+    "figma_node": "9032:67127",
+    "width": 360,
+    "height": 968,
+    "type": "FRAME",
+    "texts": [
+     "Term 1, 2023",
+     "Literacy",
+     "Attendance: 28/30 presented\nBaseline: Paragraph\nEndline: Paragraph",
+     "Math",
+     "Attendance: 28/30 presented\nBaseline: Substraction\nEndline: Substraction",
+     "Term 3, 2022",
+     "Attendance: 27/30 presented\nBaseline: Word\nEndline: Paragraph",
+     "Attendance: 27/30 presented\nBaseline: Addition\nEndline: Subtraction"
+    ]
+   },
+   {
+    "file": "010_student_lists_student_profile_student_profile_of_selected_cl.png",
+    "name": "Student lists / Student profile / Student profile of selected class",
+    "figma_node": "9747:40036",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "011_bottom_sheets_text_based_menu.png",
+    "name": "Bottom Sheets / Text based menu",
+    "figma_node": "8991:36394",
+    "width": 360,
+    "height": 192,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "012_snackbar.png",
+    "name": "Snackbar",
+    "figma_node": "9720:39867",
+    "width": 328,
+    "height": 112,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "013_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "9720:40067",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "014_card_admin_2.png",
+    "name": "Card / admin",
+    "figma_node": "9720:40077",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "015_card_student_dashboard_menu.png",
+    "name": "Card / Student Dashboard Menu",
+    "figma_node": "9031:67054",
+    "width": 327,
+    "height": 88,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "016_card_student_dashboard_menu_2.png",
+    "name": "Card / Student Dashboard Menu",
+    "figma_node": "9031:67064",
+    "width": 327,
+    "height": 88,
+    "type": "INSTANCE",
+    "texts": []
+   }
+  ]
+ },
+ {
+  "section": "Lead teacher / Managing teachers / Teacher lists",
+  "folder": "screens/05_lead_teacher_managing_teachers_teacher_lists",
+  "figma_node": "9614:67741",
+  "screens": [
+   {
+    "file": "001_teacher_lists.png",
+    "name": "Teacher lists",
+    "figma_node": "8991:36131",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "2",
+     "Teachers"
+    ]
+   },
+   {
+    "file": "002_teacher_lists_teacher_profile.png",
+    "name": "Teacher lists / Teacher profile",
+    "figma_node": "8994:36415",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Current classes",
+     "Literacy",
+     "13 students",
+     "Paragraph",
+     "Morning",
+     "Math",
+     "20 students",
+     "Subtraction",
+     "Afternoon"
+    ]
+   },
+   {
+    "file": "003_bottom_sheets_text_based_menu.png",
+    "name": "Bottom Sheets / Text based menu",
+    "figma_node": "9720:40019",
+    "width": 360,
+    "height": 192,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "004_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "9720:40087",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   }
+  ]
+ },
+ {
+  "section": "Lead teacher / Managing teachers / Selected teacher's lesson plan",
+  "folder": "screens/06_lead_teacher_managing_teachers_selected_teacher_s_lesson_plan",
+  "figma_node": "9614:67743",
+  "screens": [
+   {
+    "file": "001_selected_teacher_s_mode_default_curriculum.png",
+    "name": "Selected teacher's mode (default - curriculum)",
+    "figma_node": "10244:57913",
+    "width": 360,
+    "height": 1035,
+    "type": "FRAME",
+    "texts": [
+     "Term goal",
+     "Weekly objectives",
+     "Click below to view past objectives for each week",
+     "Term 1, 2022",
+     "View"
+    ]
+   },
+   {
+    "file": "002_selected_teacher_s_mode_curriculum_calendar_monthly.png",
+    "name": "Selected teacher's mode (curriculum/calendar, monthly)",
+    "figma_node": "10244:57939",
+    "width": 360,
+    "height": 1152,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "003_selected_teacher_s_mode_curriculum_calendar_weekly.png",
+    "name": "Selected teacher's mode (curriculum/calendar, weekly)",
+    "figma_node": "10244:57952",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "004_selected_teacher_s_mode_home.png",
+    "name": "Selected teacher's mode (home)",
+    "figma_node": "10244:57965",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023"
+    ]
+   },
+   {
+    "file": "005_selected_teacher_s_mode_curriculum_calendar_daily.png",
+    "name": "Selected teacher's mode (curriculum/calendar, daily)",
+    "figma_node": "10244:57980",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": []
+   },
+   {
+    "file": "006_selected_teacher_s_mode_attendance.png",
+    "name": "Selected teacher's mode / attendance",
+    "figma_node": "10244:57992",
+    "width": 360,
+    "height": 1296,
+    "type": "FRAME",
+    "texts": [
+     "Check the attended students and press the confirm button below.",
+     "0",
+     "Students attended",
+     "Select All",
+     "Deselect All",
+     "Sort"
+    ]
+   },
+   {
+    "file": "007_past_classes_objectives_week_8.png",
+    "name": "Past Classes / Objectives / Week 8",
+    "figma_node": "10244:58041",
+    "width": 360,
+    "height": 1028,
+    "type": "FRAME",
+    "texts": [
+     "July 10 - July 16, 2023"
+    ]
+   },
+   {
+    "file": "008_selected_teacher_s_mode_daily_agenda.png",
+    "name": "Selected teacher's mode / Daily agenda",
+    "figma_node": "10244:58057",
+    "width": 360,
+    "height": 914,
+    "type": "FRAME",
+    "texts": [
+     "WEEK 1 - Today",
+     "July 11, Tuesday"
+    ]
+   },
+   {
+    "file": "009_selected_teacher_s_mode_student_list.png",
+    "name": "Selected teacher's mode / Student list",
+    "figma_node": "10244:58071",
+    "width": 360,
+    "height": 1310,
+    "type": "FRAME",
+    "texts": [
+     "14",
+     "Students",
+     "Go to all student lists to find all student profiles of your school."
+    ]
+   },
+   {
+    "file": "010_card_daily_agenda_preview_weekly_and_monthly_calendar.png",
+    "name": "Card / Daily Agenda Preview - Weekly and Monthly Calendar",
+    "figma_node": "10273:108560",
+    "width": 328,
+    "height": 400,
+    "type": "INSTANCE",
+    "texts": []
+   }
+  ]
+ },
+ {
+  "section": "Lead teacher / Lesson off requests",
+  "folder": "screens/07_lead_teacher_lesson_off_requests",
+  "figma_node": "9535:35958",
+  "screens": [
+   {
+    "file": "001_lesson_off_requests_pending.png",
+    "name": "Lesson off requests (pending)",
+    "figma_node": "9647:37945",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Jane Mood",
+     "Kodiaga",
+     "Mon 12 - Wed 14, Feb 2024",
+     "Family emergency",
+     "Maina Kariuki",
+     "Fri 4 - Mon 7, Mar 2024",
+     "Visiting family"
+    ]
+   },
+   {
+    "file": "002_lesson_off_requests_approved.png",
+    "name": "Lesson off requests (approved)",
+    "figma_node": "10165:50202",
+    "width": 360,
+    "height": 899,
+    "type": "FRAME",
+    "texts": [
+     "Muthoni Njeri",
+     "Kodiaga",
+     "Fri 9, Jan 2024",
+     "I’m sick.",
+     "Jane Mood",
+     "Wed 31, Dec 2023 - Fri 2, Jan 2024",
+     "Vacation",
+     "Maina Kariuki",
+     "Thr 18, Dec 2023",
+     "I have a fever."
+    ]
+   },
+   {
+    "file": "003_lesson_off_requests_approved_2.png",
+    "name": "Lesson off requests (approved)",
+    "figma_node": "10165:50847",
+    "width": 360,
+    "height": 899,
+    "type": "FRAME",
+    "texts": [
+     "Muthoni Njeri",
+     "Kodiaga",
+     "Fri 9, Jan 2024",
+     "I’m sick.",
+     "Jane Mood",
+     "Wed 31, Dec 2023 - Fri 2, Jan 2024",
+     "Vacation",
+     "Maina Kariuki",
+     "Thr 18, Dec 2023",
+     "I have a fever."
+    ]
+   },
+   {
+    "file": "004_lesson_off_request_request_detail_initial.png",
+    "name": "Lesson off request / Request detail (Initial)",
+    "figma_node": "9647:38111",
+    "width": 360,
+    "height": 846,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Mar 4, 2024",
+     "Mar 7, 2024",
+     "2",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Words, Paragraphs, Story",
+     "Math - Subtraction",
+     "Reason",
+     "Visiting family"
+    ]
+   },
+   {
+    "file": "005_lesson_off_request_request_detail_after_denied.png",
+    "name": "Lesson off request / Request detail (after denied)",
+    "figma_node": "9952:76193",
+    "width": 360,
+    "height": 854,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Nov 17, 2023",
+     "1",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Letter",
+     "Math - Addition",
+     "Reason",
+     "I’m sick.",
+     "18/11/2023 - Denied by Katie"
+    ]
+   },
+   {
+    "file": "006_lesson_off_request_request_detail_after_denied_and_approved.png",
+    "name": "Lesson off request / Request detail (after denied and approved)",
+    "figma_node": "9952:77004",
+    "width": 360,
+    "height": 874,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Nov 17, 2023",
+     "1",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Letter",
+     "Math - Addition",
+     "Reason",
+     "I’m sick.",
+     "18/11/2023 - Denied by Katie\n20/11/2023 - Approved by Katie"
+    ]
+   },
+   {
+    "file": "007_lesson_off_request_request_detail_after_approved.png",
+    "name": "Lesson off request / Request detail (after approved)",
+    "figma_node": "9952:76802",
+    "width": 360,
+    "height": 874,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Jan 9, 2024",
+     "1",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Beginner",
+     "Math - Addition, Multiplication",
+     "Reason",
+     "I’m sick.",
+     "18/11/2023 - Approved by Davison"
+    ]
+   },
+   {
+    "file": "008_lesson_off_request_request_detail_after_approved_and_denied.png",
+    "name": "Lesson off request / Request detail (after approved and denied)",
+    "figma_node": "9952:76900",
+    "width": 360,
+    "height": 894,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Jan 9, 2024",
+     "1",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Beginner",
+     "Math - Addition, Multiplication",
+     "Reason",
+     "I’m sick.",
+     "18/11/2023 - Approved by Davison 19/11/2023 - Denied by Joyce"
+    ]
+   },
+   {
+    "file": "009_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "9952:76109",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   }
+  ]
+ },
+ {
+  "section": "Lead teacher / School report",
+  "folder": "screens/08_lead_teacher_school_report",
+  "figma_node": "9609:67589",
+  "screens": [
+   {
+    "file": "001_lead_teacher_view_school_report_notification.png",
+    "name": "Lead teacher view/ school report / notification",
+    "figma_node": "9933:44012",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "New",
+     "Katie Lang tagged you at school report (Kodiaga)",
+     "You haven’t clocked in yet.",
+     "Clocked in at",
+     "12:00 PM",
+     "Clocked out at",
+     "5:00 PM",
+     "Hello @Joyce Wood, there were high absence at this school during this w...1w",
+     "Complete 3 objectives by the end of 16/07/23"
+    ]
+   },
+   {
+    "file": "002_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "9952:76149",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "003_lead_teacher_view_school_report.png",
+    "name": "Lead teacher view / school report",
+    "figma_node": "9959:78900",
+    "width": 360,
+    "height": 1204,
+    "type": "FRAME",
+    "texts": [
+     "Literacy (AM)",
+     "Paragraph, Story",
+     "Teacher",
+     "Jane Mood",
+     "Avg attendance rate",
+     "95% (13 students)",
+     "Beginner, Letter, Word",
+     "Katie Smith",
+     "96% (14 students)",
+     "Math (PM)",
+     "Addition,",
+     "92% (50 students)",
+     "Math (AM)",
+     "Subtraction, Multiplication, Division",
+     "You can leave a comment or @tag to share this page."
+    ]
+   },
+   {
+    "file": "004_lead_teacher_view_school_report_2.png",
+    "name": "Lead teacher view / school report",
+    "figma_node": "10072:49225",
+    "width": 360,
+    "height": 1204,
+    "type": "FRAME",
+    "texts": [
+     "Literacy (AM)",
+     "Paragraph, Story",
+     "Teacher",
+     "Jane Mood",
+     "Avg attendance rate",
+     "95% (13 students)",
+     "Beginner, Letter, Word",
+     "Katie Smith",
+     "96% (14 students)",
+     "Math (PM)",
+     "Addition,",
+     "92% (50 students)",
+     "Math (AM)",
+     "Subtraction, Multiplication, Division",
+     "You can leave a comment or @tag to share this page."
+    ]
+   },
+   {
+    "file": "005_lead_teacher_view_school_report_3.png",
+    "name": "Lead teacher view / school report",
+    "figma_node": "9959:77695",
+    "width": 360,
+    "height": 1660,
+    "type": "FRAME",
+    "texts": [
+     "Overview",
+     "Student (200)",
+     "92%",
+     "Avg attendance rate",
+     "1",
+     "Unenrolled",
+     "2",
+     "Transfered",
+     "Teacher (5)",
+     "96%",
+     "3",
+     "Lesson-off days",
+     "Daily attendance rate",
+     "View attendance rates of students and teachers.",
+     "You can leave a comment or @tag to share this page."
+    ]
+   },
+   {
+    "file": "006_lead_teacher_view_school_report_4.png",
+    "name": "Lead teacher view / school report",
+    "figma_node": "10091:81754",
+    "width": 360,
+    "height": 1472,
+    "type": "FRAME",
+    "texts": [
+     "Overview",
+     "Student (200)",
+     "92%",
+     "Avg attendance rate",
+     "1",
+     "Unenrolled",
+     "2",
+     "Transfered",
+     "Teacher (5)",
+     "96%",
+     "3",
+     "Lesson-off days",
+     "Daily attendance rate",
+     "View attendance rates of students and teachers.",
+     "You can leave a comment or @tag to share this page."
+    ]
+   },
+   {
+    "file": "007_card_student_attendance.png",
+    "name": "Card / Student Attendance",
+    "figma_node": "9959:78864",
+    "width": 328,
+    "height": 168,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "008_card_student_attendance_2.png",
+    "name": "Card / Student Attendance",
+    "figma_node": "9959:78882",
+    "width": 328,
+    "height": 168,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "009_bottom_sheets_class_switch.png",
+    "name": "Bottom Sheets / Class switch",
+    "figma_node": "9959:78694",
+    "width": 360,
+    "height": 184,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "010_bottom_sheets_class_switch_2.png",
+    "name": "Bottom Sheets / Class switch",
+    "figma_node": "9959:78732",
+    "width": 360,
+    "height": 428,
+    "type": "INSTANCE",
+    "texts": []
+   }
+  ]
+ },
+ {
+  "section": "Lead teacher / Send notification",
+  "folder": "screens/09_lead_teacher_send_notification",
+  "figma_node": "9614:68726",
+  "screens": [
+   {
+    "file": "001_send_notification_default.png",
+    "name": "Send notification (default)",
+    "figma_node": "9677:40938",
+    "width": 360,
+    "height": 824,
+    "type": "FRAME",
+    "texts": [
+     "Send a notification to teachers",
+     "Select school(s) and write a message to send a notification to teachers of selected school."
+    ]
+   },
+   {
+    "file": "002_send_notification_school_field_focused.png",
+    "name": "Send notification (school field focused)",
+    "figma_node": "9677:40953",
+    "width": 360,
+    "height": 924,
+    "type": "FRAME",
+    "texts": [
+     "Send a notification to teachers",
+     "Select school(s) and write a message to send a notification to teachers of selected school."
+    ]
+   },
+   {
+    "file": "003_home_notifications.png",
+    "name": "Home / Notifications",
+    "figma_node": "9677:40969",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "New",
+     "Set classes for term 1 Message for all schools",
+     "You haven’t clocked in yet.",
+     "Clocked in at",
+     "12:00 PM",
+     "Clocked out at",
+     "5:00 PM",
+     "Set classes for term 1, 2024 by January 14. The term will start from Januar... Now",
+     "Complete 3 objectives by the end of 16/07/23"
+    ]
+   },
+   {
+    "file": "004_home_notifications_message.png",
+    "name": "Home / Notifications / Message",
+    "figma_node": "9677:41003",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "School notification",
+     "Set classes for term 1",
+     "January 4, 2024",
+     "Set classes for term 1, 2024 by January 14. The term will start from January 17.\n\nSent by Joyce"
+    ]
+   },
+   {
+    "file": "005_push_notification_expanded.png",
+    "name": "Push notification (expanded)",
+    "figma_node": "9677:41025",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "FRIDAY, FEBRUARY 17",
+     "12:53",
+     "Mark as read",
+     "Set classes for term 1, 2024 by January 14. The term will start from January 17.",
+     "Set classes for term 1",
+     "Sawa App",
+     "now"
+    ]
+   },
+   {
+    "file": "006_push_notification_collapsed.png",
+    "name": "Push notification (collapsed)",
+    "figma_node": "9677:41048",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "FRIDAY, FEBRUARY 17",
+     "12:53",
+     "Set classes for term 1",
+     "Sawa App",
+     "now"
+    ]
+   },
+   {
+    "file": "007_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "9952:76169",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   }
+  ]
+ },
+ {
+  "section": "Mentor / Home",
+  "folder": "screens/10_mentor_home",
+  "figma_node": "9614:68716",
+  "screens": [
+   {
+    "file": "001_home.png",
+    "name": "Home",
+    "figma_node": "9645:37548",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "No class set for this term.",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "002_mentor_admin.png",
+    "name": "Mentor admin",
+    "figma_node": "9708:39682",
+    "width": 360,
+    "height": 1052,
+    "type": "FRAME",
+    "texts": [
+     "Manage students",
+     "View student lists or create new student profiles.",
+     "Manage teachers",
+     "View all teacher lists and their classes, or lesson off request.",
+     "Manage school",
+     "View school reports or send a notification to all teachers."
+    ]
+   },
+   {
+    "file": "003_bottom_sheets_switch_term_and_school_default.png",
+    "name": "Bottom Sheets / Switch term and school (default)",
+    "figma_node": "10184:59834",
+    "width": 360,
+    "height": 332,
+    "type": "FRAME",
+    "texts": [
+     "Switch class",
+     "Description"
+    ]
+   },
+   {
+    "file": "004_bottom_sheets_switch_term_and_school_selecting_a_school.png",
+    "name": "Bottom Sheets / Switch term and school - selecting a school",
+    "figma_node": "10184:59846",
+    "width": 360,
+    "height": 528,
+    "type": "FRAME",
+    "texts": [
+     "Switch class",
+     "Description"
+    ]
+   },
+   {
+    "file": "005_bottom_sheets_switch_term_and_school_inputted_school_and_ter.png",
+    "name": "Bottom Sheets / Switch term and school - inputted school and term",
+    "figma_node": "10184:59859",
+    "width": 360,
+    "height": 432,
+    "type": "FRAME",
+    "texts": [
+     "Switch class",
+     "Description"
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Mentor / Manage students",
+  "folder": "screens/11_mentor_manage_students",
+  "figma_node": "9614:68717",
+  "screens": [
+   {
+    "file": "001_create_student_profile.png",
+    "name": "Create student profile",
+    "figma_node": "9982:82663",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Choose a school to add student",
+     "Choose a school for creating a new student’s profile under the selected school.",
+     "4",
+     "Schools"
+    ]
+   },
+   {
+    "file": "002_create_student_profile_input_field_for_selected_school.png",
+    "name": "Create student profile - input field for selected school",
+    "figma_node": "9982:79991",
+    "width": 360,
+    "height": 1392,
+    "type": "FRAME",
+    "texts": [
+     "Add student at Kotetni",
+     "Input student information to create a student profile at Kotetni.",
+     "* Input number only from date, month, and year",
+     "Continue add another students at the selected school, or save the profile and finish."
+    ]
+   },
+   {
+    "file": "003_student_list.png",
+    "name": "Student list",
+    "figma_node": "9982:83588",
+    "width": 360,
+    "height": 880,
+    "type": "FRAME",
+    "texts": [
+     "Students from selected school",
+     "Click a school below to see student lists of the selected school.",
+     "4",
+     "Schools",
+     "Search a student",
+     "Type a student name to search from all the schools you're managing.",
+     "537",
+     "Students"
+    ]
+   },
+   {
+    "file": "004_student_list_lists_of_selected_school.png",
+    "name": "Student list / lists of selected school",
+    "figma_node": "9982:80071",
+    "width": 360,
+    "height": 1312,
+    "type": "FRAME",
+    "texts": [
+     "Students at Okore",
+     "200",
+     "Students"
+    ]
+   },
+   {
+    "file": "005_student_list_lists_of_selected_school_selected_student_profi.png",
+    "name": "Student list / lists of selected school / selected student profile",
+    "figma_node": "9982:80097",
+    "width": 360,
+    "height": 1421,
+    "type": "FRAME",
+    "texts": [
+     "Additional Notes",
+     "He dropped once at 2022.",
+     "Current class",
+     "Click below button to see Jason’s progress on each class for Term 2, 2023.",
+     "Literacy",
+     "13/14 presented",
+     "Paragraph",
+     "Teacher: Jane",
+     "Math",
+     "Subtraction",
+     "Teacher: Davison",
+     "Past class",
+     "Click below button to see Jason’s record for previous classes.",
+     "Change school status",
+     "Transfer the student to the different school, or drop the student from the current school."
+    ]
+   },
+   {
+    "file": "006_student_list_lists_of_selected_school_selected_student_profi_2.png",
+    "name": "Student list / lists of selected school / selected student profile / Transfer",
+    "figma_node": "10003:85515",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Transfer to other school",
+     "Use dropdown below and select the new school of the student.",
+     "19/11/2023",
+     "Transferred to Okore (Updated by Davison)",
+     "07/02/2022",
+     "Transferred to Robert Ouko (Updated by Millecent)",
+     "* Once you transfer the student, it will withdraw the current enrolled school and classes as well."
+    ]
+   },
+   {
+    "file": "007_student_list_lists_of_selected_school_selected_student_profi_3.png",
+    "name": "Student list / lists of selected school / selected student profile / Transfer - selecting school",
+    "figma_node": "10003:86179",
+    "width": 360,
+    "height": 996,
+    "type": "FRAME",
+    "texts": [
+     "Transfer to other school",
+     "Use dropdown below and select the new school of the student.",
+     "19/11/2023",
+     "Transferred to Okore (Updated by Davison)",
+     "07/02/2022",
+     "Transferred to Robert Ouko (Updated by Millecent)",
+     "* Once you transfer the student, it will withdraw the current enrolled school and classes as well."
+    ]
+   },
+   {
+    "file": "008_student_list_lists_of_selected_school_selected_student_profi_4.png",
+    "name": "Student list / lists of selected school / selected student profile / Transfer - error",
+    "figma_node": "10008:86313",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Transfer to other school",
+     "Use dropdown below and select the new school of the student.",
+     "19/11/2023",
+     "Transferred to Okore (Updated by Davison)",
+     "07/02/2022",
+     "Transferred to Robert Ouko (Updated by Millecent)",
+     "* Once you transfer the student, it will withdraw the current enrolled school and classes as well."
+    ]
+   },
+   {
+    "file": "009_student_list_lists_of_selected_school_selected_student_profi_5.png",
+    "name": "Student list / lists of selected school / selected student profile / Transfer - filled",
+    "figma_node": "10033:80888",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Transfer to other school",
+     "Use dropdown below and select the new school of the student.",
+     "19/11/2023",
+     "Transferred to Okore (Updated by Davison)",
+     "07/02/2022",
+     "Transferred to Robert Ouko (Updated by Millecent)",
+     "* Once you transfer the student, it will withdraw the current enrolled school and classes as well."
+    ]
+   },
+   {
+    "file": "010_student_list_lists_of_selected_school_selected_student_profi_6.png",
+    "name": "Student list / lists of selected school / selected student profile / After transfer",
+    "figma_node": "10033:80984",
+    "width": 360,
+    "height": 1144,
+    "type": "FRAME",
+    "texts": [
+     "Additional Notes",
+     "He dropped once at 2022.",
+     "Current class",
+     "Click below button to see Jason’s progress on each class for Term 2, 2023.",
+     "Literacy",
+     "13/14 presented",
+     "Paragraph",
+     "Teacher: Jane",
+     "Math",
+     "Subtraction",
+     "Teacher: Davison",
+     "Past class",
+     "Click below button to see Jason’s record for previous classes.",
+     "Change school status",
+     "Transfer the student to the different school, or drop the student from the current school."
+    ]
+   },
+   {
+    "file": "011_student_list_lists_of_selected_school_selected_student_profi_7.png",
+    "name": "Student list / lists of selected school / selected student profile / student drop",
+    "figma_node": "10033:80401",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Drop the student",
+     "This will inactivate student profile and withdraw from the enrolled school and classes.",
+     "09/05/2022",
+     "Enrolled at Robert Ouko (Updated by Millecent)",
+     "22/03/2022",
+     "Dropped from Robert Ouko (Updated by Millecent)",
+     "22/01/2022",
+     "Enrolled at Kodiaga (Updated by Jane)"
+    ]
+   },
+   {
+    "file": "012_student_list_lists_of_selected_school_selected_student_profi_8.png",
+    "name": "Student list / lists of selected school / selected student profile / after drop",
+    "figma_node": "10012:48638",
+    "width": 360,
+    "height": 1076,
+    "type": "FRAME",
+    "texts": [
+     "Additional Notes",
+     "He dropped once at 2022.",
+     "Current class",
+     "Click below button to see Jason’s progress on each class for Term 2, 2023.",
+     "Literacy",
+     "13/14 presented",
+     "Paragraph",
+     "Teacher: Jane",
+     "Math",
+     "Subtraction",
+     "Teacher: Davison",
+     "Past class",
+     "Click below button to see Jason’s record for previous classes.",
+     "Change school status",
+     "Transfer the student to the different school, or drop the student from the current school.",
+     "Enroll back",
+     "Enroll again if the student come back to school."
+    ]
+   },
+   {
+    "file": "013_student_list_lists_of_selected_school_selected_student_profi_9.png",
+    "name": "Student list / lists of selected school / selected student profile / enroll back",
+    "figma_node": "10033:80278",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Enroll the student again",
+     "Use dropdown below to select a school to enroll the student.",
+     "01/21/2024",
+     "Dropped at Robert Ouko (Updated by Davison)",
+     "09/05/2022",
+     "Enrolled at Robert Ouko (Updated by Millecent)",
+     "22/03/2022",
+     "Dropped from Robert Ouko (Updated by Millecent)",
+     "22/01/2022",
+     "Enrolled at Kodiaga (Updated by Jane)"
+    ]
+   },
+   {
+    "file": "014_student_list_lists_of_selected_school_selected_student_profi_10.png",
+    "name": "Student list / lists of selected school / selected student profile / enroll back - school selected",
+    "figma_node": "10033:80684",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Enroll the student again",
+     "Use dropdown below to select a school to enroll the student.",
+     "01/21/2024",
+     "Dropped at Robert Ouko (Updated by Davison)",
+     "09/05/2022",
+     "Enrolled at Robert Ouko (Updated by Millecent)",
+     "22/03/2022",
+     "Dropped from Robert Ouko (Updated by Millecent)",
+     "22/01/2022",
+     "Enrolled at Kodiaga (Updated by Jane)"
+    ]
+   },
+   {
+    "file": "015_student_list_lists_of_selected_school_selected_student_profi_11.png",
+    "name": "Student list / lists of selected school / selected student profile / after enrolled back",
+    "figma_node": "10033:80548",
+    "width": 360,
+    "height": 1144,
+    "type": "FRAME",
+    "texts": [
+     "Additional Notes",
+     "He dropped once at 2022.",
+     "Current class",
+     "Click below button to see Jason’s progress on each class for Term 2, 2023.",
+     "Literacy",
+     "13/14 presented",
+     "Paragraph",
+     "Teacher: Jane",
+     "Math",
+     "Subtraction",
+     "Teacher: Davison",
+     "Past class",
+     "Click below button to see Jason’s record for previous classes.",
+     "Change school status",
+     "Transfer the student to the different school, or drop the student from the current school."
+    ]
+   },
+   {
+    "file": "016_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "9982:80200",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "017_card_admin_2.png",
+    "name": "Card / admin",
+    "figma_node": "9982:82643",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   }
+  ]
+ },
+ {
+  "section": "Mentor / Manage teachers / Teacher lists",
+  "folder": "screens/12_mentor_manage_teachers_teacher_lists",
+  "figma_node": "9614:68718",
+  "screens": [
+   {
+    "file": "001_teacher_lists.png",
+    "name": "Teacher lists",
+    "figma_node": "9851:72499",
+    "width": 360,
+    "height": 1408,
+    "type": "FRAME",
+    "texts": [
+     "Kodiaga",
+     "|",
+     "2",
+     "Teachers",
+     "Kotetni",
+     "5",
+     "Okore",
+     "4",
+     "Robert Ouko"
+    ]
+   },
+   {
+    "file": "002_teacher_lists_sorted_by_name_a_z.png",
+    "name": "Teacher lists - sorted by name A-Z",
+    "figma_node": "9856:72905",
+    "width": 360,
+    "height": 1228,
+    "type": "FRAME",
+    "texts": [
+     "15",
+     "Teachers"
+    ]
+   },
+   {
+    "file": "003_teacher_lists_searching.png",
+    "name": "Teacher lists - searching",
+    "figma_node": "9952:77102",
+    "width": 360,
+    "height": 1328,
+    "type": "FRAME",
+    "texts": [
+     "15",
+     "Teachers"
+    ]
+   },
+   {
+    "file": "004_teacher_lists_search_result.png",
+    "name": "Teacher lists - search result",
+    "figma_node": "9952:77349",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "5",
+     "Teachers"
+    ]
+   },
+   {
+    "file": "005_teacher_lists_teacher_profile.png",
+    "name": "Teacher lists / Teacher profile",
+    "figma_node": "9851:72512",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Current classes",
+     "Literacy",
+     "13 students",
+     "Paragraph",
+     "Morning",
+     "Math",
+     "20 students",
+     "Subtraction",
+     "Afternoon"
+    ]
+   },
+   {
+    "file": "006_bottom_sheets_text_based_menu.png",
+    "name": "Bottom Sheets / Text based menu",
+    "figma_node": "9851:72550",
+    "width": 360,
+    "height": 288,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "007_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "9851:72551",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   }
+  ]
+ },
+ {
+  "section": "Mentor / Managing teachers / Selected teacher's lesson plan",
+  "folder": "screens/13_mentor_managing_teachers_selected_teacher_s_lesson_plan",
+  "figma_node": "9614:68721",
+  "screens": [
+   {
+    "file": "001_selected_teacher_s_mode_home.png",
+    "name": "Selected teacher's mode (home)",
+    "figma_node": "10244:56158",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023"
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Mentor / Lesson off requests",
+  "folder": "screens/14_mentor_lesson_off_requests",
+  "figma_node": "9614:68720",
+  "screens": [
+   {
+    "file": "001_lesson_off_requests_pending.png",
+    "name": "Lesson off requests (pending)",
+    "figma_node": "10074:49494",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Jane Mood",
+     "Teacher at Kodiaga",
+     "Mon 12 - Wed 14, Feb 2024",
+     "Family emergency",
+     "Maina Kariuki",
+     "Lead teacher at Robert Ouko",
+     "Fri 4 - Mon 7, Mar 2024",
+     "Visiting family"
+    ]
+   },
+   {
+    "file": "002_lesson_off_requests_approved.png",
+    "name": "Lesson off requests (approved)",
+    "figma_node": "10074:49528",
+    "width": 360,
+    "height": 1079,
+    "type": "FRAME",
+    "texts": [
+     "Muthoni Njeri",
+     "Teacher at Kodiaga",
+     "Fri 9, Jan 2024",
+     "I’m sick.",
+     "Jane Mood",
+     "Wed 31, Dec 2023 - Fri 2, Jan 2024",
+     "Vacation",
+     "Maina Kariuki",
+     "Lead teacher at Robert Ouko",
+     "Thr 18, Dec 2023",
+     "I have a fever.",
+     "As I told you earlier, I’m going vacation during new years day."
+    ]
+   },
+   {
+    "file": "003_lesson_off_requests_denied.png",
+    "name": "Lesson off requests (denied)",
+    "figma_node": "10074:49588",
+    "width": 360,
+    "height": 887,
+    "type": "FRAME",
+    "texts": [
+     "Muthoni Njeri",
+     "Teacher at Kodiaga",
+     "Tue 8, Dec 2023",
+     "Vacation",
+     "Jane Mood",
+     "Thr 17, Nov 2023",
+     "I’m sick."
+    ]
+   },
+   {
+    "file": "004_lesson_off_request_request_detail_initial.png",
+    "name": "Lesson off request / Request detail (Initial)",
+    "figma_node": "10074:49622",
+    "width": 360,
+    "height": 846,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Mar 4, 2024",
+     "Mar 7, 2024",
+     "2",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Words, Paragraphs, Story",
+     "Math - Subtraction",
+     "Reason",
+     "Visiting family"
+    ]
+   },
+   {
+    "file": "005_lesson_off_request_request_detail_after_denied.png",
+    "name": "Lesson off request / Request detail (after denied)",
+    "figma_node": "10074:49656",
+    "width": 360,
+    "height": 854,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Nov 17, 2023",
+     "1",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Letter",
+     "Math - Addition",
+     "Reason",
+     "I’m sick.",
+     "18/11/2023 - Denied by Katie"
+    ]
+   },
+   {
+    "file": "006_lesson_off_request_request_detail_after_denied_and_approved.png",
+    "name": "Lesson off request / Request detail (after denied and approved)",
+    "figma_node": "10074:49692",
+    "width": 360,
+    "height": 874,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Nov 17, 2023",
+     "1",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Letter",
+     "Math - Addition",
+     "Reason",
+     "I’m sick.",
+     "18/11/2023 - Denied by Katie\n20/11/2023 - Approved by Katie"
+    ]
+   },
+   {
+    "file": "007_lesson_off_request_request_detail_after_approved.png",
+    "name": "Lesson off request / Request detail (after approved)",
+    "figma_node": "10074:49728",
+    "width": 360,
+    "height": 874,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Jan 9, 2024",
+     "1",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Beginner",
+     "Math - Addition, Multiplication",
+     "Reason",
+     "I’m sick.",
+     "18/11/2023 - Approved by Davison"
+    ]
+   },
+   {
+    "file": "008_lesson_off_request_request_detail_after_approved_and_denied.png",
+    "name": "Lesson off request / Request detail (after approved and denied)",
+    "figma_node": "10074:49764",
+    "width": 360,
+    "height": 894,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Jan 9, 2024",
+     "1",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Beginner",
+     "Math - Addition, Multiplication",
+     "Reason",
+     "I’m sick.",
+     "18/11/2023 - Approved by Davison 19/11/2023 - Denied by Joyce"
+    ]
+   },
+   {
+    "file": "009_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "10184:60289",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   }
+  ]
+ },
+ {
+  "section": "Mentor / School report",
+  "folder": "screens/15_mentor_school_report",
+  "figma_node": "9614:68722",
+  "screens": [
+   {
+    "file": "001_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "10074:50269",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "002_school_report.png",
+    "name": "School report",
+    "figma_node": "10074:50451",
+    "width": 360,
+    "height": 1660,
+    "type": "FRAME",
+    "texts": [
+     "Overview",
+     "Student (200)",
+     "92%",
+     "Avg attendance rate",
+     "1",
+     "Unenrolled",
+     "2",
+     "Transfered",
+     "Teacher (5)",
+     "96%",
+     "3",
+     "Lesson-off days",
+     "Daily attendance rate",
+     "View attendance rates of students and teachers.",
+     "You can leave a comment or @tag to share this page."
+    ]
+   },
+   {
+    "file": "003_bottom_sheets_switch_term_and_school_default.png",
+    "name": "Bottom Sheets / Switch term and school (default)",
+    "figma_node": "10074:51339",
+    "width": 360,
+    "height": 332,
+    "type": "FRAME",
+    "texts": [
+     "Switch term and school",
+     "Description"
+    ]
+   },
+   {
+    "file": "004_bottom_sheets_switch_term_and_school_selecting_a_school.png",
+    "name": "Bottom Sheets / Switch term and school - selecting a school",
+    "figma_node": "10074:51514",
+    "width": 360,
+    "height": 528,
+    "type": "FRAME",
+    "texts": [
+     "Switch term and school",
+     "Description"
+    ]
+   },
+   {
+    "file": "005_bottom_sheets_switch_term_and_school_inputted_school_and_ter.png",
+    "name": "Bottom Sheets / Switch term and school - inputted school and term",
+    "figma_node": "10153:50551",
+    "width": 360,
+    "height": 528,
+    "type": "FRAME",
+    "texts": [
+     "Switch term and school",
+     "Description"
+    ]
+   },
+   {
+    "file": "006_bottom_sheets_switch_term_and_school_inputted_school_and_ter_2.png",
+    "name": "Bottom Sheets / Switch term and school - inputted school and term",
+    "figma_node": "10273:110231",
+    "width": 360,
+    "height": 332,
+    "type": "FRAME",
+    "texts": [
+     "Switch term and school",
+     "Description"
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Mentor / Sending notification",
+  "folder": "screens/16_mentor_sending_notification",
+  "figma_node": "9614:68725",
+  "screens": [
+   {
+    "file": "001_send_notification_default.png",
+    "name": "Send notification (default)",
+    "figma_node": "9677:40084",
+    "width": 360,
+    "height": 824,
+    "type": "FRAME",
+    "texts": [
+     "Send a notification to teachers",
+     "Select school(s) and write a message to send a notification to teachers of selected school."
+    ]
+   },
+   {
+    "file": "002_send_notification_school_field_focused.png",
+    "name": "Send notification (school field focused)",
+    "figma_node": "9677:40099",
+    "width": 360,
+    "height": 1020,
+    "type": "FRAME",
+    "texts": [
+     "Send a notification to teachers",
+     "Select school(s) and write a message to send a notification to teachers of selected school."
+    ]
+   },
+   {
+    "file": "003_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "9982:83933",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   }
+  ]
+ },
+ {
+  "section": "Program coordinator / Home",
+  "folder": "screens/17_program_coordinator_home",
+  "figma_node": "9614:68504",
+  "screens": [
+   {
+    "file": "001_program_coordinator_view_home.png",
+    "name": "Program coordinator view / Home",
+    "figma_node": "9645:38605",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023",
+     "No class set for this term.",
+     "Request for lesson off"
+    ]
+   },
+   {
+    "file": "002_program_coordinator_view_home_coordinator_admin.png",
+    "name": "Program coordinator view / Home / Coordinator admin",
+    "figma_node": "9851:72349",
+    "width": 360,
+    "height": 1372,
+    "type": "FRAME",
+    "texts": [
+     "Manage students",
+     "View student lists or create new student profiles.",
+     "Manage teachers",
+     "View all teacher lists and their classes, or lesson off request.",
+     "Manage school",
+     "View school reports or send a notification to all teachers."
+    ]
+   },
+   {
+    "file": "003_bottom_sheets_switch_term_and_school_default.png",
+    "name": "Bottom Sheets / Switch term and school (default)",
+    "figma_node": "10273:109911",
+    "width": 360,
+    "height": 332,
+    "type": "FRAME",
+    "texts": [
+     "Switch class",
+     "Description"
+    ]
+   },
+   {
+    "file": "004_bottom_sheets_switch_term_and_school_selecting_a_school.png",
+    "name": "Bottom Sheets / Switch term and school - selecting a school",
+    "figma_node": "10273:109923",
+    "width": 360,
+    "height": 528,
+    "type": "FRAME",
+    "texts": [
+     "Switch class",
+     "Description"
+    ]
+   },
+   {
+    "file": "005_bottom_sheets_switch_term_and_school_inputted_school_and_ter.png",
+    "name": "Bottom Sheets / Switch term and school - inputted school and term",
+    "figma_node": "10273:109936",
+    "width": 360,
+    "height": 432,
+    "type": "FRAME",
+    "texts": [
+     "Switch class",
+     "Description"
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Program coordinator / Managing students",
+  "folder": "screens/18_program_coordinator_managing_students",
+  "figma_node": "9614:67747",
+  "screens": [
+   {
+    "file": "001_create_student_profile.png",
+    "name": "Create student profile",
+    "figma_node": "10160:88981",
+    "width": 360,
+    "height": 1240,
+    "type": "FRAME",
+    "texts": [
+     "Choose a school to add student",
+     "Choose a school for creating a new student’s profile under the selected school.",
+     "15",
+     "Schools"
+    ]
+   },
+   {
+    "file": "002_create_student_profile_input_field_for_selected_school.png",
+    "name": "Create student profile - input field for selected school",
+    "figma_node": "10160:88999",
+    "width": 360,
+    "height": 1392,
+    "type": "FRAME",
+    "texts": [
+     "Add student at Robert Ouko",
+     "Input student information to create a student profile at Robert Ouko.",
+     "* Input number only from date, month, and year",
+     "Continue add another students at the selected school, or save the profile and finish."
+    ]
+   },
+   {
+    "file": "003_student_list.png",
+    "name": "Student list",
+    "figma_node": "10160:89024",
+    "width": 360,
+    "height": 1496,
+    "type": "FRAME",
+    "texts": [
+     "Students from selected school",
+     "Click a school below to see student lists of the selected school.",
+     "15",
+     "Schools",
+     "Search a student",
+     "Type a student name to search from all the schools you're managing.",
+     "1245",
+     "Students"
+    ]
+   },
+   {
+    "file": "004_student_list_lists_of_selected_school.png",
+    "name": "Student list / lists of selected school",
+    "figma_node": "10160:89050",
+    "width": 360,
+    "height": 1312,
+    "type": "FRAME",
+    "texts": [
+     "Students at Robert Ouko",
+     "156",
+     "Students"
+    ]
+   },
+   {
+    "file": "005_student_list_lists_of_selected_school_selected_student_profi.png",
+    "name": "Student list / lists of selected school / selected student profile",
+    "figma_node": "10160:89079",
+    "width": 360,
+    "height": 1416,
+    "type": "FRAME",
+    "texts": [
+     "Additional Notes",
+     "He dropped once at 2022.",
+     "Current class",
+     "Click below button to see Jason’s progress on each class for Term 2, 2023.",
+     "Literacy",
+     "13/14 presented",
+     "Paragraph",
+     "Teacher: Jane",
+     "Math",
+     "Subtraction",
+     "Teacher: Davison",
+     "Past class",
+     "Click below button to see Jason’s record for previous classes.",
+     "Change school status",
+     "Transfer the student to the different school, or drop the student from the current school."
+    ]
+   },
+   {
+    "file": "006_student_list_lists_of_selected_school_selected_student_profi_2.png",
+    "name": "Student list / lists of selected school / selected student profile",
+    "figma_node": "10168:50685",
+    "width": 360,
+    "height": 1012,
+    "type": "FRAME",
+    "texts": [
+     "Additional Notes",
+     "He dropped once at 2022.",
+     "Current class",
+     "Click below button to see Jason’s progress on each class for Term 2, 2023.",
+     "Literacy",
+     "13/14 presented",
+     "Paragraph",
+     "Teacher: Jane",
+     "Math",
+     "Subtraction",
+     "Teacher: Davison",
+     "Past class",
+     "Click below button to see Jason’s record for previous classes.",
+     "Change school status",
+     "Transfer the student to the different school, or drop the student from the current school.",
+     "Delete student profile",
+     "Delete the profile only for students who hasn’t enrolled any class before."
+    ]
+   },
+   {
+    "file": "007_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "10160:89480",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "008_card_admin_2.png",
+    "name": "Card / admin",
+    "figma_node": "10160:89485",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "009_bottom_sheets_action_button.png",
+    "name": "Bottom Sheets / Action button",
+    "figma_node": "10161:91087",
+    "width": 360,
+    "height": 206,
+    "type": "INSTANCE",
+    "texts": []
+   }
+  ]
+ },
+ {
+  "section": "Program coordinator / Managing teachers / Teacher lists",
+  "folder": "screens/19_program_coordinator_managing_teachers_teacher_lists",
+  "figma_node": "9614:68719",
+  "screens": [
+   {
+    "file": "001_teacher_lists.png",
+    "name": "Teacher lists",
+    "figma_node": "10091:84422",
+    "width": 360,
+    "height": 1636,
+    "type": "FRAME",
+    "texts": [
+     "Kodiaga",
+     "|",
+     "2",
+     "Teachers",
+     "Kotetni",
+     "5",
+     "Okore",
+     "4",
+     "Robert Ouko",
+     "(N/A)",
+     "3"
+    ]
+   },
+   {
+    "file": "002_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "10091:84587",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "003_teacher_lists_teacher_profile_with_current_classes.png",
+    "name": "Teacher lists / Teacher profile (with current classes)",
+    "figma_node": "10166:50340",
+    "width": 360,
+    "height": 1172,
+    "type": "FRAME",
+    "texts": [
+     "Current classes",
+     "Literacy",
+     "13 students",
+     "Paragraph",
+     "Morning",
+     "Math",
+     "20 students",
+     "Subtraction",
+     "Afternoon",
+     "School transfer",
+     "Transfer the selected teacher to a different school.",
+     "Inactivate account",
+     "Inactivate the account when the teacher no longer work."
+    ]
+   },
+   {
+    "file": "004_teacher_lists_teacher_profile_inactivated.png",
+    "name": "Teacher lists / Teacher profile (inactivated)",
+    "figma_node": "10176:53920",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Current classes",
+     "Literacy",
+     "13 students",
+     "Paragraph",
+     "Morning",
+     "Math",
+     "20 students",
+     "Subtraction",
+     "Afternoon",
+     "School transfer",
+     "Transfer the selected teacher to a different school.",
+     "Activate account",
+     "Activate the teacher’s account when the teacher came back to the program."
+    ]
+   },
+   {
+    "file": "005_teacher_lists_teacher_profile_no_class_history.png",
+    "name": "Teacher lists / Teacher profile (No class history)",
+    "figma_node": "10166:50478",
+    "width": 360,
+    "height": 1136,
+    "type": "FRAME",
+    "texts": [
+     "School transfer",
+     "Transfer the selected teacher to a different school.",
+     "Inactivate account",
+     "Inactivate the account when the teacher no longer work.",
+     "Delete account",
+     "Delete the account only for accounts that doesn’t have class records."
+    ]
+   },
+   {
+    "file": "006_teacher_lists_teacher_profile.png",
+    "name": "Teacher lists / Teacher profile",
+    "figma_node": "10176:54157",
+    "width": 360,
+    "height": 964,
+    "type": "FRAME",
+    "texts": [
+     "School transfer",
+     "Transfer the selected teacher to a different school.",
+     "Inactivate account",
+     "Inactivate the account when the teacher no longer work.",
+     "Delete account",
+     "Delete the account only for accounts that doesn’t have class records."
+    ]
+   },
+   {
+    "file": "007_bottom_sheets_action_button.png",
+    "name": "Bottom Sheets / Action button",
+    "figma_node": "10168:50650",
+    "width": 360,
+    "height": 206,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "008_teacher_lists_teacher_profile_inactivate_account_no_current.png",
+    "name": "Teacher lists / Teacher profile / Inactivate account (no current class)",
+    "figma_node": "10176:53202",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Inactivate the teacher account",
+     "Inactivating account will keep the account and all records. However, it will withdraw the teacher from current classes and the teacher can’t log in with this account.",
+     "Hand over current classes to",
+     "Select a teacher to hand over the current classes.",
+     "09/05/2022",
+     "Enrolled at Robert Ouko (Updated by Millecent)",
+     "22/03/2022",
+     "Dropped from Robert Ouko (Updated by Millecent)",
+     "22/01/2022",
+     "Account created"
+    ]
+   },
+   {
+    "file": "009_teacher_lists_teacher_profile_activate.png",
+    "name": "Teacher lists / Teacher profile / Activate",
+    "figma_node": "10176:54050",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Inactivate the teacher account",
+     "Activate the account to let the teacher have access to the app and login.",
+     "Hand over current classes to",
+     "Select a teacher to hand over the current classes.",
+     "09/05/2022",
+     "Enrolled at Robert Ouko (Updated by Millecent)",
+     "22/03/2022",
+     "Account inactivated",
+     "22/01/2022",
+     "Account created"
+    ]
+   },
+   {
+    "file": "010_teacher_lists_teacher_profile_inactivate_account_with_curren.png",
+    "name": "Teacher lists / Teacher profile / Inactivate account (with current class)",
+    "figma_node": "10176:53694",
+    "width": 360,
+    "height": 828,
+    "type": "FRAME",
+    "texts": [
+     "Inactivate the teacher account",
+     "Inactivating account will keep the account and all records. However, it will withdraw the teacher from current classes and the teacher can’t log in with this account.",
+     "Hand over current classes to",
+     "Select a teacher to hand over the current classes.",
+     "09/05/2022",
+     "Enrolled at Robert Ouko (Updated by Millecent)",
+     "22/03/2022",
+     "Dropped from Robert Ouko (Updated by Millecent)",
+     "22/01/2022",
+     "Account created"
+    ]
+   },
+   {
+    "file": "011_teacher_lists_teacher_profile_school_transfer_with_current_c.png",
+    "name": "Teacher lists / Teacher profile / School transfer (with current class) - hand over",
+    "figma_node": "10176:55718",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Hand over current classes to",
+     "Select a teacher to hand over the current classes.",
+     "This will transfer the teacher and also withdraw the classes."
+    ]
+   },
+   {
+    "file": "012_teacher_lists_teacher_profile_school_transfer_with_current_c_2.png",
+    "name": "Teacher lists / Teacher profile / School transfer (with current class) - hand over",
+    "figma_node": "10233:100711",
+    "width": 360,
+    "height": 844,
+    "type": "FRAME",
+    "texts": [
+     "Hand over current classes to",
+     "Select a teacher to hand over the current classes.",
+     "This will transfer the teacher and also withdraw the classes."
+    ]
+   },
+   {
+    "file": "013_teacher_lists_teacher_profile_inactivate_account_with_curren_2.png",
+    "name": "Teacher lists / Teacher profile / Inactivate account (with current class)",
+    "figma_node": "10176:53794",
+    "width": 360,
+    "height": 828,
+    "type": "FRAME",
+    "texts": [
+     "Inactivate the teacher account",
+     "Inactivating account will keep the account and all records. However, it will withdraw the teacher from current classes and the teacher can’t log in with this account.",
+     "Hand over current classes to",
+     "Select a teacher to hand over the current classes.",
+     "09/05/2022",
+     "Enrolled at Robert Ouko (Updated by Millecent)",
+     "22/03/2022",
+     "Dropped from Robert Ouko (Updated by Millecent)",
+     "22/01/2022",
+     "Account created"
+    ]
+   },
+   {
+    "file": "014_teacher_lists_teacher_profile_edit_profile.png",
+    "name": "Teacher lists / Teacher profile / Edit profile",
+    "figma_node": "10176:54274",
+    "width": 360,
+    "height": 1008,
+    "type": "FRAME",
+    "texts": [
+     "Personal information",
+     "* indicates required fields",
+     "* Suggestion: make username in first and last name in lower cases without spaces.",
+     "Leave blank to keep user’s password. Use this only when you need a temporary password."
+    ]
+   },
+   {
+    "file": "015_teacher_lists_teacher_profile_school_transfer_with_current_c_3.png",
+    "name": "Teacher lists / Teacher profile / School transfer (with current class)",
+    "figma_node": "10176:54832",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Transfer to other school",
+     "Use dropdown below and select the new school for the teacher.",
+     "Since the teacher has running classes, you need to hand over the classes to complete transfer.",
+     "19/11/2023",
+     "Transferred to Kodiaga",
+     "07/02/2022",
+     "Transferred to Robert Ouko"
+    ]
+   },
+   {
+    "file": "016_teacher_lists_teacher_profile_school_transfer_with_current_c_4.png",
+    "name": "Teacher lists / Teacher profile / School transfer (with current class) - selecting school",
+    "figma_node": "10233:100399",
+    "width": 360,
+    "height": 1028,
+    "type": "FRAME",
+    "texts": [
+     "Transfer to other school",
+     "Use dropdown below and select the new school for the teacher.",
+     "Since the teacher has running classes, you need to hand over the classes to complete transfer.",
+     "19/11/2023",
+     "Transferred to Kodiaga",
+     "07/02/2022",
+     "Transferred to Robert Ouko"
+    ]
+   },
+   {
+    "file": "017_teacher_lists_teacher_profile_school_transfer_with_current_c_5.png",
+    "name": "Teacher lists / Teacher profile / School transfer (with current class) - selecting school",
+    "figma_node": "10233:100565",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Transfer to other school",
+     "Use dropdown below and select the new school for the teacher.",
+     "Since the teacher has running classes, you need to hand over the classes to complete transfer.",
+     "19/11/2023",
+     "Transferred to Kodiaga",
+     "07/02/2022",
+     "Transferred to Robert Ouko"
+    ]
+   },
+   {
+    "file": "018_teacher_lists_teacher_profile_school_transfer_no_current_cla.png",
+    "name": "Teacher lists / Teacher profile / School transfer (no current class)",
+    "figma_node": "10176:55601",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Transfer to other school",
+     "Use dropdown below and select the new school for the teacher.",
+     "* Once you transfer the student, it will withdraw the current enrolled school and classes as well.",
+     "19/11/2023",
+     "Transferred to Kodiaga",
+     "07/02/2022",
+     "Transferred to Robert Ouko"
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Program coordinator / Managing teachers / Mentor lists",
+  "folder": "screens/20_program_coordinator_managing_teachers_mentor_lists",
+  "figma_node": "10176:55590",
+  "screens": [
+   {
+    "file": "001_mentor_lists.png",
+    "name": "Mentor lists",
+    "figma_node": "10141:51834",
+    "width": 360,
+    "height": 952,
+    "type": "FRAME",
+    "texts": [
+     "Kotetni",
+     "|",
+     "5",
+     "Mentors",
+     "1",
+     "Inactivated mentors"
+    ]
+   },
+   {
+    "file": "002_mentor_lists_2.png",
+    "name": "Mentor lists",
+    "figma_node": "10233:65464",
+    "width": 360,
+    "height": 808,
+    "type": "FRAME",
+    "texts": [
+     "Kotetni",
+     "|",
+     "5",
+     "Mentors",
+     "1",
+     "Inactivated mentors"
+    ]
+   },
+   {
+    "file": "003_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "10141:51882",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "004_mentor_lists_mentor_profile.png",
+    "name": "Mentor lists / mentor profile",
+    "figma_node": "10158:88668",
+    "width": 360,
+    "height": 1132,
+    "type": "FRAME",
+    "texts": [
+     "Charge schools",
+     "3",
+     "Schools",
+     "Inactivate account",
+     "Inactivate the account when the mentor no longer work.",
+     "Delete account",
+     "Delete the account only for accounts that doesn’t have class records."
+    ]
+   },
+   {
+    "file": "005_mentor_lists_mentor_profile_inactivated.png",
+    "name": "Mentor lists / Mentor profile (inactivated)",
+    "figma_node": "10236:101973",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Charge schools",
+     "3",
+     "Schools",
+     "Inactivate account",
+     "Inactivate the account when the mentor no longer work.",
+     "Delete account",
+     "Delete the account only for accounts that doesn’t have class records.",
+     "Activate account",
+     "Activate the mentor’s account when the mentor came back to the program."
+    ]
+   },
+   {
+    "file": "006_current_class.png",
+    "name": "Current class",
+    "figma_node": "10158:88677",
+    "width": 328,
+    "height": 192,
+    "type": "FRAME",
+    "texts": [
+     "Current classes (Ragumo)",
+     "Literacy",
+     "13 students",
+     "Paragraph",
+     "Morning",
+     "Math",
+     "20 students",
+     "Subtraction",
+     "Afternoon"
+    ]
+   },
+   {
+    "file": "007_mentor_lists_mentor_profile_edit_account_profile.png",
+    "name": "Mentor lists / Mentor profile / Edit account profile",
+    "figma_node": "10176:55877",
+    "width": 360,
+    "height": 1008,
+    "type": "FRAME",
+    "texts": [
+     "Personal information",
+     "* indicates required fields",
+     "* Suggestion: make username in first and last name in lower cases without spaces.",
+     "Leave blank to keep user’s password. Use this only when you need a temporary password."
+    ]
+   },
+   {
+    "file": "008_mentor_lists_mentor_profile_edit_account_profile_position_er.png",
+    "name": "Mentor lists / Mentor profile / Edit account profile - Position error",
+    "figma_node": "10176:56425",
+    "width": 360,
+    "height": 1044,
+    "type": "FRAME",
+    "texts": [
+     "Personal information",
+     "* indicates required fields",
+     "* Suggestion: make username in first and last name in lower cases without spaces.",
+     "Leave blank to keep user’s password. Use this only when you need a temporary password."
+    ]
+   },
+   {
+    "file": "009_mentor_lists_mentor_profile_edit_charge_schools_with_current.png",
+    "name": "Mentor lists / Mentor profile / Edit charge schools (with current class)",
+    "figma_node": "10184:58653",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Hand over current classes to",
+     "Select a teacher to hand over the current classes.",
+     "This will change mentor’s charge schools and withdraw mentor’s current classes."
+    ]
+   },
+   {
+    "file": "010_mentor_lists_mentor_profile_edit_charge_schools_with_current_2.png",
+    "name": "Mentor lists / Mentor profile / Edit charge schools (with current class)",
+    "figma_node": "10184:58668",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Select charge schools to edit",
+     "Use dropdown below and select all schools the mentor will manage.",
+     "Since the mentor has running classes, you need to hand over the classes to complete transfer.",
+     "19/11/2023",
+     "Charge schools updated: Rweya, Ragumo, Anywang",
+     "07/02/2022",
+     "Charge schools updated: Ragumo, Anywang"
+    ]
+   },
+   {
+    "file": "011_mentor_lists_mentor_profile_edit_charge_schools_with_current_3.png",
+    "name": "Mentor lists / Mentor profile / Edit charge schools (with current class)",
+    "figma_node": "10233:100854",
+    "width": 360,
+    "height": 1076,
+    "type": "FRAME",
+    "texts": [
+     "Select charge schools to edit",
+     "Use dropdown below and select all schools the mentor will manage.",
+     "Since the mentor has running classes, you need to hand over the classes to complete transfer.",
+     "19/11/2023",
+     "Charge schools updated: Rweya, Ragumo, Anywang",
+     "07/02/2022",
+     "Charge schools updated: Ragumo, Anywang"
+    ]
+   },
+   {
+    "file": "012_mentor_lists_mentor_profile_edit_charge_schools_with_current_4.png",
+    "name": "Mentor lists / Mentor profile / Edit charge schools (with current class)",
+    "figma_node": "10233:100305",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Select charge schools to edit",
+     "Use dropdown below and select all schools the mentor will manage.",
+     "Since the mentor has running classes, you need to hand over the classes to complete transfer.",
+     "19/11/2023",
+     "Charge schools updated: Rweya, Ragumo, Anywang",
+     "07/02/2022",
+     "Charge schools updated: Ragumo, Anywang"
+    ]
+   },
+   {
+    "file": "013_mentor_lists_mentor_profile_edit_charge_schools_when_no_clas.png",
+    "name": "Mentor lists / Mentor profile / Edit charge schools (when no class)",
+    "figma_node": "10184:58689",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Select charge schools to edit",
+     "Use dropdown below and select all schools the mentor will manage.",
+     "* Once you transfer the student, it will withdraw the current enrolled school and classes as well.",
+     "19/11/2023",
+     "Charge schools updated: Rweya, Ragumo, Anywang",
+     "07/02/2022",
+     "Charge schools updated: Ragumo, Anywang"
+    ]
+   },
+   {
+    "file": "014_mentor_lists_mentor_profile_inactivate_account_no_current_cl.png",
+    "name": "Mentor lists / Mentor profile / Inactivate account (no current class)",
+    "figma_node": "10236:101238",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Inactivate the teacher account",
+     "Inactivating account will keep the account and all records. However, it will withdraw the mentor from current classes and the mentor can’t log in with this account.",
+     "Hand over current classes to",
+     "Select a teacher to hand over the current classes.",
+     "09/05/2022",
+     "Enrolled at Robert Ouko (Updated by Millecent)",
+     "22/03/2022",
+     "Dropped from Robert Ouko (Updated by Millecent)",
+     "22/01/2022",
+     "Account created"
+    ]
+   },
+   {
+    "file": "015_mentor_lists_mentor_profile_inactivate_account_with_current.png",
+    "name": "Mentor lists / Mentor profile / Inactivate account (with current class)",
+    "figma_node": "10236:101265",
+    "width": 360,
+    "height": 828,
+    "type": "FRAME",
+    "texts": [
+     "Inactivate the teacher account",
+     "Inactivating account will keep the account and all records. However, it will withdraw the teacher from current classes and the user can’t log in with this account.",
+     "Hand over current classes to",
+     "Select a teacher to hand over the current classes.",
+     "09/05/2022",
+     "Enrolled at Robert Ouko (Updated by Millecent)",
+     "22/03/2022",
+     "Dropped from Robert Ouko (Updated by Millecent)",
+     "22/01/2022",
+     "Account created"
+    ]
+   },
+   {
+    "file": "016_mentor_lists_mentor_profile_inactivate_account_with_current_2.png",
+    "name": "Mentor lists / Mentor profile / Inactivate account (with current class)",
+    "figma_node": "10236:101841",
+    "width": 360,
+    "height": 828,
+    "type": "FRAME",
+    "texts": [
+     "Inactivate the teacher account",
+     "Inactivating account will keep the account and all records. However, it will withdraw the teacher from current classes and the user can’t log in with this account.",
+     "Hand over current classes to",
+     "Select a teacher to hand over the current classes.",
+     "09/05/2022",
+     "Enrolled at Robert Ouko (Updated by Millecent)",
+     "22/03/2022",
+     "Dropped from Robert Ouko (Updated by Millecent)",
+     "22/01/2022",
+     "Account created"
+    ]
+   },
+   {
+    "file": "017_mentor_lists_mentor_profile_activate.png",
+    "name": "Mentor lists / Mentor profile / Activate",
+    "figma_node": "10236:102136",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Inactivate the teacher account",
+     "Activate the account to let the mentor have access to the app and login.",
+     "Hand over current classes to",
+     "Select a teacher to hand over the current classes.",
+     "09/05/2022",
+     "Enrolled at Robert Ouko (Updated by Millecent)",
+     "17/03/2023",
+     "Account inactivated",
+     "22/01/2022",
+     "Account created"
+    ]
+   },
+   {
+    "file": "018_mentor_lists_mentor_profile_after_activation.png",
+    "name": "Mentor lists / Mentor profile (after activation)",
+    "figma_node": "10236:102633",
+    "width": 360,
+    "height": 1132,
+    "type": "FRAME",
+    "texts": [
+     "Charge schools",
+     "3",
+     "Schools",
+     "Inactivate account",
+     "Inactivate the account when the mentor no longer works.",
+     "Delete account",
+     "Delete the account only for accounts that doesn’t have class records."
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Program coordinator / Managing teachers / Creating an educator's account / inactivate teacher's account",
+  "folder": "screens/21_program_coordinator_managing_teachers_creating_an_educator_s_account_i",
+  "figma_node": "10102:52819",
+  "screens": [
+   {
+    "file": "001_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "10161:91146",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "002_create_educator_account.png",
+    "name": "Create educator account",
+    "figma_node": "10161:91156",
+    "width": 360,
+    "height": 1340,
+    "type": "FRAME",
+    "texts": [
+     "Personal information",
+     "Fill the fields below to input personal information.",
+     "* Suggestion: make username in first and last name in lower cases without spaces.",
+     "* Suggestion: make temporary and easy password (e.g. birthdate DDMMYYYY) and ask the educator to change their own immediately for security."
+    ]
+   },
+   {
+    "file": "003_create_educator_account_inputting_position_dropdown.png",
+    "name": "Create educator account - inputting position dropdown",
+    "figma_node": "10163:91967",
+    "width": 360,
+    "height": 1536,
+    "type": "FRAME",
+    "texts": [
+     "Personal information",
+     "Fill the fields below to input personal information.",
+     "* Suggestion: make username in first and last name in lower cases without spaces.",
+     "* Suggestion: make temporary and easy password (e.g. birthdate DDMMYYYY) and ask the educator to change their own immediately for security."
+    ]
+   },
+   {
+    "file": "004_create_educator_account_input_completed.png",
+    "name": "Create educator account - input completed",
+    "figma_node": "10168:51188",
+    "width": 360,
+    "height": 1340,
+    "type": "FRAME",
+    "texts": [
+     "Personal information",
+     "Fill the fields below to input personal information.",
+     "* Suggestion: make username in first and last name in lower cases without spaces.",
+     "* Suggestion: make temporary and easy password (e.g. birthdate DDMMYYYY) and ask the educator to change their own immediately for security."
+    ]
+   },
+   {
+    "file": "005_create_educator_account_duplicated_username_sensored.png",
+    "name": "Create educator account - duplicated username sensored",
+    "figma_node": "10168:51381",
+    "width": 360,
+    "height": 1360,
+    "type": "FRAME",
+    "texts": [
+     "Personal information",
+     "Fill the fields below to input personal information.",
+     "* Suggestion: make username in first and last name in lower cases without spaces.",
+     "* Suggestion: make temporary and easy password (e.g. birthdate DDMMYYYY) and ask the educator to change their own immediately for security."
+    ]
+   },
+   {
+    "file": "006_create_educator_account_step_2.png",
+    "name": "Create educator account - Step 2",
+    "figma_node": "10163:92214",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Assign school",
+     "Use dropdown to assign school(s)."
+    ]
+   },
+   {
+    "file": "007_create_educator_account_step_2_teacher.png",
+    "name": "Create educator account - Step 2 (Teacher)",
+    "figma_node": "10168:52365",
+    "width": 360,
+    "height": 1012,
+    "type": "FRAME",
+    "texts": [
+     "Assign school",
+     "Use dropdown to assign a school."
+    ]
+   },
+   {
+    "file": "008_create_educator_account_step_2_lead_teacher.png",
+    "name": "Create educator account - Step 2 (Lead teacher)",
+    "figma_node": "10168:52065",
+    "width": 360,
+    "height": 1012,
+    "type": "FRAME",
+    "texts": [
+     "Assign school",
+     "Use dropdown to assign a school."
+    ]
+   },
+   {
+    "file": "009_create_educator_account_step_2_mentor.png",
+    "name": "Create educator account - Step 2 (Mentor)",
+    "figma_node": "10168:52165",
+    "width": 360,
+    "height": 1066,
+    "type": "FRAME",
+    "texts": [
+     "Assign school",
+     "Use dropdown to assign school(s)."
+    ]
+   },
+   {
+    "file": "010_create_educator_account_step_2_coordinator.png",
+    "name": "Create educator account - Step 2 (coordinator)",
+    "figma_node": "10168:52265",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Assign school",
+     "Program coordinator will have access to every schools."
+    ]
+   },
+   {
+    "file": "011_snackbar.png",
+    "name": "Snackbar",
+    "figma_node": "10168:51163",
+    "width": 328,
+    "height": 112,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "012_create_educator_account_complete_page.png",
+    "name": "Create educator account - complete page",
+    "figma_node": "10168:52643",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Account created",
+     "Continue add another account,\nor go back to admin menu"
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Program coordinator / Managing teachers / Selected teacher's lesson plan",
+  "folder": "screens/22_program_coordinator_managing_teachers_selected_teacher_s_lesson_plan",
+  "figma_node": "9614:68723",
+  "screens": [
+   {
+    "file": "001_selected_teacher_s_mode_home.png",
+    "name": "Selected teacher's mode (home)",
+    "figma_node": "10185:55452",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "To do list",
+     "July 11, 2023"
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Program coordinator / Lesson-off requests",
+  "folder": "screens/23_program_coordinator_lesson_off_requests",
+  "figma_node": "9423:34617",
+  "screens": [
+   {
+    "file": "001_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "10225:65181",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "002_lesson_off_requests_pending.png",
+    "name": "Lesson off requests (pending)",
+    "figma_node": "10182:104416",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Jane Mood",
+     "Teacher at Kodiaga",
+     "Mon 12 - Wed 14, Feb 2024",
+     "Family emergency",
+     "Maina Kariuki",
+     "Lead teacher at Robert Ouko",
+     "Fri 4 - Mon 7, Mar 2024",
+     "Visiting family"
+    ]
+   },
+   {
+    "file": "003_lesson_off_requests_approved.png",
+    "name": "Lesson off requests (approved)",
+    "figma_node": "10182:104450",
+    "width": 360,
+    "height": 1079,
+    "type": "FRAME",
+    "texts": [
+     "Muthoni Njeri",
+     "Mentor at Kodiaga, Okore, Robert Ouko, Kotetni",
+     "Fri 9, Jan 2024",
+     "I’m sick.",
+     "Jane Mood",
+     "Teacher at Kodiaga",
+     "Wed 31, Dec 2023 - Fri 2, Jan 2024",
+     "Vacation",
+     "Maina Kariuki",
+     "Lead teacher at Robert Ouko",
+     "Thr 18, Dec 2023",
+     "I have a fever.",
+     "As I told you earlier, I’m going vacation during new years day."
+    ]
+   },
+   {
+    "file": "004_lesson_off_requests_denied.png",
+    "name": "Lesson off requests (denied)",
+    "figma_node": "10182:104511",
+    "width": 360,
+    "height": 846,
+    "type": "FRAME",
+    "texts": [
+     "Muthoni Njeri",
+     "Mentor at Kodiaga, Okore, Robert Ouko, Kotetni",
+     "Tue 8, Dec 2023",
+     "Vacation",
+     "Jane Mood",
+     "Teacher at Kodiaga",
+     "Thr 17, Nov 2023",
+     "I’m sick."
+    ]
+   },
+   {
+    "file": "005_lesson_off_request_request_detail_initial.png",
+    "name": "Lesson off request / Request detail (Initial)",
+    "figma_node": "10182:104546",
+    "width": 360,
+    "height": 846,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Mar 4, 2024",
+     "Mar 7, 2024",
+     "2",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Words, Paragraphs, Story",
+     "Math - Subtraction",
+     "Reason",
+     "Visiting family"
+    ]
+   },
+   {
+    "file": "006_lesson_off_request_request_detail_after_denied.png",
+    "name": "Lesson off request / Request detail (after denied)",
+    "figma_node": "10182:104580",
+    "width": 360,
+    "height": 854,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Nov 17, 2023",
+     "1",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Letter",
+     "Math - Addition",
+     "Reason",
+     "I’m sick.",
+     "18/11/2023 - Denied by Katie"
+    ]
+   },
+   {
+    "file": "007_lesson_off_request_request_detail_after_denied_and_approved.png",
+    "name": "Lesson off request / Request detail (after denied and approved)",
+    "figma_node": "10182:104616",
+    "width": 360,
+    "height": 874,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Nov 17, 2023",
+     "1",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Letter",
+     "Math - Addition",
+     "Reason",
+     "I’m sick.",
+     "18/11/2023 - Denied by Katie\n20/11/2023 - Approved by Katie"
+    ]
+   },
+   {
+    "file": "008_lesson_off_request_request_detail_after_approved.png",
+    "name": "Lesson off request / Request detail (after approved)",
+    "figma_node": "10182:104652",
+    "width": 360,
+    "height": 874,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Jan 9, 2024",
+     "1",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Beginner",
+     "Math - Addition, Multiplication",
+     "Reason",
+     "I’m sick.",
+     "18/11/2023 - Approved by Davison"
+    ]
+   },
+   {
+    "file": "009_lesson_off_request_request_detail_after_approved_and_denied.png",
+    "name": "Lesson off request / Request detail (after approved and denied)",
+    "figma_node": "10182:104688",
+    "width": 360,
+    "height": 894,
+    "type": "FRAME",
+    "texts": [
+     "Requested By",
+     "Start Date",
+     "End Date",
+     "Number of days",
+     "School",
+     "Jan 9, 2024",
+     "1",
+     "Kodiaga",
+     "Classes",
+     "Literacy - Beginner",
+     "Math - Addition, Multiplication",
+     "Reason",
+     "I’m sick.",
+     "18/11/2023 - Approved by Davison 19/11/2023 - Denied by Joyce"
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Program coordinator / School report",
+  "folder": "screens/24_program_coordinator_school_report",
+  "figma_node": "9614:68724",
+  "screens": [
+   {
+    "file": "001_notifications.png",
+    "name": "Notifications",
+    "figma_node": "10149:51030",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "New",
+     "Katie Lang tagged you at school report (Kodiaga)",
+     "You haven’t clocked in yet.",
+     "Clocked in at",
+     "12:00 PM",
+     "Clocked out at",
+     "5:00 PM",
+     "Hello @Joyce Wood, there were high absence at this school during this w...1w",
+     "Complete 3 objectives by the end of 16/07/23"
+    ]
+   },
+   {
+    "file": "002_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "10149:50039",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "003_lead_teacher_view_school_report.png",
+    "name": "Lead teacher view / school report",
+    "figma_node": "10149:50221",
+    "width": 360,
+    "height": 1848,
+    "type": "FRAME",
+    "texts": [
+     "Overview",
+     "Student (200)",
+     "92%",
+     "Avg attendance rate",
+     "1",
+     "Unenrolled",
+     "2",
+     "Transfered",
+     "Teacher (5)",
+     "96%",
+     "3",
+     "Lesson-off days",
+     "Daily attendance rate",
+     "View attendance rates of students and teachers.",
+     "You can leave a comment or @tag to share this page."
+    ]
+   },
+   {
+    "file": "004_lead_teacher_view_school_report_2.png",
+    "name": "Lead teacher view / school report",
+    "figma_node": "10149:50041",
+    "width": 360,
+    "height": 1397,
+    "type": "FRAME",
+    "texts": [
+     "Literacy (AM)",
+     "Paragraph, Story",
+     "Teacher",
+     "Jane Mood",
+     "Avg attendance rate",
+     "95% (13 students)",
+     "Beginner, Letter, Word",
+     "Katie Smith",
+     "96% (14 students)",
+     "Math (PM)",
+     "Addition,",
+     "92% (50 students)",
+     "Math (AM)",
+     "Subtraction, Multiplication, Division",
+     "You can leave a comment or @tag to share this page."
+    ]
+   },
+   {
+    "file": "005_bottom_sheets_switch_term_and_school_default.png",
+    "name": "Bottom Sheets / Switch term and school (default)",
+    "figma_node": "10225:65205",
+    "width": 360,
+    "height": 332,
+    "type": "FRAME",
+    "texts": [
+     "Switch term and school",
+     "Description"
+    ]
+   },
+   {
+    "file": "006_bottom_sheets_switch_term_and_school_selecting_a_school.png",
+    "name": "Bottom Sheets / Switch term and school - selecting a school",
+    "figma_node": "10225:65217",
+    "width": 360,
+    "height": 528,
+    "type": "FRAME",
+    "texts": [
+     "Switch term and school",
+     "Description"
+    ]
+   },
+   {
+    "file": "007_bottom_sheets_switch_term_and_school_inputted_school_and_ter.png",
+    "name": "Bottom Sheets / Switch term and school - inputted school and term",
+    "figma_node": "10225:65230",
+    "width": 360,
+    "height": 332,
+    "type": "FRAME",
+    "texts": [
+     "Switch term and school",
+     "Description"
+    ]
+   }
+  ]
+ },
+ {
+  "section": "Program coordinator / Sending notification",
+  "folder": "screens/25_program_coordinator_sending_notification",
+  "figma_node": "9423:34616",
+  "screens": [
+   {
+    "file": "001_sending_notification.png",
+    "name": "Sending notification",
+    "figma_node": "9423:34099",
+    "width": 360,
+    "height": 824,
+    "type": "FRAME",
+    "texts": [
+     "Send a notification to teachers",
+     "Select school(s) and write a message to send a notification to teachers of selected school."
+    ]
+   },
+   {
+    "file": "002_sending_notification_2.png",
+    "name": "Sending notification",
+    "figma_node": "9426:35038",
+    "width": 360,
+    "height": 1158,
+    "type": "FRAME",
+    "texts": [
+     "Send a notification to teachers",
+     "Select school(s) and write a message to send a notification to teachers of selected school."
+    ]
+   },
+   {
+    "file": "003_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "10166:50081",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   }
+  ]
+ },
+ {
+  "section": "Program coordinator / Add a new school",
+  "folder": "screens/26_program_coordinator_add_a_new_school",
+  "figma_node": "9423:34618",
+  "screens": [
+   {
+    "file": "001_add_a_new_school.png",
+    "name": "Add a new school",
+    "figma_node": "10182:52036",
+    "width": 360,
+    "height": 936,
+    "type": "FRAME",
+    "texts": [
+     "Add a new school",
+     "Fill out the form to add a new school."
+    ]
+   },
+   {
+    "file": "002_school_list.png",
+    "name": "School list",
+    "figma_node": "10182:87978",
+    "width": 360,
+    "height": 1344,
+    "type": "FRAME",
+    "texts": [
+     "15",
+     "Schools",
+     "1",
+     "Inactivated school"
+    ]
+   },
+   {
+    "file": "003_school_profile_school_list.png",
+    "name": "School profile/ school list",
+    "figma_node": "10182:105798",
+    "width": 360,
+    "height": 868,
+    "type": "FRAME",
+    "texts": [
+     "Edit school profile",
+     "Change existing information on the school profile.",
+     "Inactivate school profile",
+     "Inactivate the school profile when it is no longer a part of the SomaSawa program."
+    ]
+   },
+   {
+    "file": "004_reactivating_school_profile_school_list.png",
+    "name": "Reactivating School profile/ school list",
+    "figma_node": "10291:54531",
+    "width": 360,
+    "height": 916,
+    "type": "FRAME",
+    "texts": [
+     "Edit school profile",
+     "Change existing information on the school profile.",
+     "Activate school profile",
+     "Activate the school profile to add the school back to the program."
+    ]
+   },
+   {
+    "file": "005_confirm_reactivating_school_profile_school_list.png",
+    "name": "Confirm Reactivating School profile/ school list",
+    "figma_node": "10291:54810",
+    "width": 360,
+    "height": 800,
+    "type": "FRAME",
+    "texts": [
+     "Inactivate the teacher account",
+     "Activate the school profile to add the school back to the program.",
+     "Hand over current classes to",
+     "Select a teacher to hand over the current classes.",
+     "17/03/2023",
+     "School profile inactivated",
+     "09/05/2022",
+     "School profile created"
+    ]
+   },
+   {
+    "file": "006_card_admin.png",
+    "name": "Card / admin",
+    "figma_node": "10182:52055",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "007_card_admin_2.png",
+    "name": "Card / admin",
+    "figma_node": "10182:88321",
+    "width": 328,
+    "height": 64,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "008_add_a_new_school_input_completed.png",
+    "name": "Add a new school - input completed",
+    "figma_node": "10182:52499",
+    "width": 360,
+    "height": 1016,
+    "type": "FRAME",
+    "texts": [
+     "Add a new school",
+     "Fill out the form to add a new school."
+    ]
+   },
+   {
+    "file": "009_edit_school_profile.png",
+    "name": "Edit school profile",
+    "figma_node": "10182:108908",
+    "width": 360,
+    "height": 1016,
+    "type": "FRAME",
+    "texts": [
+     "Edit school",
+     "Update and save school profile information."
+    ]
+   },
+   {
+    "file": "010_edit_school_profile_2.png",
+    "name": "Edit school profile",
+    "figma_node": "10182:110660",
+    "width": 360,
+    "height": 1016,
+    "type": "FRAME",
+    "texts": [
+     "Edit school",
+     "Update and save school profile information."
+    ]
+   },
+   {
+    "file": "011_bottom_sheets_text_based_menu.png",
+    "name": "Bottom Sheets / Text based menu",
+    "figma_node": "10182:89368",
+    "width": 360,
+    "height": 192,
+    "type": "INSTANCE",
+    "texts": []
+   },
+   {
+    "file": "012_bottom_sheets_action_button.png",
+    "name": "Bottom Sheets / Action button",
+    "figma_node": "10182:110896",
+    "width": 360,
+    "height": 206,
+    "type": "INSTANCE",
+    "texts": []
+   }
+  ]
+ }
+]
