@@ -71,8 +71,8 @@ export default function Login() {
       "/app/main.dart.js",
       `/app/canvaskit/${chromium ? "chromium/" : ""}canvaskit.js`,
       `/app/canvaskit/${chromium ? "chromium/" : ""}canvaskit.wasm`,
-      "/app/assets/fonts/Roboto-Regular.ttf",
-      "/app/assets/fonts/Roboto-Medium.ttf",
+      "/app/assets/assets/fonts/Roboto-Regular.ttf",
+      "/app/assets/assets/fonts/Roboto-Medium.ttf",
     ];
     const links = files.map((href) => {
       const link = document.createElement("link");
