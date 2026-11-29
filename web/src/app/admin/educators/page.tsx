@@ -293,7 +293,7 @@ function PersonDialog({
         await api("updatePerson", { ...d });
         onSaved(`${d.firstName} ${d.lastName} was saved.`);
       } else {
-        await api("createPerson", { ...d });
+        await api("createPerson", { ...d, admin: d.admin || d.role === "none" });
         onSaved(
           `Account created. ${d.firstName} logs in as "${d.username.toLowerCase()}" and will be asked to choose a new password.`,
         );
@@ -344,7 +344,12 @@ function PersonDialog({
           <span>Position</span>
           <select
             value={d.role}
-            onChange={(e) => set({ role: e.target.value as RoleOrNone, schoolIds: [] })}
+            onChange={(e) => {
+              const role = e.target.value as RoleOrNone;
+              // Someone with no position can only be an admin, so choosing
+              // it gives admin access; there is nothing else they could be.
+              set({ role, schoolIds: [], ...(role === "none" ? { admin: true } : {}) });
+            }}
           >
             {ROLES.map((r) => (
               <option key={r.id} value={r.id}>
@@ -387,8 +392,15 @@ function PersonDialog({
         )}
         {!editing && (
           <label className="field" style={{ display: "flex", gap: 10, alignItems: "center" }}>
-            <input type="checkbox" checked={d.admin} onChange={(e) => set({ admin: e.target.checked })} />
-            Also give admin access (can manage coordinators and admins)
+            <input
+              type="checkbox"
+              checked={d.admin || d.role === "none"}
+              disabled={d.role === "none"}
+              onChange={(e) => set({ admin: e.target.checked })}
+            />
+            {d.role === "none"
+              ? "Admin access (always on for someone with no position)"
+              : "Also give admin access (can manage coordinators and admins)"}
           </label>
         )}
         {editing && (

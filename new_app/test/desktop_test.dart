@@ -29,7 +29,7 @@ void main() {
     await logIn(tester, 't.teacher');
 
     expect(find.byKey(const Key('account-menu')), findsOneWidget);
-    expect(find.text('SomaSawa'), findsOneWidget, reason: 'sidebar brand');
+    expect(find.byKey(const Key('sidebar-logo')), findsOneWidget);
     await _shot(tester, '60_desktop_home');
 
     for (final tab in ['agenda', 'curriculum', 'student', 'home']) {

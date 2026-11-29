@@ -31,11 +31,8 @@ p { margin: 0 0 12px; }
   background: linear-gradient(180deg, var(--brand-dark), var(--brand));
   position: sticky; top: 0; height: 100vh;
 }
-.side-brand {
-  display: block; padding: 22px 26px; color: #fff; font-size: 20px; font-weight: 500;
-  text-decoration: none;
-}
-.side-brand span { font-size: 12px; font-weight: 400; color: var(--accent); margin-left: 4px; text-transform: uppercase; letter-spacing: .08em; }
+.side-brand { display: block; padding: 24px 26px 20px; }
+.side-brand img { width: 64px; height: auto; display: block; }
 .side nav { flex: 1; padding: 0 12px; }
 .side nav a, .side-foot {
   display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin: 2px 0;
@@ -147,7 +144,8 @@ button.btn.wide { width: 100%; padding: 12px 18px; }
 @media (max-width: 800px) {
   .shell { display: block; }
   .side { width: auto; height: auto; position: static; flex-direction: row; align-items: center; overflow-x: auto; }
-  .side-brand { padding: 14px 16px; white-space: nowrap; }
+  .side-brand { padding: 10px 16px; }
+  .side-brand img { width: 36px; }
   .side nav { display: flex; padding: 0; }
   .side nav a { padding: 8px 10px; white-space: nowrap; }
   .side nav a svg, .side-foot { display: none; }

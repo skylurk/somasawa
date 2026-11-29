@@ -213,10 +213,14 @@ class _DesktopShell extends ConsumerWidget {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(26, 22, 16, 22),
-              child: Text(
-                'SomaSawa',
-                style: AppText.h5(AppText.medium)
-                    .copyWith(color: AppColors.white),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Image.asset(
+                  'assets/images/logo_10_af3eae.png',
+                  key: const Key('sidebar-logo'),
+                  height: 64,
+                  semanticLabel: 'SomaSawa',
+                ),
               ),
             ),
             for (var i = 0; i < tabs.length; i++)
