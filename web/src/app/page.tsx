@@ -61,6 +61,29 @@ export default function Login() {
     [],
   );
 
+  // While the person types their password, fetch the app's code in the
+  // background so it opens straight away after sign-in.
+  useEffect(() => {
+    if (!ready) return;
+    const chromium = "chrome" in window;
+    const files = [
+      "/app/flutter_bootstrap.js",
+      "/app/main.dart.js",
+      `/app/canvaskit/${chromium ? "chromium/" : ""}canvaskit.js`,
+      `/app/canvaskit/${chromium ? "chromium/" : ""}canvaskit.wasm`,
+      "/app/assets/fonts/Roboto-Regular.ttf",
+      "/app/assets/fonts/Roboto-Medium.ttf",
+    ];
+    const links = files.map((href) => {
+      const link = document.createElement("link");
+      link.rel = "prefetch";
+      link.href = href;
+      document.head.appendChild(link);
+      return link;
+    });
+    return () => links.forEach((l) => l.remove());
+  }, [ready]);
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sync-app": "cd ../new_app && flutter build web --release --base-href /app/ && rm -rf ../web/public/app && cp -R build/web ../web/public/app",
+    "sync-app": "cd ../new_app && flutter build web --release --base-href /app/ --no-web-resources-cdn && rm -rf ../web/public/app && cp -R build/web ../web/public/app && find ../web/public/app -name '*.symbols' -delete",
     "set-admin": "node scripts/set-admin.mjs"
   },
   "dependencies": {
