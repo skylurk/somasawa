@@ -90,6 +90,15 @@ Deployed at https://app.sawaafrica.org (also https://somasawa.vercel.app) as the
 4. `npx vercel --prod`.
 5. In Firebase console, Authentication, Settings, Authorized domains, add the Vercel domain (and any custom domain). Sign-in fails on a domain that is not listed.
 
+## Start-up speed
+
+The browser app is about 3.5 MB to download the first time (its code, a rendering engine and the typeface). To keep that from being felt on every visit:
+
+- `next.config.ts` sets cache headers on `/app` files, so a browser reuses its copy and checks for a newer one in the background. A new release therefore appears on the visit after it is published.
+- The sign-in page prefetches the app's files while the person types.
+- The app is built with `--no-web-resources-cdn` and bundles Roboto, so nothing is fetched from Google at start-up.
+- Flutter's service worker is not used (`../new_app/web/flutter_bootstrap.js`); `web/index.html` removes one left by earlier versions and shows a splash until the first frame.
+
 ## A pinned dependency
 
 `package.json` has `"overrides": {"jwks-rsa": "3.2.0"}`. The Firebase Admin SDK's newer copy of that package loads an ES-module-only library with `require()`, which fails on Vercel ("ERR_REQUIRE_ESM" in the runtime log) and takes the whole admin server down. Remove the override only after checking `/api/admin` on a preview deployment.
