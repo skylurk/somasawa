@@ -87,13 +87,13 @@ The app runs on one of three backends, chosen when it is built:
 
 ## Release
 
-Signed release files for version 1.0.0 are in `release/`:
+Signed release files are in `release/` (not in git), named by version. The current one is 1.0.1, the first that logs changes and sign-ins and separates admin from coordinator:
 
 | File | Use |
 | --- | --- |
-| `SomaSawa-1.0.0.apk` | Install directly on any Android phone (Android 7 or newer) |
-| `SomaSawa-1.0.0-arm64.apk` | Smaller file for recent phones |
-| `SomaSawa-1.0.0-playstore.aab` | Upload to the Play Store |
+| `SomaSawa-1.0.1.apk` | Install directly on any Android phone (Android 7 or newer) |
+| `SomaSawa-1.0.1-arm64.apk` | Smaller file for recent phones |
+| `SomaSawa-1.0.1-playstore.aab` | Upload to the Play Store |
 
 To build them again, raise `version:` in `pubspec.yaml` first (the number after `+` must go up for every Play Store upload), then:
 
