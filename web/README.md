@@ -24,6 +24,7 @@ In the app, a coordinator without admin access cannot choose "Program coordinato
 
 - **People**: create accounts, edit name, contact details, position and schools, make or remove admin, reset a password (signs the person out and makes them choose a new one), inactivate and reactivate.
 - **Schools**: add, edit, inactivate, reactivate.
+- **Activity**: every change made in the app or the dashboard (who, when, what, from where, with the saved record), and every sign-in. Filter by person or kind of record. The People page also shows each person's last sign-in.
 - **Import**: paste rows from a spreadsheet or open a `.csv` file to add schools, educators or students in bulk. Rows that fail are reported by line; the rest are saved.
 - **Avatar menu** in the navbar: Profile, Admin dashboard (admins only), Sign out.
 

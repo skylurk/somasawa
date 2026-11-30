@@ -90,7 +90,23 @@ export default function Login() {
     setError("");
     try {
       // onAuthStateChanged above takes it from here.
-      await signInWithEmailAndPassword(auth, loginEmailFor(username), password);
+      const cred = await signInWithEmailAndPassword(
+        auth,
+        loginEmailFor(username),
+        password,
+      );
+      // Sign-in history. `keepalive` lets it finish while the page moves on;
+      // a failure here must never stop someone getting in.
+      cred.user
+        .getIdToken()
+        .then((token) =>
+          fetch("/api/session", {
+            method: "POST",
+            keepalive: true,
+            headers: { Authorization: `Bearer ${token}` },
+          }),
+        )
+        .catch(() => {});
     } catch (err) {
       const code = (err as { code?: string }).code ?? "";
       setError(

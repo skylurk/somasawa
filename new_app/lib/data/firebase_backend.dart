@@ -6,6 +6,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
 import '../domain/models/models.dart';
+import 'audit.dart';
 import 'auth_repository.dart';
 import 'doc_store.dart';
 
@@ -45,6 +46,33 @@ class FirebaseBackend implements AuthRepository, SchoolRepository {
 
   DocumentReference<Json> _profile(String uid) =>
       _db.collection(_educators).doc(uid);
+
+  /// Field updates that record who last changed a profile, and when.
+  Map<String, Object?> _touched() => {
+    '${Audit.field}.updatedAt': FieldValue.serverTimestamp(),
+    '${Audit.field}.updatedBy': _auth.currentUser?.uid,
+    '${Audit.field}.deviceAt': DateTime.now().toIso8601String(),
+  };
+
+  /// Adds an entry to the activity log. Never holds up or fails the action
+  /// it describes.
+  void _record(String action, String collection, String docId, [Json? data]) {
+    unawaited(
+      _db
+          .collection(Audit.activityLog)
+          .add(
+            Audit.entry(
+              uid: _auth.currentUser?.uid,
+              action: action,
+              collection: collection,
+              docId: docId,
+              data: data,
+            ),
+          )
+          .then<void>((_) {})
+          .catchError(_log),
+    );
+  }
 
   /// Reads the profile, preferring the server but falling back to the copy
   /// kept on the phone so the app opens without a connection.
@@ -102,6 +130,19 @@ class FirebaseBackend implements AuthRepository, SchoolRepository {
         await _auth.signOut();
         throw const AuthException(AuthFailure.inactiveAccount);
       }
+      // Sign-in history, for the admin's Activity page.
+      unawaited(
+        _db
+            .collection(Audit.signIns)
+            .add({
+              'uid': cred.user!.uid,
+              'at': FieldValue.serverTimestamp(),
+              'deviceAt': DateTime.now().toIso8601String(),
+              'platform': Audit.platform,
+            })
+            .then<void>((_) {})
+            .catchError(_log),
+      );
       return educator;
     } on fb.FirebaseAuthException catch (e) {
       throw AuthException(switch (e.code) {
@@ -129,7 +170,9 @@ class FirebaseBackend implements AuthRepository, SchoolRepository {
         _ => AuthFailure.wrongCredentials,
       });
     }
-    await _profile(user.uid).update({'mustChangePassword': false});
+    await _profile(user.uid)
+        .update({'mustChangePassword': false, ..._touched()});
+    _record('passwordChanged', _educators, user.uid);
     return (await _readProfile(user.uid))!;
   }
 
@@ -141,9 +184,10 @@ class FirebaseBackend implements AuthRepository, SchoolRepository {
     // synced when there is a connection.
     unawaited(
       _profile(user.uid)
-          .update({'email': ?email, 'phone': ?phone})
+          .update({'email': ?email, 'phone': ?phone, ..._touched()})
           .catchError(_log),
     );
+    _record('update', _educators, user.uid, {'email': ?email, 'phone': ?phone});
     return (await _readProfile(user.uid, cacheFirst: true))!;
   }
 
@@ -230,7 +274,23 @@ class FirebaseBackend implements AuthRepository, SchoolRepository {
         ? _db.collection(_schools).doc()
         : _db.collection(_schools).doc(school.id);
     final data = {...school.toMap(), 'id': ref.id};
-    await _onServer(() => ref.set(data, SetOptions(merge: true)));
+    final uid = _auth.currentUser?.uid;
+    await _onServer(
+      () => ref.set({
+        ...data,
+        Audit.field: {
+          // Merged, so an existing school keeps its creation stamp.
+          if (school.id.isEmpty) ...{
+            'createdAt': FieldValue.serverTimestamp(),
+            'createdBy': uid,
+          },
+          'updatedAt': FieldValue.serverTimestamp(),
+          'updatedBy': uid,
+          'deviceAt': DateTime.now().toIso8601String(),
+        },
+      }, SetOptions(merge: true)),
+    );
+    _record(school.id.isEmpty ? 'create' : 'update', _schools, ref.id, data);
     return School.fromMap(data);
   }
 
@@ -289,7 +349,12 @@ class FirebaseBackend implements AuthRepository, SchoolRepository {
         'active': true,
         'mustChangePassword': true,
       };
-      await _onServer(() => _profile(uid).set(data));
+      await _onServer(
+        () => _profile(
+          uid,
+        ).set({...data, Audit.field: Audit.stamp(uid: _auth.currentUser?.uid)}),
+      );
+      _record('create', _educators, uid, data);
       return Educator.fromMap(data);
     } on TimeoutException {
       throw const AdminException(AdminFailure.offline);
@@ -318,8 +383,16 @@ class FirebaseBackend implements AuthRepository, SchoolRepository {
         'role': educator.role.name,
         'schoolIds': educator.schoolIds,
         'active': educator.active,
+        ..._touched(),
       }),
     );
+    _record('update', _educators, educator.id, {
+      'firstName': educator.firstName,
+      'lastName': educator.lastName,
+      'role': educator.role.name,
+      'schoolIds': educator.schoolIds,
+      'active': educator.active,
+    });
     return educator;
   }
 }
@@ -332,11 +405,18 @@ void _log(Object e) => debugPrint('Firestore write failed: $e');
 /// them and sends them when there is a connection, so teachers are never
 /// left waiting on a signal. A write the server later refuses (for example
 /// by the security rules) is logged and rolled back by Firestore.
+///
+/// Every write is stamped and logged; see [Audit]. "Deleting" marks the
+/// record as removed instead of erasing it.
 class FirestoreDocStore implements DocStore {
-  FirestoreDocStore([FirebaseFirestore? db])
-    : _db = db ?? FirebaseFirestore.instance;
+  FirestoreDocStore({FirebaseFirestore? db, fb.FirebaseAuth? auth})
+    : _db = db ?? FirebaseFirestore.instance,
+      _auth = auth ?? fb.FirebaseAuth.instance;
 
   final FirebaseFirestore _db;
+  final fb.FirebaseAuth _auth;
+
+  String? get _uid => _auth.currentUser?.uid;
 
   @override
   Stream<List<Json>> watch(
@@ -347,43 +427,97 @@ class FirestoreDocStore implements DocStore {
     where.forEach((field, value) => q = q.where(field, isEqualTo: value));
     return q.snapshots().map(
       (snap) => [
-        for (final d in snap.docs) {...d.data(), 'id': d.id},
+        for (final d in snap.docs)
+          if (!Audit.isRemoved(d.data())) {...d.data(), 'id': d.id},
       ],
     );
   }
 
-  @override
-  Future<void> put(String collection, String id, Json data) {
-    unawaited(
-      _db
-          .collection(collection)
-          .doc(id)
-          .set({...data, 'id': id})
-          .catchError(_log),
+  /// The record's current `audit` field from the copy kept on the phone, or
+  /// null when the phone has never seen the record (so it is new). Never
+  /// waits on the network.
+  Future<Object?> _existingAudit(DocumentReference<Json> ref) async {
+    try {
+      // A time the server has not confirmed yet is estimated, not blank,
+      // so a record made offline keeps its creation time when edited.
+      final snap = await ref.get(
+        const GetOptions(
+          source: Source.cache,
+          serverTimestampBehavior: ServerTimestampBehavior.estimate,
+        ),
+      );
+      return snap.data()?[Audit.field];
+    } on FirebaseException {
+      return null;
+    }
+  }
+
+  void _add(
+    WriteBatch batch,
+    String collection,
+    String id,
+    Json data,
+    Object? existing,
+  ) {
+    final uid = _uid;
+    final saved = {...data, 'id': id};
+    batch.set(_db.collection(collection).doc(id), {
+      ...saved,
+      Audit.field: Audit.stamp(uid: uid, existing: existing),
+    });
+    batch.set(
+      _db.collection(Audit.activityLog).doc(),
+      Audit.entry(
+        uid: uid,
+        action: existing == null ? 'create' : 'update',
+        collection: collection,
+        docId: id,
+        data: saved,
+      ),
     );
-    return Future.value();
   }
 
   @override
-  Future<void> putAll(String collection, Map<String, Json> docs) {
-    // A batch holds at most 500 writes.
+  Future<void> put(String collection, String id, Json data) async {
+    final existing = await _existingAudit(_db.collection(collection).doc(id));
+    final batch = _db.batch();
+    _add(batch, collection, id, data, existing);
+    unawaited(batch.commit().catchError(_log));
+  }
+
+  @override
+  Future<void> putAll(String collection, Map<String, Json> docs) async {
     final entries = docs.entries.toList();
-    for (var i = 0; i < entries.length; i += 400) {
+    final existing = await Future.wait([
+      for (final e in entries)
+        _existingAudit(_db.collection(collection).doc(e.key)),
+    ]);
+    // A batch holds at most 500 writes; each record is two (itself and its
+    // log entry).
+    for (var i = 0; i < entries.length; i += 200) {
       final batch = _db.batch();
-      for (final e in entries.skip(i).take(400)) {
-        batch.set(_db.collection(collection).doc(e.key), {
-          ...e.value,
-          'id': e.key,
-        });
+      for (var j = i; j < entries.length && j < i + 200; j++) {
+        _add(batch, collection, entries[j].key, entries[j].value, existing[j]);
       }
       unawaited(batch.commit().catchError(_log));
     }
-    return Future.value();
   }
 
   @override
   Future<void> delete(String collection, String id) {
-    unawaited(_db.collection(collection).doc(id).delete().catchError(_log));
+    final uid = _uid;
+    final batch = _db.batch()
+      ..update(_db.collection(collection).doc(id), Audit.removal(uid))
+      ..set(
+        _db.collection(Audit.activityLog).doc(),
+        Audit.entry(
+          uid: uid,
+          action: 'remove',
+          collection: collection,
+          docId: id,
+        ),
+      );
+    unawaited(batch.commit().catchError(_log));
     return Future.value();
   }
 }

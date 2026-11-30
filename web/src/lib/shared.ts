@@ -57,6 +57,31 @@ export type Person = {
   active: boolean;
   admin: boolean;
   mustChangePassword: boolean;
+  /** From the sign-in service: when the login was made and last used. */
+  createdAt: string | null;
+  lastSignIn: string | null;
+  lastActive: string | null;
+};
+
+export type ActivityEntry = {
+  id: string;
+  /** Server time, the official one. */
+  at: string | null;
+  /** The phone's own clock when the change was made (it may have been offline). */
+  deviceAt: string | null;
+  by: string | null;
+  platform: string;
+  action: string;
+  collection: string;
+  docId: string;
+  data: Record<string, unknown> | null;
+};
+
+export type SignInEntry = {
+  id: string;
+  at: string | null;
+  uid: string;
+  platform: string;
 };
 
 export type Overview = {

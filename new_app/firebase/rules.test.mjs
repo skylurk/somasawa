@@ -6,9 +6,7 @@ import {
   assertSucceeds,
   initializeTestEnvironment,
 } from '@firebase/rules-unit-testing';
-import {
-  collection, deleteDoc, doc, getDoc, getDocs, query, setDoc, updateDoc, where,
-} from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, getDocs, query, setDoc, updateDoc, where, serverTimestamp, addDoc, Timestamp } from 'firebase/firestore';
 
 let env;
 
@@ -124,6 +122,51 @@ describe('admin is a separate access from coordinator', () => {
   test('a coordinator still manages teachers, lead teachers and mentors', async () => {
     await assertSucceeds(setDoc(doc(db('coord'), 'educators', 'n1'), { role: 'mentor', schoolIds: ['A'], active: true }));
     await assertSucceeds(updateDoc(doc(db('coord'), 'educators', 't2'), { role: 'leadTeacher' }));
+  });
+});
+
+describe('the activity log and sign-in history', () => {
+  const entry = (by, at = serverTimestamp()) => ({ by, at, action: 'update', collection: 'classes', docId: 'c1' });
+  test('anyone signed in adds entries in their own name with the server time', async () => {
+    await assertSucceeds(addDoc(collection(db('t1'), 'activityLog'), entry('t1')));
+    await assertSucceeds(addDoc(collection(db('gone'), 'activityLog'), entry('gone')));
+    await assertSucceeds(addDoc(collection(db('t1'), 'signIns'), { uid: 't1', at: serverTimestamp(), platform: 'android' }));
+  });
+  test('an entry cannot name someone else or carry a made-up time', async () => {
+    await assertFails(addDoc(collection(db('t1'), 'activityLog'), entry('t2')));
+    await assertFails(addDoc(collection(db('t1'), 'activityLog'), entry('t1', Timestamp.fromDate(new Date('2020-01-01')))));
+    await assertFails(addDoc(collection(db('t1'), 'activityLog'), { by: 't1', action: 'update' }));
+    await assertFails(addDoc(collection(db('t1'), 'signIns'), { uid: 't2', at: serverTimestamp() }));
+    await assertFails(addDoc(collection(anon(), 'activityLog'), entry('t1')));
+  });
+  test('only admins read the log, and nobody edits or deletes it', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'activityLog', 'e1'), { by: 't1', action: 'update' });
+      await setDoc(doc(ctx.firestore(), 'signIns', 's1'), { uid: 't1' });
+    });
+    await assertFails(getDoc(doc(db('t1'), 'activityLog', 'e1')));
+    await assertFails(getDocs(collection(db('coord'), 'activityLog')));
+    await assertFails(getDocs(collection(db('coord'), 'signIns')));
+    await assertSucceeds(getDocs(collection(adminDb('boss'), 'activityLog')));
+    await assertSucceeds(getDocs(collection(adminDb('boss'), 'signIns')));
+    await assertFails(updateDoc(doc(adminDb('boss'), 'activityLog', 'e1'), { by: 'x' }));
+    await assertFails(deleteDoc(doc(adminDb('boss'), 'activityLog', 'e1')));
+    await assertFails(deleteDoc(doc(db('t1'), 'signIns', 's1')));
+  });
+  test('the audit stamp rides along with the restricted updates', async () => {
+    const audit = { updatedBy: 'x', updatedAt: serverTimestamp() };
+    await assertSucceeds(updateDoc(doc(db('t1'), 'educators', 't1'), { phone: '0700', audit }));
+    await assertSucceeds(updateDoc(doc(db('leadA'), 'lessonOffRequests', 'r1'), { status: 'approved', decidedBy: 'leadA', audit }));
+    await assertSucceeds(updateDoc(doc(db('t1'), 'notifications', 'n1'), { read: true, audit }));
+  });
+  test('removing a comment marks it; the text cannot be edited', async () => {
+    await assertSucceeds(updateDoc(doc(db('t1'), 'comments', 'k1'), { 'audit.deletedBy': 't1', 'audit.deletedAt': serverTimestamp() }));
+    await assertFails(updateDoc(doc(db('t1'), 'comments', 'k1'), { text: 'changed' }));
+    await assertFails(updateDoc(doc(db('mentorAB'), 'comments', 'k1'), { 'audit.deletedBy': 'mentorAB' }));
+  });
+  test('a teacher removes their own objective by marking it', async () => {
+    await assertSucceeds(updateDoc(doc(db('t1'), 'objectives', 'x1'), { 'audit.deletedBy': 't1', 'audit.deletedAt': serverTimestamp() }));
+    await assertFails(updateDoc(doc(db('t1'), 'objectives', 'x3'), { 'audit.deletedBy': 't1' }));
   });
 });
 

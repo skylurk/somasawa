@@ -142,6 +142,7 @@ export default function People() {
               <th>Login</th>
               <th>Access</th>
               <th>Schools</th>
+              <th>Last sign-in</th>
               <th></th>
             </tr>
           </thead>
@@ -159,6 +160,11 @@ export default function People() {
                   {!p.active && <span className="tag off">Inactivated</span>}
                 </td>
                 <td className="small">{schoolName(p.schoolIds) || "–"}</td>
+                <td className="small" style={{ whiteSpace: "nowrap" }}>
+                  {p.lastSignIn
+                    ? new Date(p.lastSignIn).toLocaleDateString(undefined, { dateStyle: "medium" })
+                    : "Never"}
+                </td>
                 <td>
                   <div className="row-actions">
                     <button
@@ -219,14 +225,14 @@ export default function People() {
             ))}
             {loaded && !shown.length && (
               <tr>
-                <td colSpan={5} className="muted">
+                <td colSpan={6} className="muted">
                   Nobody matches.
                 </td>
               </tr>
             )}
             {!loaded && (
               <tr>
-                <td colSpan={5} className="muted">
+                <td colSpan={6} className="muted">
                   Loading…
                 </td>
               </tr>

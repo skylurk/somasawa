@@ -16,6 +16,10 @@ rules_version = '2';
 // including adding and removing program coordinators. A person can be an
 // admin, a coordinator, both or neither.
 //
+// Every record carries an `audit` field (who created and last changed it,
+// and who removed it), and every change adds an entry to `activityLog`.
+// See new_app/lib/data/audit.dart.
+//
 // Tested by rules.test.mjs. Run `npm test` in this folder after any change.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -72,7 +76,7 @@ service cloud.firestore {
       // You may edit your own contact details and clear the
       // "must change password" flag, nothing else.
       allow update: if active() && request.auth.uid == uid
-        && onlyChanges(['email', 'phone', 'mustChangePassword']);
+        && onlyChanges(['email', 'phone', 'mustChangePassword', 'audit']);
       // A coordinator manages everyone below coordinator. Making, changing
       // or removing a program coordinator is for admins only.
       allow create: if isCoordinator()
@@ -182,7 +186,7 @@ service cloud.firestore {
       allow update: if isSupervisor() && seesSchool(resource.data.schoolId)
         && resource.data.educatorId != request.auth.uid
         && (resource.data.educatorRole != 'mentor' || isCoordinator())
-        && onlyChanges(['status', 'decidedBy', 'decidedAt']);
+        && onlyChanges(['status', 'decidedBy', 'decidedAt', 'audit']);
       allow delete: if false;
     }
 
@@ -193,14 +197,39 @@ service cloud.firestore {
       allow create: if canReadClass(request.resource.data.classId)
         && request.resource.data.authorId == request.auth.uid;
       allow delete: if active() && resource.data.authorId == request.auth.uid;
-      allow update: if false;
+      // The app "removes" a comment by marking it in the audit field; the
+      // text itself cannot be edited.
+      allow update: if active() && resource.data.authorId == request.auth.uid
+        && onlyChanges(['audit']);
+    }
+
+    // ---- who did what, and when ---------------------------------------------
+    //
+    // Entries can only be added, only in your own name, and only with the
+    // server's own clock as the time. Nobody can change or delete one, and
+    // only admins can read them.
+
+    match /activityLog/{id} {
+      allow create: if signedIn()
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.at == request.time;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    match /signIns/{id} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.at == request.time;
+      allow read: if isAdmin();
+      allow update, delete: if false;
     }
 
     match /notifications/{id} {
       allow read: if active() && resource.data.recipientId == request.auth.uid;
       allow create: if active() && request.resource.data.senderId == request.auth.uid;
       allow update: if active() && resource.data.recipientId == request.auth.uid
-        && onlyChanges(['read']);
+        && onlyChanges(['read', 'audit']);
       allow delete: if false;
     }
   }

@@ -20,7 +20,7 @@ Working:
 - **Program coordinator admin**: school lists, school profile, add, edit, inactivate and reactivate a school; mentor lists; create an educator account in two steps (username and temporary password, then school assignment by position); edit any educator's name, contact details, position and schools; inactivate and reactivate accounts; inactivated teachers listed at the bottom of Teacher lists.
 - **Suggestions** while typing objectives and activities, drawn from the teacher's own earlier wording.
 - Everything is saved on the phone first and synced to Firebase when there is a connection.
-- 73 automated app tests (`flutter test`), 37 security-rule tests, and two on-device end-to-end tests against Firebase emulators (teacher journey, coordinator journey).
+- 74 automated app tests (`flutter test`), 43 security-rule tests, and two on-device end-to-end tests against Firebase emulators (teacher journey, coordinator journey).
 
 Not done yet:
 
@@ -42,6 +42,16 @@ Screenshots of the built screens can be regenerated into `test/shots/` with:
 ```bash
 flutter test --update-goldens --dart-define=SHOTS=true test/teacher_journey_test.dart test/phase2_test.dart test/phase3_test.dart test/phase4_test.dart
 ```
+
+## Who changed what, and when
+
+Every record the app saves to Firebase carries an `audit` field (created by and at, last changed by and at, removed by and at), and every change adds an entry to the `activityLog` collection holding the record as it was saved. Sign-ins are recorded in `signIns`. The code is `lib/data/audit.dart` and `FirestoreDocStore` in `lib/data/firebase_backend.dart`; admins read it all on the Activity page of the admin site.
+
+- **Times.** `at`, `createdAt`, `updatedAt` and `deletedAt` are the server's clock, which a phone cannot falsify. Because teachers work offline, that is when the change reached the server; `deviceAt` holds the phone's own clock at the moment of the change.
+- **Removing.** Weekly objectives, activities and comments are no longer erased. They are marked as removed and hidden; the data stays.
+- **Protection.** The rules let anyone signed in add log entries in their own name with the server time, let only admins read them, and let nobody change or delete them.
+- **Limits.** The `audit` field on a record is written by the app and is a convenience; the log is the record of truth. Changes made by app versions before 1.0.1 are not logged, and those versions still erase what they delete. Failed sign-in attempts are not recorded. The on-phone development backend (`BACKEND=local`) does none of this.
+- **Cost.** Each save is now two writes. The free Firebase plan allows 20,000 writes a day.
 
 ## Browser and admin site
 
@@ -132,7 +142,7 @@ With `mustChangePassword` true, the app makes the person choose their own passwo
 ```bash
 cd firebase
 npm install        # once
-npm test           # 37 tests against a local Firestore emulator
+npm test           # 43 tests against a local Firestore emulator
 ```
 
 Needs Java; Android Studio's works: `export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"`.

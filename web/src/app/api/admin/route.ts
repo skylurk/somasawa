@@ -1,6 +1,7 @@
 // The admin server. Every request must carry the sign-in token of someone
 // with the `admin` claim; the claim is checked here, on the server, on every
 // call. The pages hiding a button is a convenience, never the protection.
+import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { adminAuth, adminDb } from "@/lib/server";
 import {
   ROLES,
@@ -35,6 +36,46 @@ const asRole = (v: unknown): RoleOrNone => {
   if (id === "none" || ROLES.some((r) => r.id === id)) return id as RoleOrNone;
   throw new Refused("Choose a position.");
 };
+
+// ---- who did what, and when ------------------------------------------------
+// Mirrors new_app/lib/data/audit.dart: an `audit` field on each record and an
+// entry in `activityLog` for every change. Times are the server's.
+
+const created = (by: string) => ({
+  audit: {
+    createdAt: FieldValue.serverTimestamp(),
+    createdBy: by,
+    updatedAt: FieldValue.serverTimestamp(),
+    updatedBy: by,
+  },
+});
+const touched = (by: string) => ({
+  "audit.updatedAt": FieldValue.serverTimestamp(),
+  "audit.updatedBy": by,
+});
+
+async function record(
+  by: string,
+  action: string,
+  collection: string,
+  docId: string,
+  data?: Body,
+) {
+  await adminDb()
+    .collection("activityLog")
+    .add({
+      at: FieldValue.serverTimestamp(),
+      by,
+      platform: "admin",
+      action,
+      collection,
+      docId,
+      ...(data ? { data } : {}),
+    });
+}
+
+const iso = (v: unknown) =>
+  v instanceof Timestamp ? v.toDate().toISOString() : null;
 
 async function requireAdmin(request: Request) {
   const header = request.headers.get("authorization") ?? "";
@@ -83,6 +124,9 @@ async function allPeople(): Promise<Person[]> {
       active: p.active !== false,
       admin: u?.customClaims?.admin === true,
       mustChangePassword: p.mustChangePassword === true,
+      createdAt: u?.metadata.creationTime ?? null,
+      lastSignIn: u?.metadata.lastSignInTime ?? null,
+      lastActive: u?.metadata.lastRefreshTime ?? null,
     };
   });
   // Logins with admin access but no educator profile.
@@ -101,6 +145,9 @@ async function allPeople(): Promise<Person[]> {
       active: !u.disabled,
       admin: true,
       mustChangePassword: false,
+      createdAt: u.metadata.creationTime ?? null,
+      lastSignIn: u.metadata.lastSignInTime ?? null,
+      lastActive: u.metadata.lastRefreshTime ?? null,
     });
   }
   return people.sort((a, b) =>
@@ -118,7 +165,7 @@ async function checkSchools(role: RoleOrNone, schoolIds: string[]) {
   }
 }
 
-async function createPerson(b: Body) {
+async function createPerson(b: Body, me: string) {
   const username = str(b.username).toLowerCase();
   const firstName = str(b.firstName);
   const lastName = str(b.lastName);
@@ -179,12 +226,21 @@ async function createPerson(b: Body) {
         tscCode: null,
         active: true,
         mustChangePassword: true,
+        ...created(me),
       });
   }
+  await record(me, "create", "educators", uid, {
+    username,
+    firstName,
+    lastName,
+    role,
+    schoolIds,
+    admin,
+  });
   return uid;
 }
 
-async function updatePerson(b: Body) {
+async function updatePerson(b: Body, me: string) {
   const id = str(b.id);
   const role = asRole(b.role);
   const firstName = str(b.firstName);
@@ -203,7 +259,8 @@ async function updatePerson(b: Body) {
         "Someone with no position needs admin access. Inactivate the account instead.",
       );
     }
-    if (existing.exists) await ref.update({ active: false });
+    if (existing.exists) await ref.update({ active: false, ...touched(me) });
+    await record(me, "update", "educators", id, { role: "none", active: false });
     return;
   }
   const schoolIds = role === "programCoordinator" ? [] : list(b.schoolIds);
@@ -217,7 +274,7 @@ async function updatePerson(b: Body) {
     phone: orNull(b.phone),
   };
   if (existing.exists) {
-    await ref.update(fields);
+    await ref.update({ ...fields, ...touched(me) });
   } else {
     // An admin-only login is being given a position for the first time.
     const user = await adminAuth().getUser(id);
@@ -228,9 +285,11 @@ async function updatePerson(b: Body) {
       tscCode: null,
       active: true,
       mustChangePassword: false,
+      ...created(me),
     });
   }
   await adminAuth().updateUser(id, { displayName: `${firstName} ${lastName}` });
+  await record(me, "update", "educators", id, fields);
 }
 
 async function importRows(b: Body, me: string) {
@@ -261,7 +320,8 @@ async function importRows(b: Body, me: string) {
           county: orNull(r.county),
           active: true,
         };
-        await ref.set(school);
+        await ref.set({ ...school, ...created(me) });
+        await record(me, "import", "schools", ref.id, { name });
         schoolByName.set(name.toLowerCase(), school);
         results.push({ row, ok: true, message: `Added ${name}.` });
       } else if (kind === "educators") {
@@ -281,7 +341,7 @@ async function importRows(b: Body, me: string) {
             x.label.toLowerCase().replace(/\s/g, "") === roleText,
         );
         if (!role) throw new Refused(`Unknown position "${str(r.role)}".`);
-        await createPerson({ ...r, role: role.id, schoolIds, admin: false });
+        await createPerson({ ...r, role: role.id, schoolIds, admin: false }, me);
         results.push({ row, ok: true, message: `Created ${str(r.username)}.` });
       } else if (kind === "students") {
         const school = schoolByName.get(str(r.school).toLowerCase());
@@ -307,6 +367,12 @@ async function importRows(b: Body, me: string) {
           grade,
           gender: orNull(r.gender),
           active: true,
+          ...created(me),
+        });
+        await record(me, "import", "students", ref.id, {
+          schoolId: school.id,
+          firstName,
+          lastName,
         });
         results.push({ row, ok: true, message: `Added ${firstName} ${lastName}.` });
       } else {
@@ -348,10 +414,10 @@ async function handle(action: string, b: Body, me: string) {
       return { people: await allPeople(), schools: await allSchools() };
 
     case "createPerson":
-      return { id: await createPerson(b) };
+      return { id: await createPerson(b, me) };
 
     case "updatePerson":
-      await updatePerson(b);
+      await updatePerson(b, me);
       return {};
 
     case "setActive": {
@@ -361,8 +427,9 @@ async function handle(action: string, b: Body, me: string) {
         throw new Refused("You cannot inactivate your own account.");
       }
       const ref = adminDb().collection("educators").doc(id);
-      if ((await ref.get()).exists) await ref.update({ active });
+      if ((await ref.get()).exists) await ref.update({ active, ...touched(me) });
       await adminAuth().updateUser(id, { disabled: !active });
+      await record(me, active ? "activate" : "inactivate", "educators", id);
       // Signs the person out everywhere within the hour, at once on the web.
       if (!active) await adminAuth().revokeRefreshTokens(id);
       return {};
@@ -385,6 +452,7 @@ async function handle(action: string, b: Body, me: string) {
         ...user.customClaims,
         admin: admin ? true : null,
       });
+      await record(me, admin ? "makeAdmin" : "removeAdmin", "educators", id);
       return {};
     }
     case "resetPassword": {
@@ -396,7 +464,11 @@ async function handle(action: string, b: Body, me: string) {
       await adminAuth().updateUser(id, { password });
       await adminAuth().revokeRefreshTokens(id);
       const ref = adminDb().collection("educators").doc(id);
-      if ((await ref.get()).exists) await ref.update({ mustChangePassword: true });
+      if ((await ref.get()).exists) {
+        await ref.update({ mustChangePassword: true, ...touched(me) });
+      }
+      // The password itself is never written to the log.
+      await record(me, "resetPassword", "educators", id);
       return {};
     }
     case "saveSchool": {
@@ -420,10 +492,66 @@ async function handle(action: string, b: Body, me: string) {
           subCounty: orNull(b.subCounty),
           county: orNull(b.county),
           active: b.active !== false,
+          audit: {
+            ...(id ? {} : { createdAt: FieldValue.serverTimestamp(), createdBy: me }),
+            updatedAt: FieldValue.serverTimestamp(),
+            updatedBy: me,
+          },
         },
         { merge: true },
       );
+      await record(me, id ? "update" : "create", "schools", ref.id, {
+        name,
+        active: b.active !== false,
+      });
       return { id: ref.id };
+    }
+    case "activity": {
+      // Newest first. Filters are applied here, on at most the latest 1000
+      // entries, so no extra database indexes are needed.
+      const by = str(b.by);
+      const collection = str(b.collection);
+      const snap = await adminDb()
+        .collection("activityLog")
+        .orderBy("at", "desc")
+        .limit(by || collection ? 1000 : 300)
+        .get();
+      const entries = snap.docs
+        .map((d) => {
+          const e = d.data();
+          return {
+            id: d.id,
+            at: iso(e.at),
+            deviceAt: (e.deviceAt as string) ?? null,
+            by: (e.by as string) ?? null,
+            platform: (e.platform as string) ?? "",
+            action: (e.action as string) ?? "",
+            collection: (e.collection as string) ?? "",
+            docId: (e.docId as string) ?? "",
+            data: (e.data as Body) ?? null,
+          };
+        })
+        .filter((e) => (!by || e.by === by) && (!collection || e.collection === collection))
+        .slice(0, 300);
+      return { entries };
+    }
+    case "signIns": {
+      const snap = await adminDb()
+        .collection("signIns")
+        .orderBy("at", "desc")
+        .limit(300)
+        .get();
+      return {
+        signIns: snap.docs.map((d) => {
+          const e = d.data();
+          return {
+            id: d.id,
+            at: iso(e.at),
+            uid: (e.uid as string) ?? "",
+            platform: (e.platform as string) ?? "",
+          };
+        }),
+      };
     }
     case "import":
       return { results: await importRows(b, me) };

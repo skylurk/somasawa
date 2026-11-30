@@ -149,4 +149,35 @@ await step("import: good rows are saved, bad rows are reported by line", async (
   const saved = await getFirestore().collection("students").where("schoolId", "==", schoolId).get();
   assert.equal(saved.docs[0].data().grade, 4);
 });
+await step("every admin action is in the activity log, without passwords", async () => {
+  const r = await call(admin, "activity");
+  assert.equal(r.status, 200);
+  const mine = r.entries.filter((e) => e.by === boss.uid);
+  const did = (action, collection) => mine.some((e) => e.action === action && e.collection === collection);
+  for (const [a, c] of [["create", "educators"], ["update", "educators"], ["makeAdmin", "educators"], ["removeAdmin", "educators"],
+    ["resetPassword", "educators"], ["inactivate", "educators"], ["activate", "educators"], ["create", "schools"], ["import", "students"]]) {
+    assert.ok(did(a, c), `${a} ${c} is logged`);
+  }
+  assert.ok(mine.every((e) => e.at && e.platform === "admin"));
+  assert.ok(!JSON.stringify(r.entries).includes("temporary-") && !JSON.stringify(r.entries).includes("brand-new-9"));
+  const filtered = await call(admin, "activity", { collection: "schools" });
+  assert.ok(filtered.entries.length && filtered.entries.every((e) => e.collection === "schools"));
+  assert.equal((await call(coord, "activity")).status, 403);
+});
+await step("records carry who created and last changed them", async () => {
+  const doc = (await getFirestore().collection("educators").doc(teacherId).get()).data();
+  assert.equal(doc.audit.createdBy, boss.uid); assert.equal(doc.audit.updatedBy, boss.uid);
+  assert.ok(doc.audit.createdAt.toMillis() <= doc.audit.updatedAt.toMillis());
+  const school = (await getFirestore().collection("schools").doc(schoolId).get()).data();
+  assert.equal(school.audit.createdBy, boss.uid);
+});
+await step("a website sign-in is recorded for the person who signed in", async () => {
+  const r = await fetch(`${BASE}/api/session`, { method: "POST", headers: { Authorization: `Bearer ${coord}` } });
+  assert.equal(r.status, 200);
+  assert.equal((await fetch(`${BASE}/api/session`, { method: "POST" })).status, 401);
+  const list = await call(admin, "signIns");
+  assert.ok(list.signIns.some((s) => s.uid === plain.uid && s.platform === "web" && s.at));
+  const people = (await call(admin, "directory")).people;
+  assert.ok(people.find((p) => p.id === plain.uid).lastSignIn);
+});
 console.log(`\n${passed} checks passed`);
