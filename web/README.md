@@ -5,10 +5,11 @@ One site with two parts:
 | Address | What | Who |
 | --- | --- | --- |
 | `/` | Sign-in page, laid out for a computer screen | Everyone |
-| `/app` | The SomaSawa app in a browser: the same app as on the phones, built from `../new_app`. On a wide window it uses a sidebar, a top bar with the account menu, and centred pages; on a narrow one it keeps the phone layout | Every educator |
+| `/home`, `/notifications`, `/profile` | The educator pages, rebuilt as ordinary web pages (`src/app/(app)/`). Home shows the class, clock in and out, attendance status and lesson-off count | Every educator |
+| `/app` | The earlier browser version: the phone app compiled for the web. Slower to start. Still used for Agenda, Curriculum, Students, recording attendance, lesson-off requests and the supervisor menus until those are rebuilt (stages 2 to 4) | Every educator |
 | `/admin` | Admin dashboard (this Next.js project), with its own sidebar and top bar | People with admin access |
 
-There is one sign-in page. A signed-out visitor to `/app` or `/admin` is sent to `/`, and after signing in goes to the app, or to `/admin` if that is where they were headed. An admin with no educator position goes straight to `/admin`. Admins switch between the two from the account menu (the avatar, top right).
+There is one sign-in page. A signed-out visitor to `/app` or `/admin` is sent to `/`, and after signing in goes to `/home`, or to `/admin` if that is where they were headed. An admin with no educator position goes straight to `/admin`. Admins switch between the two from the account menu (the avatar, top right).
 
 Both use the same Firebase project and the same sign-in. Signing in on one part signs you in on the other.
 
@@ -29,6 +30,17 @@ In the app, a coordinator without admin access cannot choose "Program coordinato
 - **Avatar menu** in the navbar: Profile, Admin dashboard (admins only), Sign out.
 
 Every admin action goes through one server endpoint, `src/app/api/admin/route.ts`, which checks the caller's admin claim on every request.
+
+## Rebuilding the educator pages
+
+The compiled phone app at `/app` takes several seconds to start in a browser, so its screens are being rewritten here page by page.
+
+- `src/lib/db.ts` is the browser's storage layer. It writes records exactly as the phone app does (same field names, same local-time format, same record ids) and adds the same `audit` stamps and `activityLog` entries. Use `watch`, `save` and `patch` from it; do not write to Firestore directly.
+- `src/components/app-shell.tsx` holds the signed-in educator, the sidebar and top bar, and the forced password change for temporary passwords.
+- Links to pages not rebuilt yet use `classic("/path")`, which opens the compiled app at that screen. Replace them as each page is rebuilt.
+- To try it against the local emulators instead of live data: start the emulators (`cd ../new_app/firebase && npm run emulators -- --project somasawa`), seed them (`node seed_emulator.mjs`), then `NEXT_PUBLIC_EMULATORS=1 FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 npm run dev`.
+
+Done: stage 1 (frame, Home, notifications, profile). To do: stage 2 teaching (class set-up, curriculum, agenda, attendance), stage 3 students, stage 4 supervising.
 
 ## Layout
 

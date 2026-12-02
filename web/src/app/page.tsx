@@ -9,23 +9,20 @@ import {
   signOut,
   type User,
 } from "firebase/auth";
-import { auth } from "@/lib/firebase";
+import { doc, getDoc } from "firebase/firestore";
+import { auth, db } from "@/lib/firebase";
 import { loginEmailFor } from "@/lib/shared";
-
-const PROFILE =
-  "https://firestore.googleapis.com/v1/projects/somasawa/databases/(default)/documents/educators/";
 
 /** Where this person belongs, or why they cannot come in. */
 async function destination(user: User): Promise<{ go?: string; error?: string }> {
-  const token = await user.getIdTokenResult();
-  const admin = token.claims.admin === true;
+  const admin = (await user.getIdTokenResult()).claims.admin === true;
   const next = new URLSearchParams(window.location.search).get("next");
-  const res = await fetch(PROFILE + user.uid, {
-    headers: { Authorization: `Bearer ${token.token}` },
-  });
-  if (res.ok) {
-    const active = (await res.json()).fields?.active?.booleanValue !== false;
-    if (active) return { go: next === "/admin" && admin ? "/admin" : "/app" };
+  // Everyone may read their own profile, even when inactivated.
+  const profile = await getDoc(doc(db, "educators", user.uid));
+  if (profile.exists()) {
+    if (profile.data().active !== false) {
+      return { go: next === "/admin" && admin ? "/admin" : "/home" };
+    }
     return {
       error: "This account is inactive. Ask your program coordinator for help.",
     };

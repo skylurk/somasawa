@@ -1,6 +1,7 @@
 "use client";
 import { getApps, initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { connectAuthEmulator, getAuth } from "firebase/auth";
+import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
 
 // The same web settings the browser version of the app uses
 // (new_app/lib/firebase_options.dart). They identify the project and are not
@@ -16,6 +17,19 @@ const config = {
 
 export const app = getApps()[0] ?? initializeApp(config);
 export const auth = getAuth(app);
+export const db = getFirestore(app);
+
+// Local testing only: `NEXT_PUBLIC_EMULATORS=1 npm run dev` points the
+// browser at the Firebase emulators on this computer instead of live data.
+export const usingEmulators = process.env.NEXT_PUBLIC_EMULATORS === "1";
+if (usingEmulators && typeof window !== "undefined") {
+  const w = window as unknown as { __emu?: boolean };
+  if (!w.__emu) {
+    w.__emu = true;
+    connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+    connectFirestoreEmulator(db, "127.0.0.1", 8080);
+  }
+}
 
 /** Calls the admin server with the signed-in person's token. */
 export async function api<T>(

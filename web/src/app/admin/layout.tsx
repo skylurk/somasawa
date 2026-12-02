@@ -28,7 +28,7 @@ function Gate({ children }: { children: React.ReactNode }) {
               <p className="muted">
                 This area is for SomaSawa admins. You can keep using the app.
               </p>
-              <a className="btn" href="/app">
+              <a className="btn" href="/home">
                 Open the app
               </a>
             </div>

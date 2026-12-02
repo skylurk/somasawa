@@ -112,6 +112,30 @@ textarea { min-height: 180px; font-family: ui-monospace, Menlo, monospace; font-
 .error { color: var(--danger); margin: 0 0 12px; }
 .ok { color: var(--ok); }
 
+.wrap.narrow { max-width: 860px; }
+.bell { position: relative; color: var(--brand); display: grid; place-items: center; width: 40px; height: 40px; margin-right: 8px; border-radius: 50%; }
+.bell:hover { background: var(--page); }
+.bell span {
+  position: absolute; top: 2px; right: 0; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--danger); color: #fff; font-size: 11px; line-height: 18px; text-align: center;
+}
+.banner { background: linear-gradient(135deg, var(--brand-dark), var(--brand)); color: #fff; border-radius: 16px; padding: 22px 24px; }
+.banner-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+.banner .hello { font-size: 17px; color: #cfd6f4; }
+.banner .name { font-size: 26px; font-weight: 700; }
+.banner .pill { background: var(--accent); color: var(--brand-dark); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.class-card { background: #fff; color: var(--ink); border-radius: 12px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.todo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.todo h3, .card h3 { font-size: 16px; font-weight: 500; margin: 0 0 4px; }
+a.btn.wide { display: block; text-align: center; padding: 12px 18px; }
+.row-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.card.note { display: flex; gap: 12px; margin-bottom: 10px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-top: 7px; flex: none; }
+.facts { display: grid; grid-template-columns: 120px 1fr; gap: 10px 16px; }
+.facts span { color: var(--muted); }
+.facts b { font-weight: 500; }
+@media (max-width: 800px) { .todo { grid-template-columns: 1fr; } }
+
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
 .tabs button {
   font: inherit; border: 0; background: none; padding: 10px 16px; cursor: pointer;

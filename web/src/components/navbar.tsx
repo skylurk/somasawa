@@ -28,7 +28,7 @@ export function Sidebar() {
   const path = usePathname();
   return (
     <aside className="side">
-      <a className="side-brand" href="/app" aria-label="SomaSawa, back to the app">
+      <a className="side-brand" href="/home" aria-label="SomaSawa, back to the app">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo.png" alt="SomaSawa" width={64} />
       </a>
@@ -41,7 +41,7 @@ export function Sidebar() {
             </Link>
           ))}
       </nav>
-      <a className="side-foot" href="/app">
+      <a className="side-foot" href="/home">
         <Icon d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z" />
         Back to the app
       </a>
@@ -95,7 +95,7 @@ export function Navbar() {
                 Admin dashboard
               </Link>
             )}
-            <a href="/app" role="menuitem">
+            <a href="/home" role="menuitem">
               Open the app
             </a>
             <button role="menuitem" onClick={signOut}>
