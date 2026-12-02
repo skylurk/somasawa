@@ -136,3 +136,50 @@ export type Overview = {
   students: number;
   inactive: number;
 };
+
+// ---- learner assessment (MLE tool T2) ---------------------------------------
+// Bands are the package's section 4.3. Each level has its own scale; a band
+// is only ever compared with another on the same scale, within one cycle.
+
+export const LEVELS = ["ECD", "Grade 1", "Grade 2", "Primary"] as const;
+export type Level = (typeof LEVELS)[number];
+
+const LIT_EARLY = ["Beginner", "Letter", "Word", "Simple sentence"];
+const LIT_FULL = [...LIT_EARLY, "Simple paragraph"];
+const NUM_EARLY = ["Beginner", "1 Digit", "2 Digit", "Addition", "Subtraction"];
+/** Primary has no Addition band and adds Division, so it is a different scale. */
+const NUM_PRIMARY = ["Beginner", "1 Digit", "2 Digit", "Subtraction", "Division"];
+
+export const BANDS: Record<Level, { lit: string[]; num: string[] }> = {
+  ECD: { lit: LIT_EARLY, num: NUM_EARLY },
+  "Grade 1": { lit: LIT_FULL, num: NUM_EARLY },
+  "Grade 2": { lit: LIT_FULL, num: NUM_EARLY },
+  Primary: { lit: LIT_FULL, num: NUM_PRIMARY },
+};
+
+/** Why a learner has no band at an assessment point. */
+export const NOT_ASSESSED = [
+  { id: "A", label: "Absent" },
+  { id: "L", label: "Left the school" },
+  { id: "O", label: "Other" },
+] as const;
+
+/** Comprehension is asked only of Primary learners who read the story. */
+export const asksComprehension = (level: string, litBand: string | null | undefined) =>
+  level === "Primary" && litBand === "Simple paragraph";
+
+/**
+ * Movement within one cycle on one scale (package section 2.2 and the
+ * tracker's status column). Null while either point is missing.
+ */
+export function movement(scale: string[], base?: string | null, end?: string | null) {
+  const b = base ? scale.indexOf(base) : -1;
+  const e = end ? scale.indexOf(end) : -1;
+  if (b < 0 || e < 0) return null;
+  if (e > b) return "Progressed";
+  if (e < b) return "Regressed";
+  return b === scale.length - 1 ? "At ceiling" : "No movement";
+}
+
+export type Cycle = { id: string; startDate: string; endDate: string };
+export const isCycleCode = (code: string) => /^20\d\d-C[1-9]$/.test(code);

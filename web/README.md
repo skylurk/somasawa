@@ -119,7 +119,7 @@ The browser app is about 3.5 MB to download the first time (its code, a renderin
 
 ## MLE tools: what is built, and what is assumed
 
-Source: `../docs/Sawa MLE V2 …` (tools package, learner tracker, issue tracker). Built so far: school codes and the learner register (T3 register sheet).
+Source: `../docs/Sawa MLE V2 …` (tools package, learner tracker, issue tracker). Built so far: school codes, the learner register (T3 register sheet), cycles and the learner assessment (T2).
 
 Working assumptions, to confirm with Sawa:
 
@@ -128,7 +128,13 @@ Working assumptions, to confirm with Sawa:
 - **Statuses.** Active and Left programme.
 - **Consent.** The package says learners are registered only after the parental consent route is confirmed (D-06). The register does not enforce or record consent.
 
-Not built yet: cycles, the learner assessment (T2), tracker flags and reports, session observation (T1), coaching card (T6), issue tracker (T7), training records (T4), government supervision (T5).
+**Cycles** (`/admin/cycles`): admins add each assessment cycle (`2027-C1`, with start and end dates). The code never changes.
+
+**Learner assessment, T2** (`/assessments`, in the educator pages): one record per learner per cycle in `cycleResults`, id `<cycle>_<student>`. Teachers enter results for their school, mentors and lead teachers for theirs, coordinators for any. Each row takes the level, class or stream, age, the difficulty question, and the highest literacy and numeracy band reached at baseline or endline, or a reason the learner was not assessed. Bands come from the level's own scale (`BANDS` in `src/lib/shared.ts`); Primary numeracy is a different scale. Comprehension Q1 and Q2 are asked only for Primary learners at Simple paragraph. Only learners with an ID can be assessed. Once both points exist the row shows Progressed, No movement, Regressed or At ceiling.
+
+More assumptions to confirm: anyone who can see a school may enter its assessments; class or stream is free text typed per learner; the phone app's older assessment screen still exists and is separate from this.
+
+Not built yet: tracker flags across cycles (persistently stuck, low attendance), summaries and the attention list, session observation (T1), coaching card (T6), issue tracker (T7), training records (T4), government supervision (T5).
 
 ## Known gaps
 

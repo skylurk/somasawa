@@ -15,6 +15,8 @@ const THINGS: Record<string, string> = {
   teacherAttendance: "hours",
   lessonOffRequests: "lesson-off request",
   assessments: "assessment",
+  cycleResults: "cycle assessment",
+  cycles: "cycle",
   progressNotes: "progress note",
   comments: "comment",
   notifications: "notification",

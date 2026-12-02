@@ -50,6 +50,9 @@ export default function Login() {
           await signOut(auth);
           setError(d.error ?? "");
         } catch {
+          // A saved sign-in that can no longer be checked (offline, or the
+          // account is gone) is dropped so the person can sign in afresh.
+          await signOut(auth).catch(() => {});
           setError("You need an internet connection to sign in.");
         }
         setBusy(false);

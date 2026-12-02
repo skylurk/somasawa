@@ -146,6 +146,42 @@ describe('learner IDs are issued centrally', () => {
   });
 });
 
+describe('cycle assessments', () => {
+  const result = (extra = {}) => ({ cycleId: '2027-C1', schoolId: 'A', studentId: 'reg1', learnerId: 'SS-010101-01-0001', level: 'ECD', litBase: 'Letter', numBase: 'Beginner', ...extra });
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const d = ctx.firestore();
+      await setDoc(doc(d, 'cycles', '2027-C1'), { startDate: '2027-01-04', endDate: '2027-02-26' });
+      await setDoc(doc(d, 'students', 'reg1'), { schoolId: 'A', firstName: 'Jane', learnerId: 'SS-010101-01-0001' });
+      await setDoc(doc(d, 'cycleResults', '2027-C1_old'), result({ studentId: 'old' }));
+    });
+  });
+  test('a teacher enters results for a registered learner at their school', async () => {
+    await assertSucceeds(setDoc(doc(db('t1'), 'cycleResults', '2027-C1_reg1'), result()));
+    await assertSucceeds(updateDoc(doc(db('t1'), 'cycleResults', '2027-C1_reg1'), { litEnd: 'Word' }));
+    await assertSucceeds(getDocs(query(collection(db('t1'), 'cycleResults'), where('schoolId', '==', 'A'), where('cycleId', '==', '2027-C1'))));
+    await assertSucceeds(getDocs(collection(db('t1'), 'cycles')));
+  });
+  test('not for another school, an unknown cycle, a learner without an ID, or a wrong ID', async () => {
+    await assertFails(setDoc(doc(db('t3'), 'cycleResults', '2027-C1_reg1'), result()));
+    await assertFails(setDoc(doc(db('t1'), 'cycleResults', '2099-C9_reg1'), result({ cycleId: '2099-C9' })));
+    await assertFails(setDoc(doc(db('t1'), 'cycleResults', '2027-C1_sA'), result({ studentId: 'sA', learnerId: 'SS-made-up' })));
+    await assertFails(setDoc(doc(db('t1'), 'cycleResults', '2027-C1_reg1'), result({ learnerId: 'SS-010101-01-0099' })));
+    await assertFails(setDoc(doc(db('t1'), 'cycleResults', 'anything'), result()));
+    await assertFails(getDocs(query(collection(db('t3'), 'cycleResults'), where('schoolId', '==', 'A'))));
+  });
+  test('a record keeps its learner, cycle and school, and is never deleted', async () => {
+    await assertFails(updateDoc(doc(db('t1'), 'cycleResults', '2027-C1_old'), { learnerId: 'SS-other' }));
+    await assertFails(updateDoc(doc(db('t1'), 'cycleResults', '2027-C1_old'), { cycleId: '2027-C2' }));
+    await assertFails(updateDoc(doc(db('coord'), 'cycleResults', '2027-C1_old'), { schoolId: 'B' }));
+    await assertFails(deleteDoc(doc(db('coord'), 'cycleResults', '2027-C1_old')));
+  });
+  test('only the admin server sets up cycles', async () => {
+    await assertFails(setDoc(doc(db('coord'), 'cycles', '2027-C2'), { startDate: '2027-03-01' }));
+    await assertFails(setDoc(doc(adminDb('boss'), 'cycles', '2027-C2'), { startDate: '2027-03-01' }));
+  });
+});
+
 describe('the activity log and sign-in history', () => {
   const entry = (by, at = serverTimestamp()) => ({ by, at, action: 'update', collection: 'classes', docId: 'c1' });
   test('anyone signed in adds entries in their own name with the server time', async () => {

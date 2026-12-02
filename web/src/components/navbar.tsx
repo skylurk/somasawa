@@ -9,6 +9,7 @@ const adminLinks = [
   { href: "/admin/educators", label: "People", icon: "M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z" },
   { href: "/admin/schools", label: "Schools", icon: "M12 3 2 8v2h20V8zM4 11v7h3v-7zm6.5 0v7h3v-7zM17 11v7h3v-7zM2 20v2h20v-2z" },
   { href: "/admin/learners", label: "Learners", icon: "M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z" },
+  { href: "/admin/cycles", label: "Cycles", icon: "M12 4V1L8 5l4 4V6a6 6 0 0 1 5.7 7.9l1.5 1.5A8 8 0 0 0 12 4zm0 14a6 6 0 0 1-5.7-7.9L4.8 8.6A8 8 0 0 0 12 20v3l4-4-4-4z" },
   { href: "/admin/activity", label: "Activity", icon: "M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 2 4.9l-1.4 1.4A9 9 0 1 0 13 3zm-1 5v5l4.3 2.5.7-1.2-3.5-2.1V8z" },
   { href: "/admin/import", label: "Import", icon: "M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z" },
 ];

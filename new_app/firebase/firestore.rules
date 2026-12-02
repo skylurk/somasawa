@@ -210,6 +210,30 @@ service cloud.firestore {
         && onlyChanges(['audit']);
     }
 
+    // ---- learner assessment (MLE tools T2 and T3) -----------------------------
+
+    // Cycles are set up by admins on the admin site.
+    match /cycles/{id} {
+      allow read: if active() || isAdmin();
+      allow write: if false;
+    }
+
+    // One record per learner per cycle. Anyone who sees the school may enter
+    // results for a learner who has an ID, in a cycle that exists. The
+    // learner, cycle and school of a record never change, and results are
+    // never deleted.
+    match /cycleResults/{id} {
+      allow read: if seesSchool(resource.data.schoolId);
+      allow create: if seesSchool(request.resource.data.schoolId)
+        && id == request.resource.data.cycleId + '_' + request.resource.data.studentId
+        && exists(/databases/$(database)/documents/cycles/$(request.resource.data.cycleId))
+        && get(/databases/$(database)/documents/students/$(request.resource.data.studentId)).data.learnerId
+             == request.resource.data.learnerId;
+      allow update: if seesSchool(resource.data.schoolId)
+        && keeps('schoolId') && keeps('cycleId') && keeps('studentId') && keeps('learnerId');
+      allow delete: if false;
+    }
+
     // ---- who did what, and when ---------------------------------------------
     //
     // Entries can only be added, only in your own name, and only with the

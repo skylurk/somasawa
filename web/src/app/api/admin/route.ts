@@ -7,6 +7,7 @@ import {
   ROLES,
   LEARNER_STATUSES,
   isAcceptablePassword,
+  isCycleCode,
   learnerIdFor,
   loginEmailFor,
   schoolCode,
@@ -699,6 +700,32 @@ async function handle(action: string, b: Body, me: string) {
       await ref.update({ ...fields, ...touched(me) });
       await record(me, "update", "students", ref.id, fields);
       return {};
+    }
+    case "cycles": {
+      const snap = await adminDb().collection("cycles").get();
+      return {
+        cycles: snap.docs
+          .map((d) => ({ id: d.id, startDate: d.data().startDate ?? "", endDate: d.data().endDate ?? "" }))
+          .sort((a, b) => a.startDate.localeCompare(b.startDate)),
+      };
+    }
+    case "saveCycle": {
+      const code = str(b.id).toUpperCase();
+      const startDate = str(b.startDate);
+      const endDate = str(b.endDate);
+      const day = /^\d{4}-\d{2}-\d{2}$/;
+      if (!isCycleCode(code)) throw new Refused("Write the cycle as year, dash, C and a number, such as 2027-C1.");
+      if (!day.test(startDate) || !day.test(endDate)) throw new Refused("Choose a start and an end date.");
+      if (endDate <= startDate) throw new Refused("The end date must be after the start date.");
+      const ref = adminDb().collection("cycles").doc(code);
+      const isNew = !(await ref.get()).exists;
+      if (isNew && b.isNew !== true) throw new Refused("That cycle does not exist.");
+      if (!isNew && b.isNew === true) throw new Refused(`The cycle ${code} already exists.`);
+      // The code is the cycle's identity and is never changed; dates can be.
+      await ref.set({ id: code, startDate, endDate, ...(isNew ? created(me) : {}) }, { merge: true });
+      if (!isNew) await ref.update(touched(me));
+      await record(me, isNew ? "create" : "update", "cycles", code, { startDate, endDate });
+      return { id: code };
     }
     case "activity": {
       // Newest first. Filters are applied here, on at most the latest 1000
