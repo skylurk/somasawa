@@ -15,7 +15,9 @@ import { loginEmailFor } from "@/lib/shared";
 
 /** Where this person belongs, or why they cannot come in. */
 async function destination(user: User): Promise<{ go?: string; error?: string }> {
-  const admin = (await user.getIdTokenResult()).claims.admin === true;
+  const claims = (await user.getIdTokenResult()).claims;
+  const admin = claims.admin === true;
+  const mel = claims.mel === true;
   const next = new URLSearchParams(window.location.search).get("next");
   // Everyone may read their own profile, even when inactivated.
   const profile = await getDoc(doc(db, "educators", user.uid));
@@ -29,6 +31,7 @@ async function destination(user: User): Promise<{ go?: string; error?: string }>
   }
   // No educator profile: only an admin has somewhere to go.
   if (admin) return { go: "/admin" };
+  if (mel) return { go: "/admin/mel" };
   return { error: "This account has no access yet. Ask an admin for help." };
 }
 

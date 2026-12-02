@@ -26,7 +26,7 @@ function Icon({ d }: { d: string }) {
 
 /** Left-hand menu of the admin area. */
 export function Sidebar() {
-  const { admin } = useSession();
+  const { admin, mel } = useSession();
   const path = usePathname();
   return (
     <aside className="side">
@@ -35,6 +35,12 @@ export function Sidebar() {
         <img src="/logo.png" alt="SomaSawa" width={64} />
       </a>
       <nav>
+        {(admin || mel) && (
+          <Link href="/admin/mel" className={isOn(path, "/admin/mel") ? "on" : ""}>
+            <Icon d="M4 20h16v2H2V4h2zm3-3V11h3v6zm5 0V6h3v11zm5 0v-8h3v8z" />
+            M&amp;E dashboard
+          </Link>
+        )}
         {admin &&
           adminLinks.map((l) => (
             <Link key={l.href} href={l.href} className={isOn(path, l.href) ? "on" : ""}>
@@ -70,7 +76,9 @@ export function Navbar() {
   const title =
     path === "/admin/profile"
       ? "Profile"
-      : (adminLinks.find((l) => isOn(path, l.href))?.label ?? "Admin");
+      : path.startsWith("/admin/mel")
+        ? "M&E dashboard"
+        : (adminLinks.find((l) => isOn(path, l.href))?.label ?? "Admin");
   return (
     <header className="top">
       <div className="top-title">{title}</div>

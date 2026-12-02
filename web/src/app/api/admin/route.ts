@@ -128,6 +128,7 @@ async function allPeople(): Promise<Person[]> {
       phone: p.phone ?? null,
       active: p.active !== false,
       admin: u?.customClaims?.admin === true,
+      mel: u?.customClaims?.mel === true,
       mustChangePassword: p.mustChangePassword === true,
       createdAt: u?.metadata.creationTime ?? null,
       lastSignIn: u?.metadata.lastSignInTime ?? null,
@@ -136,7 +137,7 @@ async function allPeople(): Promise<Person[]> {
   });
   // Logins with admin access but no educator profile.
   for (const u of byUid.values()) {
-    if (u.customClaims?.admin !== true) continue;
+    if (u.customClaims?.admin !== true && u.customClaims?.mel !== true) continue;
     people.push({
       id: u.uid,
       login: u.email ?? "",
@@ -148,7 +149,8 @@ async function allPeople(): Promise<Person[]> {
       email: u.email ?? null,
       phone: null,
       active: !u.disabled,
-      admin: true,
+      admin: u.customClaims?.admin === true,
+      mel: u.customClaims?.mel === true,
       mustChangePassword: false,
       createdAt: u.metadata.creationTime ?? null,
       lastSignIn: u.metadata.lastSignInTime ?? null,
@@ -560,6 +562,16 @@ async function handle(action: string, b: Body, me: string) {
         admin: admin ? true : null,
       });
       await record(me, admin ? "makeAdmin" : "removeAdmin", "educators", id);
+      return {};
+    }
+    case "setMel": {
+      // M&E access: read-only sight of every school's results. Separate
+      // from position and from admin; a person can hold any combination.
+      const id = str(b.id);
+      const mel = b.mel === true;
+      const user = await adminAuth().getUser(id);
+      await adminAuth().setCustomUserClaims(id, { ...user.customClaims, mel: mel ? true : null });
+      await record(me, mel ? "makeMel" : "removeMel", "educators", id);
       return {};
     }
     case "resetPassword": {

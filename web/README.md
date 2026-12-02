@@ -117,6 +117,15 @@ The browser app is about 3.5 MB to download the first time (its code, a renderin
 
 `package.json` has `"overrides": {"jwks-rsa": "3.2.0"}`. The Firebase Admin SDK's newer copy of that package loads an ES-module-only library with `require()`, which fails on Vercel ("ERR_REQUIRE_ESM" in the runtime log) and takes the whole admin server down. Remove the override only after checking `/api/admin` on a preview deployment.
 
+## M&E dashboard and M&E access
+
+`/admin/mel` shows the whole programme for one cycle: learners registered, coverage, progression in literacy and numeracy, learners needing action, lessons meeting the practice standard, teachers observed, and data still to complete. Below that, one row per school (those needing most attention first; click a school for its learners needing action) and three downloads: learner results, observations, and the school summary.
+
+- **Access.** A separate sign-in claim, `mel: true`, given on the People page ("Give M&E"). It is read-only and independent of position and of admin: a person can hold any mix. Admins see the dashboard too. Someone with M&E access and no position lands on the dashboard after signing in.
+- **How it works.** `src/app/api/mel/route.ts` checks the claim, reads every school's records on the server and passes them to `buildDashboard` in `src/lib/mel.ts`, which reuses the tracker rules. Nothing is written. Because the server gathers the data, a MEL Lead needs no access to any school in the database rules.
+- **Observations** are counted when their date falls inside the cycle's dates, and scored the same way as in the phone app (`practiceOf`).
+- **Limits.** It reads all results on every load, which is fine for a pilot and will need narrowing as data grows. The downloads contain learners' names.
+
 ## MLE tools: what is built, and what is assumed
 
 Source: `../docs/Sawa MLE V2 …` (tools package, learner tracker, issue tracker). Built so far: school codes, the learner register (T3 register sheet), cycles, the learner assessment (T2) and the learner tracker (T3).
@@ -136,7 +145,9 @@ More assumptions to confirm: anyone who can see a school may enter its assessmen
 
 **Learner tracker, T3** (`/tracker`): reads the cycle's results and shows, per subject, coverage, how many progressed, did not move, are persistently stuck, regressed or are at the ceiling, and low attendance. Three lists: needs action (regressed, persistently stuck, low attendance), data to complete, and all learners. Each row carries the workbook's recommended action, and the mentor records a decision and a follow-up status. The rules are in `src/lib/tracker.ts`, copied from the workbook's Sheet 5 formulas (status order, "stuck" after 2 consecutive cycles without a gain, low attendance under 50%, the action wording) and checked by `node scripts/tracker-test.mjs`. Sessions held and sessions attended are entered with the endline on the Assessments page.
 
-Not built yet: the all-schools comparison and priority score (workbook Sheet 7), band distribution tables, session observation (T1), coaching card (T6), issue tracker (T7), training records (T4), government supervision (T5).
+The all-schools comparison is on the M&E dashboard (ordered by learners needing action, not the workbook's priority score).
+
+Not built yet: band distribution tables, session observation (T1), coaching card (T6), issue tracker (T7), training records (T4), government supervision (T5).
 
 ## Known gaps
 

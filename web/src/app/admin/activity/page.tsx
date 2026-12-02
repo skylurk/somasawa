@@ -32,6 +32,8 @@ const VERBS: Record<string, string> = {
   inactivate: "Inactivated",
   makeAdmin: "Gave admin access to",
   removeAdmin: "Removed admin access from",
+  makeMel: "Gave M&E access to",
+  removeMel: "Removed M&E access from",
   resetPassword: "Reset the password of",
   passwordChanged: "Changed their own password on",
 };

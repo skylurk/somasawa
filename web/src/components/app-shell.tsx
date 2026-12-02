@@ -106,6 +106,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const [user, setUser] = useState<User | null | undefined>(undefined);
   const [admin, setAdmin] = useState(false);
+  const [mel, setMel] = useState(false);
   const [profile, setProfile] = useState<Rec | null | undefined>(undefined);
   const [schools, setSchools] = useState<{ id: string; name: string }[]>([]);
   const [notifications, setNotifications] = useState<Rec[]>([]);
@@ -116,7 +117,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     () =>
       onIdTokenChanged(auth, async (u) => {
         if (!u) return setUser(null);
-        setAdmin((await u.getIdTokenResult()).claims.admin === true);
+        const claims = (await u.getIdTokenResult()).claims;
+        setAdmin(claims.admin === true);
+        setMel(claims.mel === true);
         setUser(u);
       }),
     [],
@@ -157,9 +160,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (!user || profile === undefined) return;
     if (profile === null) {
       if (admin) window.location.replace("/admin");
+      else if (mel) window.location.replace("/admin/mel");
       else signOut(auth);
     } else if (profile.active === false) signOut(auth);
-  }, [user, profile, admin]);
+  }, [user, profile, admin, mel]);
   useEffect(() => {
     const close = (e: MouseEvent) => {
       if (!wrap.current?.contains(e.target as Node)) setOpen(false);
@@ -247,6 +251,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <Link href="/profile" role="menuitem" onClick={() => setOpen(false)}>
                     Profile
                   </Link>
+                  {(admin || mel) && (
+                    <Link href="/admin/mel" role="menuitem">
+                      M&amp;E dashboard
+                    </Link>
+                  )}
                   {admin && (
                     <Link href="/admin" role="menuitem">
                       Admin dashboard

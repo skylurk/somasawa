@@ -157,6 +157,7 @@ export default function People() {
                 <td>
                   {p.role !== "none" && <span className="tag">{roleLabel(p.role)}</span>}
                   {p.admin && <span className="tag admin">Admin</span>}
+                  {p.mel && <span className="tag admin">M&amp;E</span>}
                   {!p.active && <span className="tag off">Inactivated</span>}
                 </td>
                 <td className="small">{schoolName(p.schoolIds) || "–"}</td>
@@ -200,6 +201,20 @@ export default function People() {
                       }
                     >
                       {p.admin ? "Remove admin" : "Make admin"}
+                    </button>
+                    <button
+                      className="btn ghost sm"
+                      onClick={() =>
+                        act(
+                          "setMel",
+                          { id: p.id, mel: !p.mel },
+                          p.mel
+                            ? `${p.firstName} no longer has M&E access.`
+                            : `${p.firstName} now has M&E access. They see it after signing in again.`,
+                        )
+                      }
+                    >
+                      {p.mel ? "Remove M&E" : "Give M&E"}
                     </button>
                     <button className="btn ghost sm" onClick={() => setReset(p)}>
                       Reset password

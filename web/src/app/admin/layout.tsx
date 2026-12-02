@@ -5,7 +5,7 @@ import { Navbar, Sidebar } from "@/components/navbar";
 import { SessionProvider, useSession } from "@/components/session";
 
 function Gate({ children }: { children: React.ReactNode }) {
-  const { user, admin } = useSession();
+  const { user, admin, mel } = useSession();
   const path = usePathname();
   // Signed-out visitors use the site's one sign-in page, then come back.
   useEffect(() => {
@@ -13,7 +13,8 @@ function Gate({ children }: { children: React.ReactNode }) {
   }, [user]);
   if (!user) return <div className="center muted">Loading…</div>;
   // Everyone signed in has a profile page; the rest is for admins.
-  const allowed = admin || path === "/admin/profile";
+  // The M&E dashboard is also open to people with M&E access.
+  const allowed = admin || path === "/admin/profile" || (mel && path.startsWith("/admin/mel"));
   return (
     <div className="shell">
       <Sidebar />
@@ -28,6 +29,11 @@ function Gate({ children }: { children: React.ReactNode }) {
               <p className="muted">
                 This area is for SomaSawa admins. You can keep using the app.
               </p>
+              {mel && (
+                <p>
+                  <a href="/admin/mel">Open the M&amp;E dashboard</a>
+                </p>
+              )}
               <a className="btn" href="/home">
                 Open the app
               </a>

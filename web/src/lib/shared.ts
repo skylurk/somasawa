@@ -101,6 +101,8 @@ export type Person = {
   phone: string | null;
   active: boolean;
   admin: boolean;
+  /** M&E access: sees the M&E dashboard for every school, changes nothing. */
+  mel: boolean;
   mustChangePassword: boolean;
   /** From the sign-in service: when the login was made and last used. */
   createdAt: string | null;
