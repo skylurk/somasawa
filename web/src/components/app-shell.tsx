@@ -44,6 +44,7 @@ export const classic = (path: string) => `/app#${path}`;
 const links = [
   { href: "/home", label: "Home", icon: "M12 3 3 10.5V21h6v-6h6v6h6V10.5z", ready: true },
   { href: "/assessments", label: "Assessments", icon: "M9 2h6a2 2 0 0 1 2 2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2-2zm0 2v2h6V4zm-1.5 8.5 2 2 4.5-4.5-1.4-1.4-3.1 3.1-.6-.6z", ready: true },
+  { href: "/tracker", label: "Tracker", icon: "M4 20h16v2H2V4h2zm3-3V11h3v6zm5 0V6h3v11zm5 0v-8h3v8z", ready: true },
   { href: classic("/agenda"), label: "Agenda", icon: "M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z", ready: false },
   { href: classic("/curriculum"), label: "Curriculum", icon: "M6 3h11a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-3 1.500V5a2 2 0 0 1 2-2zm2 4v2h8V7zm0 4v2h8v-2z", ready: false },
   { href: classic("/student"), label: "Students", icon: "M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z", ready: false },
@@ -190,7 +191,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         ? "Profile"
         : path === "/assessments"
           ? "Assessments"
-          : "Home";
+          : path === "/tracker"
+            ? "Learner tracker"
+            : "Home";
 
   return (
     <AppCtx.Provider value={{ user, me, admin, schools, notifications }}>
@@ -256,7 +259,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               )}
             </div>
           </header>
-          <main className={path === "/assessments" ? "wrap wide" : "wrap narrow"}>{children}</main>
+          <main className={path === "/assessments" || path === "/tracker" ? "wrap wide" : "wrap narrow"}>{children}</main>
         </div>
       </div>
     </AppCtx.Provider>

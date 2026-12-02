@@ -119,13 +119,13 @@ The browser app is about 3.5 MB to download the first time (its code, a renderin
 
 ## MLE tools: what is built, and what is assumed
 
-Source: `../docs/Sawa MLE V2 …` (tools package, learner tracker, issue tracker). Built so far: school codes, the learner register (T3 register sheet), cycles and the learner assessment (T2).
+Source: `../docs/Sawa MLE V2 …` (tools package, learner tracker, issue tracker). Built so far: school codes, the learner register (T3 register sheet), cycles, the learner assessment (T2) and the learner tracker (T3).
 
 Working assumptions, to confirm with Sawa:
 
 - **Who keeps the register.** The tools name a "MEL Lead". Until roles are agreed, admins do it.
 - **Lengths.** Two digits each for county, sub-county, zone and school; four for the learner serial. The package marks these provisional (decision D-04). They are set in `src/lib/shared.ts` (`schoolCode`, `learnerIdFor`).
-- **Statuses.** Active and Left programme.
+- **Statuses.** Active, Transferred out, Left programme, Completed, as in the workbook.
 - **Consent.** The package says learners are registered only after the parental consent route is confirmed (D-06). The register does not enforce or record consent.
 
 **Cycles** (`/admin/cycles`): admins add each assessment cycle (`2027-C1`, with start and end dates). The code never changes.
@@ -134,7 +134,9 @@ Working assumptions, to confirm with Sawa:
 
 More assumptions to confirm: anyone who can see a school may enter its assessments; class or stream is free text typed per learner; the phone app's older assessment screen still exists and is separate from this.
 
-Not built yet: tracker flags across cycles (persistently stuck, low attendance), summaries and the attention list, session observation (T1), coaching card (T6), issue tracker (T7), training records (T4), government supervision (T5).
+**Learner tracker, T3** (`/tracker`): reads the cycle's results and shows, per subject, coverage, how many progressed, did not move, are persistently stuck, regressed or are at the ceiling, and low attendance. Three lists: needs action (regressed, persistently stuck, low attendance), data to complete, and all learners. Each row carries the workbook's recommended action, and the mentor records a decision and a follow-up status. The rules are in `src/lib/tracker.ts`, copied from the workbook's Sheet 5 formulas (status order, "stuck" after 2 consecutive cycles without a gain, low attendance under 50%, the action wording) and checked by `node scripts/tracker-test.mjs`. Sessions held and sessions attended are entered with the endline on the Assessments page.
+
+Not built yet: the all-schools comparison and priority score (workbook Sheet 7), band distribution tables, session observation (T1), coaching card (T6), issue tracker (T7), training records (T4), government supervision (T5).
 
 ## Known gaps
 

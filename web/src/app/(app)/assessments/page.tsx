@@ -28,8 +28,10 @@ type Row = {
   notAssessed: string;
   q1: string;
   q2: string;
+  /** Sessions the learner attended in the cycle; entered with the endline. */
+  attended: string;
 };
-const blank: Row = { level: "", stream: "", age: "", difficulty: "", lit: "", num: "", notAssessed: "", q1: "", q2: "" };
+const blank: Row = { level: "", stream: "", age: "", difficulty: "", lit: "", num: "", notAssessed: "", q1: "", q2: "", attended: "" };
 
 /** What the form shows for a learner, from their saved result (if any). */
 function rowFrom(result: Rec | undefined, point: Point): Row {
@@ -44,13 +46,18 @@ function rowFrom(result: Rec | undefined, point: Point): Row {
     notAssessed: result[`notAssessed${point}`] ?? "",
     q1: result[`compQ1${point}`] ?? "",
     q2: result[`compQ2${point}`] ?? "",
+    attended: result.sessionsAttended == null ? "" : String(result.sessionsAttended),
   };
 }
 
 /** A problem that stops a row being saved, or null. A blank row is skipped. */
-function problem(r: Row): string | null {
+function problem(r: Row, held: string): string | null {
   const touched = r.lit || r.num || r.notAssessed;
   if (!touched) return null;
+  if (r.attended) {
+    if (!held) return "Enter the sessions held in the cycle, above the table.";
+    if (Number(r.attended) > Number(held)) return "Attended cannot be more than sessions held.";
+  }
   if (!r.level) return "Choose the level.";
   if (r.notAssessed) return r.lit || r.num ? "Give a band or a reason, not both." : null;
   if (!r.lit || !r.num) return "Give both bands, or a reason the learner was not assessed.";
@@ -76,6 +83,7 @@ export default function Assessments() {
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
   const [showErrors, setShowErrors] = useState(false);
+  const [heldEdit, setHeldEdit] = useState<string | null>(null);
 
   // Coordinators see every school; everyone else, their own.
   useEffect(() => {
@@ -148,8 +156,11 @@ export default function Assessments() {
       return { ...e, [id]: next };
     });
   };
+  // Sessions held is one number for the school's cycle, as on the cycle register.
+  const heldSaved = results.find((r) => r.sessionsHeld != null)?.sessionsHeld;
+  const held = heldEdit ?? (heldSaved == null ? "" : String(heldSaved));
   const changed = Object.keys(edits);
-  const problems = changed.filter((id) => problem(edits[id]));
+  const problems = changed.filter((id) => problem(edits[id], held));
 
   async function saveAll() {
     setShowErrors(true);
@@ -183,6 +194,12 @@ export default function Assessments() {
             [`compQ2${point}`]: r.q2 || null,
             [`assessor${point}`]: me.id,
             [`date${point}`]: dayIso(new Date()),
+            ...(point === "End"
+              ? {
+                  sessionsHeld: held ? Number(held) : (before?.sessionsHeld ?? null),
+                  sessionsAttended: r.attended ? Number(r.attended) : (before?.sessionsAttended ?? null),
+                }
+              : {}),
           },
           before,
         );
@@ -250,7 +267,7 @@ export default function Assessments() {
         )}
         <label className="field" style={{ margin: 0 }}>
           <span>Assessment point</span>
-          <select value={point} onChange={(e) => { setPoint(e.target.value as Point); setEdits({}); }}>
+          <select value={point} onChange={(e) => { setPoint(e.target.value as Point); setEdits({}); setHeldEdit(null); }}>
             <option value="Base">Baseline (week 1)</option>
             <option value="End">Endline (week 8)</option>
           </select>
@@ -264,6 +281,12 @@ export default function Assessments() {
                 <option key={s}>{s}</option>
               ))}
             </select>
+          </label>
+        )}
+        {point === "End" && (
+          <label className="field" style={{ margin: 0 }}>
+            <span>Sessions held in the cycle</span>
+            <input type="text" inputMode="numeric" style={{ width: 120 }} value={held} onChange={(e) => setHeldEdit(e.target.value.replace(/\D/g, ""))} />
           </label>
         )}
       </div>
@@ -287,6 +310,7 @@ export default function Assessments() {
               <th>Literacy</th>
               <th>Numeracy</th>
               <th>Not assessed</th>
+              {point === "End" && <th title="Sessions this learner attended in the cycle">Attended</th>}
               <th>{point === "Base" ? "Endline" : "Baseline"}</th>
             </tr>
           </thead>
@@ -295,7 +319,7 @@ export default function Assessments() {
               const r = rowOf(l.id);
               const saved = byStudent.get(l.id);
               const scale = BANDS[r.level as Level];
-              const bad = showErrors && edits[l.id] ? problem(edits[l.id]) : null;
+              const bad = showErrors && edits[l.id] ? problem(edits[l.id], held) : null;
               const litMove = scale && saved ? movement(scale.lit, saved.litBase, saved.litEnd) : null;
               const numMove = scale && saved ? movement(scale.num, saved.numBase, saved.numEnd) : null;
               return (
@@ -365,6 +389,11 @@ export default function Assessments() {
                       ))}
                     </select>
                   </td>
+                  {point === "End" && (
+                    <td>
+                      <input type="text" inputMode="numeric" value={r.attended} onChange={(e) => change(l.id, { attended: e.target.value.replace(/\D/g, "") })} aria-label="Sessions attended" style={{ width: 60 }} />
+                    </td>
+                  )}
                   <td className="small">
                     {saved?.[`notAssessed${other}`]
                       ? NOT_ASSESSED.find((x) => x.id === saved[`notAssessed${other}`])?.label
@@ -382,7 +411,7 @@ export default function Assessments() {
             })}
             {!shown.length && (
               <tr>
-                <td colSpan={9} className="muted">
+                <td colSpan={10} className="muted">
                   No registered learners at this school yet.
                 </td>
               </tr>

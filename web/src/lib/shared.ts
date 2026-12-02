@@ -68,7 +68,8 @@ export function schoolCode(s: {
 export const learnerIdFor = (code: string, serial: number) =>
   `SS-${code}-${String(serial).padStart(4, "0")}`;
 
-export const LEARNER_STATUSES = ["Active", "Left programme"] as const;
+/** As listed in the tracker workbook (Sheet 2). */
+export const LEARNER_STATUSES = ["Active", "Transferred out", "Left programme", "Completed"] as const;
 
 /** One learner in the register: registered once, with an ID that never changes. */
 export type Learner = {
@@ -138,25 +139,8 @@ export type Overview = {
 };
 
 // ---- learner assessment (MLE tool T2) ---------------------------------------
-// Bands are the package's section 4.3. Each level has its own scale; a band
-// is only ever compared with another on the same scale, within one cycle.
-
-export const LEVELS = ["ECD", "Grade 1", "Grade 2", "Primary"] as const;
-export type Level = (typeof LEVELS)[number];
-
-const LIT_EARLY = ["Beginner", "Letter", "Word", "Simple sentence"];
-const LIT_FULL = [...LIT_EARLY, "Simple paragraph"];
-const NUM_EARLY = ["Beginner", "1 Digit", "2 Digit", "Addition", "Subtraction"];
-/** Primary has no Addition band and adds Division, so it is a different scale. */
-const NUM_PRIMARY = ["Beginner", "1 Digit", "2 Digit", "Subtraction", "Division"];
-
-export const BANDS: Record<Level, { lit: string[]; num: string[] }> = {
-  ECD: { lit: LIT_EARLY, num: NUM_EARLY },
-  "Grade 1": { lit: LIT_FULL, num: NUM_EARLY },
-  "Grade 2": { lit: LIT_FULL, num: NUM_EARLY },
-  Primary: { lit: LIT_FULL, num: NUM_PRIMARY },
-};
-
+// The band scales and tracker rules live in ./tracker.
+export { BANDS, LEVELS, type Level } from "./tracker";
 /** Why a learner has no band at an assessment point. */
 export const NOT_ASSESSED = [
   { id: "A", label: "Absent" },
