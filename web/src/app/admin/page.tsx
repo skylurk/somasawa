@@ -49,6 +49,10 @@ export default function Dashboard() {
           <Link href="/admin/schools">Schools</Link>: add, edit, inactivate and
           reactivate schools.
         </p>
+        <p>
+          <Link href="/admin/learners">Learners</Link>: the learner register.
+          Register learners and issue their permanent IDs.
+        </p>
         <p style={{ marginBottom: 0 }}>
           <Link href="/admin/import">Import</Link>: add many schools, educators
           or students at once from a spreadsheet.

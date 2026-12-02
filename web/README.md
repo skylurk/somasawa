@@ -25,8 +25,9 @@ In the app, a coordinator without admin access cannot choose "Program coordinato
 
 - **People**: create accounts, edit name, contact details, position and schools, make or remove admin, reset a password (signs the person out and makes them choose a new one), inactivate and reactivate.
 - **Schools**: add, edit, inactivate, reactivate.
+- **Learners**: the learner register from the MLE tools (T3). Each learner is registered once and given a permanent ID, `SS-<school code>-<serial>`, for example `SS-010201-02-0001`. The school code (`CCSCZZ-SS`) comes from four numbers set on the school. IDs are issued only by the server, one at a time in a transaction, so they cannot collide. A transfer changes the current school and keeps the ID. A learner added in the phone app has no ID until one is given here. The list downloads as a spreadsheet for printing onto assessment sheets.
 - **Activity**: every change made in the app or the dashboard (who, when, what, from where, with the saved record), and every sign-in. Filter by person or kind of record. The People page also shows each person's last sign-in.
-- **Import**: paste rows from a spreadsheet or open a `.csv` file to add schools, educators or students in bulk. Rows that fail are reported by line; the rest are saved.
+- **Import**: paste rows from a spreadsheet or open a `.csv` file to add schools, educators or learners in bulk. Rows that fail are reported by line; the rest are saved.
 - **Avatar menu** in the navbar: Profile, Admin dashboard (admins only), Sign out.
 
 Every admin action goes through one server endpoint, `src/app/api/admin/route.ts`, which checks the caller's admin claim on every request.
@@ -115,6 +116,19 @@ The browser app is about 3.5 MB to download the first time (its code, a renderin
 ## A pinned dependency
 
 `package.json` has `"overrides": {"jwks-rsa": "3.2.0"}`. The Firebase Admin SDK's newer copy of that package loads an ES-module-only library with `require()`, which fails on Vercel ("ERR_REQUIRE_ESM" in the runtime log) and takes the whole admin server down. Remove the override only after checking `/api/admin` on a preview deployment.
+
+## MLE tools: what is built, and what is assumed
+
+Source: `../docs/Sawa MLE V2 …` (tools package, learner tracker, issue tracker). Built so far: school codes and the learner register (T3 register sheet).
+
+Working assumptions, to confirm with Sawa:
+
+- **Who keeps the register.** The tools name a "MEL Lead". Until roles are agreed, admins do it.
+- **Lengths.** Two digits each for county, sub-county, zone and school; four for the learner serial. The package marks these provisional (decision D-04). They are set in `src/lib/shared.ts` (`schoolCode`, `learnerIdFor`).
+- **Statuses.** Active and Left programme.
+- **Consent.** The package says learners are registered only after the parental consent route is confirmed (D-06). The register does not enforce or record consent.
+
+Not built yet: cycles, the learner assessment (T2), tracker flags and reports, session observation (T1), coaching card (T6), issue tracker (T7), training records (T4), government supervision (T5).
 
 ## Known gaps
 

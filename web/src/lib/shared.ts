@@ -40,7 +40,51 @@ export type School = {
   zone?: string | null;
   subCounty?: string | null;
   county?: string | null;
+  /** The four numbers that make up the Sawa school code (MLE tools, section 2.1). */
+  countyNo?: number | null;
+  subCountyNo?: number | null;
+  zoneNo?: number | null;
+  schoolNo?: number | null;
+  /** CCSCZZ-SS, built from the numbers above. Never changes once learner IDs exist. */
+  code?: string | null;
+  nextLearnerSerial?: number;
   active: boolean;
+};
+
+const two = (n: number) => String(n).padStart(2, "0");
+/** The Sawa school code, or null while any of its four numbers is missing. */
+export function schoolCode(s: {
+  countyNo?: number | null;
+  subCountyNo?: number | null;
+  zoneNo?: number | null;
+  schoolNo?: number | null;
+}) {
+  const parts = [s.countyNo, s.subCountyNo, s.zoneNo, s.schoolNo];
+  if (parts.some((n) => !Number.isInteger(n) || (n as number) < 1 || (n as number) > 99)) return null;
+  const [c, sc, z, n] = parts as number[];
+  return `${two(c)}${two(sc)}${two(z)}-${two(n)}`;
+}
+/** SS-<school code>-LLLL. The school is the one the learner first enrolled at. */
+export const learnerIdFor = (code: string, serial: number) =>
+  `SS-${code}-${String(serial).padStart(4, "0")}`;
+
+export const LEARNER_STATUSES = ["Active", "Left programme"] as const;
+
+/** One learner in the register: registered once, with an ID that never changes. */
+export type Learner = {
+  id: string;
+  learnerId: string | null;
+  serial: number | null;
+  enrolmentSchoolId: string | null;
+  /** Current school; differs from the enrolment school after a transfer. */
+  schoolId: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  sex: "F" | "M" | null;
+  yearFirstEnrolled: number | null;
+  status: string;
+  notes: string;
 };
 
 export type Person = {

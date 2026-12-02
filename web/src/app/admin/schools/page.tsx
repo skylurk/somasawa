@@ -1,9 +1,15 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/firebase";
-import type { School } from "@/lib/shared";
+import { schoolCode, type School } from "@/lib/shared";
 
-const blank: School = { id: "", name: "", tscCode: "", phone: "", zone: "", subCounty: "", county: "", active: true };
+const blank: School = { id: "", name: "", tscCode: "", phone: "", zone: "", subCounty: "", county: "", countyNo: null, subCountyNo: null, zoneNo: null, schoolNo: null, active: true };
+const numbers: [keyof School, string][] = [
+  ["countyNo", "County no."],
+  ["subCountyNo", "Sub-county no."],
+  ["zoneNo", "Zone no."],
+  ["schoolNo", "School no."],
+];
 const fields: [keyof School, string][] = [
   ["name", "School name"],
   ["tscCode", "TSC code"],
@@ -70,6 +76,7 @@ export default function Schools() {
           <thead>
             <tr>
               <th>School</th>
+              <th>School code</th>
               <th>TSC code</th>
               <th>Phone</th>
               <th>Address</th>
@@ -81,6 +88,9 @@ export default function Schools() {
               <tr key={s.id} className={s.active ? "" : "off"}>
                 <td>
                   {s.name} {!s.active && <span className="tag off">Inactivated</span>}
+                </td>
+                <td style={{ whiteSpace: "nowrap" }}>
+                  {s.code || <span className="tag off">No code</span>}
                 </td>
                 <td>{s.tscCode || "–"}</td>
                 <td>{s.phone || "–"}</td>
@@ -110,7 +120,7 @@ export default function Schools() {
             ))}
             {loaded && !schools.length && (
               <tr>
-                <td colSpan={5} className="muted">
+                <td colSpan={6} className="muted">
                   There are no schools yet.
                 </td>
               </tr>
@@ -139,6 +149,27 @@ export default function Schools() {
                 />
               </label>
             ))}
+            <div className="small" style={{ fontWeight: 500, marginBottom: 4 }}>
+              School code numbers
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10 }}>
+              {numbers.map(([key, label]) => (
+                <label className="field" key={key}>
+                  <span style={{ fontWeight: 400 }}>{label}</span>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={draft[key] == null ? "" : String(draft[key])}
+                    onChange={(e) => setDraft({ ...draft, [key]: e.target.value === "" ? null : Number(e.target.value.replace(/\D/g, "")) })}
+                  />
+                </label>
+              ))}
+            </div>
+            <p className="muted small">
+              Code: <b>{schoolCode(draft) ?? "not set"}</b>. Learner IDs start
+              with this code, so it cannot change once a learner at this school
+              has an ID. Take the numbers from the MEL master list.
+            </p>
             {error && <p className="error">{error}</p>}
             <div className="foot">
               <button type="button" className="btn ghost" onClick={() => setDraft(null)}>

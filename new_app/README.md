@@ -20,7 +20,7 @@ Working:
 - **Program coordinator admin**: school lists, school profile, add, edit, inactivate and reactivate a school; mentor lists; create an educator account in two steps (username and temporary password, then school assignment by position); edit any educator's name, contact details, position and schools; inactivate and reactivate accounts; inactivated teachers listed at the bottom of Teacher lists.
 - **Suggestions** while typing objectives and activities, drawn from the teacher's own earlier wording.
 - Everything is saved on the phone first and synced to Firebase when there is a connection.
-- 74 automated app tests (`flutter test`), 43 security-rule tests, and two on-device end-to-end tests against Firebase emulators (teacher journey, coordinator journey).
+- 74 automated app tests (`flutter test`), 45 security-rule tests, and two on-device end-to-end tests against Firebase emulators (teacher journey, coordinator journey).
 
 Not done yet:
 
@@ -142,7 +142,7 @@ With `mustChangePassword` true, the app makes the person choose their own passwo
 ```bash
 cd firebase
 npm install        # once
-npm test           # 43 tests against a local Firestore emulator
+npm test           # 45 tests against a local Firestore emulator
 ```
 
 Needs Java; Android Studio's works: `export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"`.

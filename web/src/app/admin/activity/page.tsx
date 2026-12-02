@@ -24,6 +24,8 @@ const VERBS: Record<string, string> = {
   update: "Changed",
   remove: "Removed",
   import: "Imported",
+  register: "Registered",
+  allocateId: "Gave a learner ID to",
   activate: "Activated",
   inactivate: "Inactivated",
   makeAdmin: "Gave admin access to",

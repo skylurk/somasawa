@@ -125,6 +125,27 @@ describe('admin is a separate access from coordinator', () => {
   });
 });
 
+describe('learner IDs are issued centrally', () => {
+  test('the app cannot invent, change or drop a learner ID', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'students', 'reg1'), { schoolId: 'A', firstName: 'Jane', learnerId: 'SS-010101-01-0001', serial: 1, enrolmentSchoolId: 'A' });
+    });
+    await assertFails(setDoc(doc(db('t1'), 'students', 'fake'), { schoolId: 'A', firstName: 'X', learnerId: 'SS-010101-01-0009' }));
+    await assertFails(updateDoc(doc(db('t1'), 'students', 'reg1'), { learnerId: 'SS-010101-01-0002' }));
+    await assertFails(updateDoc(doc(db('coord'), 'students', 'reg1'), { serial: 7 }));
+    await assertFails(setDoc(doc(db('t1'), 'students', 'reg1'), { schoolId: 'A', firstName: 'Jane' }));
+    await assertFails(updateDoc(doc(db('t1'), 'students', 'sA'), { learnerId: 'SS-010101-01-0003' }));
+  });
+  test('the app still adds learners without IDs and edits other details', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'students', 'reg1'), { schoolId: 'A', firstName: 'Jane', learnerId: 'SS-010101-01-0001', serial: 1, enrolmentSchoolId: 'A' });
+    });
+    await assertSucceeds(setDoc(doc(db('t1'), 'students', 'new1'), { schoolId: 'A', firstName: 'New' }));
+    await assertSucceeds(updateDoc(doc(db('t1'), 'students', 'reg1'), { firstName: 'Janet' }));
+    await assertSucceeds(updateDoc(doc(db('t1'), 'students', 'sA'), { firstName: 'Janey' }));
+  });
+});
+
 describe('the activity log and sign-in history', () => {
   const entry = (by, at = serverTimestamp()) => ({ by, at, action: 'update', collection: 'classes', docId: 'c1' });
   test('anyone signed in adds entries in their own name with the server time', async () => {

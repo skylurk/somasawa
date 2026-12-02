@@ -5,9 +5,13 @@ import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { adminAuth, adminDb } from "@/lib/server";
 import {
   ROLES,
+  LEARNER_STATUSES,
   isAcceptablePassword,
+  learnerIdFor,
   loginEmailFor,
+  schoolCode,
   schoolAssignmentError,
+  type Learner,
   type Overview,
   type Person,
   type RoleOrNone,
@@ -292,6 +296,120 @@ async function updatePerson(b: Body, me: string) {
   await record(me, "update", "educators", id, fields);
 }
 
+// ---- the learner register (MLE tool T3) --------------------------------------
+// A learner is registered once and keeps one ID for good: SS-<code of the
+// school they first enrolled at>-<serial>. IDs are only ever issued here, on
+// the server, one at a time inside a transaction, so two people registering
+// at once (or a phone working offline) can never produce the same ID.
+
+const sexOf = (v: unknown): "F" | "M" | null => {
+  const t = str(v).toLowerCase();
+  if (["f", "female", "girl"].includes(t)) return "F";
+  if (["m", "male", "boy"].includes(t)) return "M";
+  return null;
+};
+const genderOf = (sex: "F" | "M" | null) =>
+  sex === "F" ? "Female" : sex === "M" ? "Male" : null;
+
+function toLearner(id: string, d: FirebaseFirestore.DocumentData): Learner {
+  return {
+    id,
+    learnerId: d.learnerId ?? null,
+    serial: d.serial ?? null,
+    enrolmentSchoolId: d.enrolmentSchoolId ?? null,
+    schoolId: d.schoolId ?? "",
+    firstName: d.firstName ?? "",
+    middleName: d.middleName ?? "",
+    lastName: d.lastName ?? "",
+    sex: d.sex ?? sexOf(d.gender),
+    yearFirstEnrolled: d.yearFirstEnrolled ?? null,
+    status: d.status ?? (d.active === false ? "Left programme" : "Active"),
+    notes: d.notes ?? "",
+  };
+}
+
+/** Issues the next ID for a school and writes it to the learner, atomically. */
+async function issueLearnerId(
+  schoolId: string,
+  learnerRef: FirebaseFirestore.DocumentReference,
+  fields: Body,
+  me: string,
+  isNew: boolean,
+) {
+  const schoolRef = adminDb().collection("schools").doc(schoolId);
+  return adminDb().runTransaction(async (tx) => {
+    const school = (await tx.get(schoolRef)).data();
+    if (!school) throw new Refused("That school does not exist.");
+    const code = schoolCode(school);
+    if (!code) {
+      throw new Refused(
+        `${school.name} has no school code yet. Add its county, sub-county, zone and school numbers under Schools first.`,
+      );
+    }
+    const serial = Number(school.nextLearnerSerial ?? 1);
+    if (serial > 9999) throw new Refused(`${school.name} has used all 9999 learner serials.`);
+    const learnerId = learnerIdFor(code, serial);
+    tx.update(schoolRef, { nextLearnerSerial: serial + 1, ...touched(me) });
+    const data = { ...fields, learnerId, serial, enrolmentSchoolId: schoolId };
+    if (isNew) tx.set(learnerRef, { ...data, id: learnerRef.id, ...created(me) });
+    else tx.update(learnerRef, { ...data, ...touched(me) });
+    return learnerId;
+  });
+}
+
+async function registerLearner(b: Body, me: string) {
+  const schoolId = str(b.schoolId);
+  const firstName = str(b.firstName);
+  const middleName = str(b.middleName);
+  const lastName = str(b.lastName);
+  const sex = sexOf(b.sex);
+  const year = str(b.yearFirstEnrolled) ? Number(str(b.yearFirstEnrolled)) : null;
+  if (!schoolId) throw new Refused("Choose the enrolment school.");
+  if (!firstName || !lastName) throw new Refused("Enter the first and family name.");
+  if (!sex) throw new Refused("Sex must be F or M.");
+  if (year !== null && (!Number.isInteger(year) || year < 2000 || year > 2100)) {
+    throw new Refused("Write the year first enrolled as four digits, such as 2026.");
+  }
+  if (b.confirmDuplicate !== true) {
+    // Matching is by ID, never by name; this only warns about a likely
+    // second registration of the same child.
+    const same = await adminDb()
+      .collection("students")
+      .where("schoolId", "==", schoolId)
+      .where("firstName", "==", firstName)
+      .where("lastName", "==", lastName)
+      .limit(1)
+      .get();
+    if (!same.empty) {
+      const d = same.docs[0].data();
+      return { duplicate: `${firstName} ${lastName} is already registered at this school${d.learnerId ? ` as ${d.learnerId}` : ""}.` };
+    }
+  }
+  const ref = adminDb().collection("students").doc();
+  const learnerId = await issueLearnerId(
+    schoolId,
+    ref,
+    {
+      schoolId,
+      firstName,
+      middleName,
+      lastName,
+      sex,
+      gender: genderOf(sex),
+      yearFirstEnrolled: year,
+      dateOfBirth: null,
+      grade: null,
+      status: "Active",
+      notes: str(b.notes),
+      active: true,
+    },
+    me,
+    true,
+  );
+  await record(me, "register", "students", ref.id, { learnerId, schoolId, firstName, lastName });
+  return { id: ref.id, learnerId };
+}
+
 async function importRows(b: Body, me: string) {
   const kind = str(b.kind);
   const rows = Array.isArray(b.rows) ? (b.rows as Body[]) : [];
@@ -346,35 +464,23 @@ async function importRows(b: Body, me: string) {
       } else if (kind === "students") {
         const school = schoolByName.get(str(r.school).toLowerCase());
         if (!school) throw new Refused(`No school named "${str(r.school)}".`);
-        const firstName = str(r.firstName);
-        const lastName = str(r.lastName);
-        if (!firstName || !lastName) throw new Refused("Missing a name.");
-        const born = str(r.dateOfBirth);
-        if (born && !/^\d{4}-\d{2}-\d{2}$/.test(born)) {
-          throw new Refused("Write the birthdate as YYYY-MM-DD.");
-        }
-        const grade = str(r.grade) ? Number(str(r.grade)) : null;
-        if (grade !== null && !Number.isInteger(grade)) {
-          throw new Refused("Grade must be a whole number.");
-        }
-        const ref = adminDb().collection("students").doc();
-        await ref.set({
-          id: ref.id,
-          schoolId: school.id,
-          firstName,
-          lastName,
-          dateOfBirth: born ? `${born}T00:00:00.000` : null,
-          grade,
-          gender: orNull(r.gender),
-          active: true,
-          ...created(me),
+        const done = await registerLearner(
+          {
+            schoolId: school.id,
+            firstName: r.firstName,
+            middleName: r.middleName,
+            lastName: r.lastName,
+            sex: r.sex,
+            yearFirstEnrolled: r.yearFirstEnrolled,
+          },
+          me,
+        );
+        if ("duplicate" in done) throw new Refused(done.duplicate as string);
+        results.push({
+          row,
+          ok: true,
+          message: `Registered ${str(r.firstName)} ${str(r.lastName)} as ${done.learnerId}.`,
         });
-        await record(me, "import", "students", ref.id, {
-          schoolId: school.id,
-          firstName,
-          lastName,
-        });
-        results.push({ row, ok: true, message: `Added ${firstName} ${lastName}.` });
       } else {
         throw new Refused("Unknown kind of import.");
       }
@@ -482,10 +588,42 @@ async function handle(action: string, b: Body, me: string) {
       const ref = id
         ? adminDb().collection("schools").doc(id)
         : adminDb().collection("schools").doc();
+      const num = (v: unknown) => (str(v) === "" && typeof v !== "number" ? null : Number(v));
+      const numbers = {
+        countyNo: num(b.countyNo),
+        subCountyNo: num(b.subCountyNo),
+        zoneNo: num(b.zoneNo),
+        schoolNo: num(b.schoolNo),
+      };
+      const anyNumber = Object.values(numbers).some((n) => n !== null);
+      const code = schoolCode(numbers);
+      if (anyNumber && !code) {
+        throw new Refused("Enter all four code numbers (county, sub-county, zone, school), each from 1 to 99.");
+      }
+      const before = id ? (await ref.get()).data() : undefined;
+      if (before?.code && before.code !== code) {
+        // IDs already issued carry the old code; changing it would break them.
+        const issued = await adminDb()
+          .collection("students")
+          .where("enrolmentSchoolId", "==", id)
+          .limit(1)
+          .get();
+        if (!issued.empty) {
+          throw new Refused(
+            `The school code ${before.code} cannot change: learners already have IDs that start with it.`,
+          );
+        }
+      }
+      if (code) {
+        const taken = (await allSchools()).find((x) => x.id !== id && x.code === code);
+        if (taken) throw new Refused(`The code ${code} already belongs to ${taken.name}.`);
+      }
       await ref.set(
         {
           id: ref.id,
           name,
+          ...numbers,
+          code,
           tscCode: orNull(b.tscCode),
           phone: orNull(b.phone),
           zone: orNull(b.zone),
@@ -505,6 +643,62 @@ async function handle(action: string, b: Body, me: string) {
         active: b.active !== false,
       });
       return { id: ref.id };
+    }
+    case "learners": {
+      const schoolId = str(b.schoolId);
+      const base = adminDb().collection("students");
+      const snap = await (schoolId ? base.where("schoolId", "==", schoolId) : base).limit(6000).get();
+      const learners = snap.docs
+        .filter((d) => d.data().audit?.deletedBy == null)
+        .map((d) => toLearner(d.id, d.data()))
+        .sort((a, b) =>
+          (a.learnerId ?? "~" + a.lastName).localeCompare(b.learnerId ?? "~" + b.lastName),
+        );
+      return { learners, schools: await allSchools() };
+    }
+    case "registerLearner":
+      return registerLearner(b, me);
+
+    case "allocateLearnerId": {
+      // For a learner added in the app, which never issues IDs itself.
+      const ref = adminDb().collection("students").doc(str(b.id));
+      const d = (await ref.get()).data();
+      if (!d) throw new Refused("That learner does not exist.");
+      if (d.learnerId) throw new Refused(`This learner already has the ID ${d.learnerId}.`);
+      const learnerId = await issueLearnerId(d.schoolId, ref, {}, me, false);
+      await record(me, "allocateId", "students", ref.id, { learnerId, schoolId: d.schoolId });
+      return { learnerId };
+    }
+    case "updateLearner": {
+      const ref = adminDb().collection("students").doc(str(b.id));
+      if (!(await ref.get()).exists) throw new Refused("That learner does not exist.");
+      const firstName = str(b.firstName);
+      const lastName = str(b.lastName);
+      const sex = sexOf(b.sex);
+      const status = str(b.status);
+      const schoolId = str(b.schoolId);
+      if (!firstName || !lastName) throw new Refused("Enter the first and family name.");
+      if (!sex) throw new Refused("Sex must be F or M.");
+      if (!(LEARNER_STATUSES as readonly string[]).includes(status)) throw new Refused("Choose a status.");
+      if (!(await allSchools()).some((x) => x.id === schoolId)) throw new Refused("Choose the current school.");
+      const year = str(b.yearFirstEnrolled) ? Number(str(b.yearFirstEnrolled)) : null;
+      // The ID, serial and enrolment school are never changed here: a learner
+      // who transfers keeps their ID and only the current school moves.
+      const fields = {
+        firstName,
+        middleName: str(b.middleName),
+        lastName,
+        sex,
+        gender: genderOf(sex),
+        yearFirstEnrolled: year,
+        schoolId,
+        status,
+        active: status === "Active",
+        notes: str(b.notes),
+      };
+      await ref.update({ ...fields, ...touched(me) });
+      await record(me, "update", "students", ref.id, fields);
+      return {};
     }
     case "activity": {
       // Newest first. Filters are applied here, on at most the latest 1000

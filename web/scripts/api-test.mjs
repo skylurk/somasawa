@@ -141,13 +141,64 @@ await step("import: good rows are saved, bad rows are reported by line", async (
   ] });
   assert.deepEqual(e.results.map((x) => x.ok), [true, true, false, false]);
   assert.equal(e.results[2].row, 4);
-  const st = await call(admin, "import", { kind: "students", rows: [
-    { firstName: "Jane", lastName: "Doe", school: `Alpha ${tag}`, grade: "4", gender: "Female", dateOfBirth: "2016-03-14" },
-    { firstName: "Bad", lastName: "Date", school: `Alpha ${tag}`, dateOfBirth: "14/03/2016" },
-  ] });
-  assert.deepEqual(st.results.map((x) => x.ok), [true, false]);
-  const saved = await getFirestore().collection("students").where("schoolId", "==", schoolId).get();
-  assert.equal(saved.docs[0].data().grade, 4);
+  // Learners cannot be imported into a school that has no code yet.
+  const noCode = await call(admin, "import", { kind: "students", rows: [{ school: `Alpha ${tag}`, firstName: "Jane", lastName: "Doe", sex: "F" }] });
+  assert.deepEqual(noCode.results.map((x) => x.ok), [false]);
+});
+const n = Number.parseInt(tag.slice(0, 2), 16) % 90 + 1, n2 = Number.parseInt(tag.slice(2, 4), 16) % 90 + 1;
+const code = `${String(n).padStart(2, "0")}${String(n2).padStart(2, "0")}07-03`;
+let jane;
+await step("a school code needs all four numbers and must be unique", async () => {
+  const base = { id: schoolId, name: `Alpha ${tag}` };
+  assert.equal((await call(admin, "saveSchool", { ...base, countyNo: n, subCountyNo: n2 })).status, 400);
+  assert.equal((await call(admin, "saveSchool", { ...base, countyNo: n, subCountyNo: n2, zoneNo: 7, schoolNo: 3 })).status, 200);
+  assert.equal((await getFirestore().collection("schools").doc(schoolId).get()).data().code, code);
+  assert.equal((await call(admin, "saveSchool", { id: school2, name: `Beta ${tag}`, countyNo: n, subCountyNo: n2, zoneNo: 7, schoolNo: 3 })).status, 400);
+  assert.equal((await call(admin, "saveSchool", { id: school2, name: `Beta ${tag}`, countyNo: n, subCountyNo: n2, zoneNo: 7, schoolNo: 4 })).status, 200);
+});
+await step("registering issues IDs in order; a likely duplicate is warned about first", async () => {
+  const base = { schoolId, firstName: "Jane", middleName: "A", lastName: "Doe", sex: "F", yearFirstEnrolled: "2026" };
+  const a = await call(admin, "registerLearner", base);
+  assert.equal(a.learnerId, `SS-${code}-0001`); jane = a.id;
+  const dup = await call(admin, "registerLearner", base);
+  assert.ok(dup.duplicate && !dup.learnerId);
+  const again = await call(admin, "registerLearner", { ...base, confirmDuplicate: true });
+  assert.equal(again.learnerId, `SS-${code}-0002`);
+  assert.equal((await call(admin, "registerLearner", { ...base, firstName: "No", sex: "x" })).status, 400);
+});
+await step("ten people registering at the same moment get ten different IDs", async () => {
+  const all = await Promise.all([...Array(10)].map((_, i) =>
+    call(admin, "registerLearner", { schoolId, firstName: `Rush${i}`, lastName: "Hour", sex: i % 2 ? "M" : "F" })));
+  const ids = all.map((r) => r.learnerId);
+  assert.ok(ids.every(Boolean), JSON.stringify(all.map((r) => r.error)));
+  assert.equal(new Set(ids).size, 10);
+  assert.deepEqual([...ids].sort(), [...Array(10)].map((_, i) => `SS-${code}-${String(i + 3).padStart(4, "0")}`));
+});
+await step("a learner added in the app gets an ID here, once", async () => {
+  const ref = getFirestore().collection("students").doc();
+  await ref.set({ id: ref.id, schoolId, firstName: "App", lastName: "Added", gender: "Male", active: true });
+  const r = await call(admin, "allocateLearnerId", { id: ref.id });
+  assert.equal(r.learnerId, `SS-${code}-0013`);
+  assert.equal((await call(admin, "allocateLearnerId", { id: ref.id })).status, 400);
+});
+await step("a transfer keeps the ID; the code is locked once IDs exist", async () => {
+  assert.equal((await call(admin, "updateLearner", { id: jane, firstName: "Jane", lastName: "Doe", sex: "F", status: "Active", schoolId: school2 })).status, 200);
+  const d = (await getFirestore().collection("students").doc(jane).get()).data();
+  assert.equal(d.learnerId, `SS-${code}-0001`); assert.equal(d.schoolId, school2); assert.equal(d.enrolmentSchoolId, schoolId);
+  assert.equal((await call(admin, "saveSchool", { id: schoolId, name: `Alpha ${tag}`, countyNo: n, subCountyNo: n2, zoneNo: 8, schoolNo: 3 })).status, 400);
+  assert.equal((await call(admin, "updateLearner", { id: jane, firstName: "Jane", lastName: "Doe", sex: "F", status: "Left programme", schoolId: school2 })).status, 200);
+  assert.equal((await getFirestore().collection("students").doc(jane).get()).data().active, false);
+});
+await step("importing learners registers them; duplicates and bad rows are reported", async () => {
+  const r = await call(admin, "import", { kind: "students", rows: [
+    { school: `Alpha ${tag}`, firstName: "Imp", middleName: "", lastName: "Orted", sex: "M", yearFirstEnrolled: "2025" },
+    { school: `Alpha ${tag}`, firstName: "Imp", lastName: "Orted", sex: "M" },
+    { school: `Alpha ${tag}`, firstName: "Bad", lastName: "Sex", sex: "" },
+    { school: "Nowhere", firstName: "A", lastName: "B", sex: "F" } ] });
+  assert.deepEqual(r.results.map((x) => x.ok), [true, false, false, false]);
+  assert.ok(r.results[0].message.includes(`SS-${code}-0014`));
+  const list = await call(admin, "learners", { schoolId });
+  assert.ok(list.learners.every((l) => l.learnerId) && list.learners.length >= 13);
 });
 await step("every admin action is in the activity log, without passwords", async () => {
   const r = await call(admin, "activity");
@@ -155,7 +206,7 @@ await step("every admin action is in the activity log, without passwords", async
   const mine = r.entries.filter((e) => e.by === boss.uid);
   const did = (action, collection) => mine.some((e) => e.action === action && e.collection === collection);
   for (const [a, c] of [["create", "educators"], ["update", "educators"], ["makeAdmin", "educators"], ["removeAdmin", "educators"],
-    ["resetPassword", "educators"], ["inactivate", "educators"], ["activate", "educators"], ["create", "schools"], ["import", "students"]]) {
+    ["resetPassword", "educators"], ["inactivate", "educators"], ["activate", "educators"], ["create", "schools"], ["register", "students"], ["allocateId", "students"]]) {
     assert.ok(did(a, c), `${a} ${c} is logged`);
   }
   assert.ok(mine.every((e) => e.at && e.platform === "admin"));

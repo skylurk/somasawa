@@ -17,10 +17,10 @@ const kinds = {
     help: "role is Teacher, Lead teacher, Mentor or Program coordinator. schools holds school names exactly as they appear under Schools; separate several with a semicolon. The password is temporary and at least 8 characters.",
   },
   students: {
-    label: "Students",
-    columns: ["firstName", "lastName", "school", "grade", "gender", "dateOfBirth"],
-    sample: "firstName,lastName,school,grade,gender,dateOfBirth\nJane,Doe,Kodiaga,4,Female,2016-03-14",
-    help: "school is the school's name. dateOfBirth is written YYYY-MM-DD. grade, gender and dateOfBirth may be left empty.",
+    label: "Learners",
+    columns: ["school", "firstName", "middleName", "lastName", "sex", "yearFirstEnrolled"],
+    sample: "school,firstName,middleName,lastName,sex,yearFirstEnrolled\nKodiaga,Jane,Achieng,Doe,F,2026\nKodiaga,John,,Smith,M,2025",
+    help: "Each row is registered and given a learner ID. school is the school's name and must already have its school code. sex is F or M. middleName and yearFirstEnrolled may be left empty. A learner already registered at that school under the same name is skipped and reported.",
   },
 } as const;
 type Kind = keyof typeof kinds;

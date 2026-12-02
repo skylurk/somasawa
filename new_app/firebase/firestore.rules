@@ -97,8 +97,15 @@ service cloud.firestore {
 
     match /students/{studentId} {
       allow read: if seesSchool(resource.data.schoolId);
-      allow create: if seesSchool(request.resource.data.schoolId);
-      allow update: if seesSchool(resource.data.schoolId) && keeps('schoolId');
+      allow create: if seesSchool(request.resource.data.schoolId)
+        && !('learnerId' in request.resource.data);
+      // A learner's ID is issued once by the admin site's server and never
+      // changes; the app cannot set, alter or drop it. Moving a learner to
+      // another school is also done there.
+      allow update: if seesSchool(resource.data.schoolId) && keeps('schoolId')
+        && request.resource.data.get('learnerId', null) == resource.data.get('learnerId', null)
+        && request.resource.data.get('serial', null) == resource.data.get('serial', null)
+        && request.resource.data.get('enrolmentSchoolId', null) == resource.data.get('enrolmentSchoolId', null);
       allow delete: if false;
     }
 
