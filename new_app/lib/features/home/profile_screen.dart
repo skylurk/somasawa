@@ -9,6 +9,11 @@ import '../../core/widgets/app_card.dart';
 import '../../core/widgets/header_scaffold.dart';
 import '../../domain/models/models.dart';
 import '../../data/auth_repository.dart';
+
+import 'package:go_router/go_router.dart';
+
+import '../../data/teaching_providers.dart';
+import '../observation/observation_screens.dart';
 import '../auth/auth_controller.dart';
 import '../common/text_entry.dart';
 
@@ -150,6 +155,15 @@ class ProfileScreen extends ConsumerWidget {
               ],
             ),
           ),
+          if ((ref.watch(myObservationsProvider).value ?? const [])
+              .isNotEmpty) ...[
+            const SizedBox(height: 28),
+            Text('My coaching records', style: AppText.h6()),
+            ObservationList(
+              items: ref.watch(myObservationsProvider).value!,
+              onOpen: (o) => context.go('/home/profile/coaching/${o.id}'),
+            ),
+          ],
           // The admin website, for people with admin access. It lives on the
           // same site as the browser version of the app.
           if (kIsWeb && (ref.watch(isAdminProvider).value ?? false)) ...[

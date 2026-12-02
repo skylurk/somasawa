@@ -20,6 +20,7 @@ abstract final class Col {
   static const progressNotes = 'progressNotes';
   static const comments = 'comments';
   static const notifications = 'notifications';
+  static const observations = 'observations';
 }
 
 /// The storage the app writes through. It is shaped like Firestore on

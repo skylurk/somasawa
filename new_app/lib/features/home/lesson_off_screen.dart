@@ -46,6 +46,8 @@ class _LessonOffScreenState extends ConsumerState<LessonOffScreen> {
     final picked = await showDateRangePicker(
       context: context,
       firstDate: today,
+      // The picker opens on, and highlights, the app's "today".
+      currentDate: today,
       lastDate: DateTime(today.year + 1, today.month, today.day),
       initialDateRange: _range,
       helpText: 'Select date(s)',

@@ -11,6 +11,7 @@ import '../../data/teaching_providers.dart';
 import '../../domain/models/models.dart';
 import '../auth/auth_controller.dart';
 import '../common/student_picker.dart';
+import '../observation/observation_screens.dart';
 import 'admin_common.dart';
 
 /// Figma: "Lead teacher / Managing teachers / Teacher lists" and the mentor
@@ -221,6 +222,7 @@ class TeacherProfileScreen extends ConsumerWidget {
               onPressed: () => context.go('/home/admin/educators/$teacherId'),
             ),
           ],
+          ..._observations(context, ref, teacher, schools),
           const SizedBox(height: 24),
           // Hidden when the teacher has no current class, per the designs.
           if (classes.isNotEmpty) ...[
@@ -274,4 +276,42 @@ class TeacherProfileScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Observing a lesson and the teacher's past observations, for the people
+/// who may observe (Sawa mentors and coordinators).
+List<Widget> _observations(
+  BuildContext context,
+  WidgetRef ref,
+  Educator teacher,
+  Map<String, School> schools,
+) {
+  final me = ref.watch(currentEducatorProvider);
+  final schoolId = teacher.schoolIds.where(schools.containsKey).firstOrNull;
+  if (me == null || schoolId == null || !canObserve(me)) return const [];
+  final past =
+      ref
+          .watch(
+            observationsProvider((teacherId: teacher.id, schoolId: schoolId)),
+          )
+          .value ??
+      const <Observation>[];
+  return [
+    const SizedBox(height: 16),
+    FilledButton(
+      key: const Key('teacher-observe'),
+      onPressed: () => context.go('/home/admin/teachers/${teacher.id}/observe'),
+      child: const Text('Observe a lesson'),
+    ),
+    if (past.isNotEmpty) ...[
+      const SizedBox(height: 24),
+      Text('Observations', style: AppText.h6()),
+      ObservationList(
+        items: past,
+        onOpen: (o) => context.go(
+          '/home/admin/teachers/${teacher.id}/observations/${o.id}',
+        ),
+      ),
+    ],
+  ];
 }

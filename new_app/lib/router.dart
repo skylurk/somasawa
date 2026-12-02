@@ -27,6 +27,7 @@ import 'features/home/home_screen.dart';
 import 'features/home/lesson_off_screen.dart';
 import 'features/home/notifications_screen.dart';
 import 'features/home/profile_screen.dart';
+import 'features/observation/observation_screens.dart';
 import 'features/shell/app_shell.dart';
 import 'features/student/roster_screen.dart';
 import 'features/student/student_profile_screen.dart';
@@ -101,6 +102,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'profile',
                     builder: (_, _) => const ProfileScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'coaching/:obsId',
+                        builder: (_, s) => ObservationViewScreen(
+                          observationId: s.pathParameters['obsId']!,
+                        ),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'admin',
@@ -171,6 +180,21 @@ final routerProvider = Provider<GoRouter>((ref) {
                             builder: (_, s) => TeacherProfileScreen(
                               teacherId: s.pathParameters['id']!,
                             ),
+                            routes: [
+                              GoRoute(
+                                path: 'observe',
+                                builder: (_, s) => ObservationFormScreen(
+                                  teacherId: s.pathParameters['id']!,
+                                ),
+                              ),
+                              GoRoute(
+                                path: 'observations/:obsId',
+                                builder: (_, s) => ObservationViewScreen(
+                                  teacherId: s.pathParameters['id']!,
+                                  observationId: s.pathParameters['obsId']!,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),

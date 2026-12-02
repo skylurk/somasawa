@@ -455,6 +455,53 @@ class TeachingRepository {
           n.id: {...n.toMap(), 'read': true},
       });
 
+  // ---- session observation and coaching (MLE tools T1 and T6) --------------
+
+  /// A teacher's observations, newest first. Supervisors must name the
+  /// school too, so the security rules can see they are allowed.
+  Stream<List<Observation>> observationsOf(
+    String teacherId, {
+    String? schoolId,
+  }) => _store
+      .watch(
+        Col.observations,
+        where: {'teacherId': teacherId, 'schoolId': ?schoolId},
+      )
+      .map(
+        (docs) =>
+            docs.map(Observation.new).toList()
+              ..sort((a, b) => b.date.compareTo(a.date)),
+      );
+
+  /// One observation per teacher per day; saving again that day replaces
+  /// it. The teacher is told a record about them was submitted.
+  static String observationId(String teacherId, DateTime day) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    return 'obs_${teacherId}_${day.year}${two(day.month)}${two(day.day)}';
+  }
+
+  Future<void> saveObservation(
+    Json data, {
+    required Educator observer,
+    required DateTime now,
+  }) async {
+    final id = data['id'] as String;
+    await _store.put(Col.observations, id, data);
+    await _store.put(
+      Col.notifications,
+      newId(),
+      AppNotification(
+        id: '',
+        recipientId: data['teacherId'] as String,
+        senderId: observer.id,
+        title: '${observer.fullName} recorded a lesson observation',
+        body: 'See the feedback and agreed actions in your profile.',
+        createdAt: now,
+        link: '/home/profile/coaching/$id',
+      ).toMap(),
+    );
+  }
+
   // ---- supervisors ---------------------------------------------------------
 
   /// Every class of a school that is not archived, newest first.

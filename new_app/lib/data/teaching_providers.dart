@@ -87,6 +87,24 @@ final schoolClassesProvider = StreamProvider.family<List<SchoolClass>, String>(
       ref.watch(teachingRepositoryProvider).classesOfSchool(schoolId),
 );
 
+/// A teacher's observations as a supervisor of [schoolId] sees them.
+final observationsProvider =
+    StreamProvider.family<
+      List<Observation>,
+      ({String teacherId, String schoolId})
+    >(
+      (ref, key) => ref
+          .watch(teachingRepositoryProvider)
+          .observationsOf(key.teacherId, schoolId: key.schoolId),
+    );
+
+/// The signed-in educator's own observation and coaching records.
+final myObservationsProvider = StreamProvider<List<Observation>>((ref) {
+  final e = ref.watch(currentEducatorProvider);
+  if (e == null) return Stream.value(const []);
+  return ref.watch(teachingRepositoryProvider).observationsOf(e.id);
+});
+
 final schoolLessonOffProvider =
     StreamProvider.family<List<LessonOffRequest>, String>(
       (ref, schoolId) =>

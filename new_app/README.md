@@ -20,7 +20,7 @@ Working:
 - **Program coordinator admin**: school lists, school profile, add, edit, inactivate and reactivate a school; mentor lists; create an educator account in two steps (username and temporary password, then school assignment by position); edit any educator's name, contact details, position and schools; inactivate and reactivate accounts; inactivated teachers listed at the bottom of Teacher lists.
 - **Suggestions** while typing objectives and activities, drawn from the teacher's own earlier wording.
 - Everything is saved on the phone first and synced to Firebase when there is a connection.
-- 74 automated app tests (`flutter test`), 49 security-rule tests, and two on-device end-to-end tests against Firebase emulators (teacher journey, coordinator journey).
+- 82 automated app tests (`flutter test`), 53 security-rule tests, and two on-device end-to-end tests against Firebase emulators (teacher journey, coordinator journey).
 
 Not done yet:
 
@@ -52,6 +52,16 @@ Every record the app saves to Firebase carries an `audit` field (created by and 
 - **Protection.** The rules let anyone signed in add log entries in their own name with the server time, let only admins read them, and let nobody change or delete them.
 - **Limits.** The `audit` field on a record is written by the app and is a convenience; the log is the record of truth. Changes made by app versions before 1.0.1 are not logged, and those versions still erase what they delete. Failed sign-in attempts are not recorded. The on-phone development backend (`BACKEND=local`) does none of this.
 - **Cost.** Each save is now two writes. The free Firebase plan allows 20,000 writes a day.
+
+## Session observation and coaching (MLE tools T1 and T6)
+
+A Sawa mentor or program coordinator opens a teacher's profile (admin menu, Teacher lists) and taps **Observe a lesson**. The form follows the tools package, section 3: cover and snapshots during the lesson, then the 14 teacher-practice items, 11 learner-behaviour items and the fidelity block for the session type, then the coaching record. Lead teachers (in-school mentors) are not offered it.
+
+- The form and its scoring are in `lib/domain/models/observation.dart`; the screens in `lib/features/observation/`. Scoring is checked by `test/observation_test.dart` against the package's rules: NA items leave both points and maximum, a domain needs 2 applicable items, the standard is 75% of applicable Section C points with no rounding and needs 10 of 14 items, and an activity that needs no materials makes TP3, TP6, LB9 and TC4 NA.
+- One record per teacher per day in `observations`, id `obs_<teacher>_<yyyymmdd>`. The teacher is notified and sees the result and coaching record under **My coaching records** on their profile; they do not see the issue flag.
+- Works offline like the rest of the app.
+
+Assumptions to confirm: teacher IDs (`SS-T-0001`) and observer IDs are not issued yet, so records are keyed by account; the cycle is typed as text; "QA Lead" is not a separate position, so coordinators stand in; an issue flagged here is stored on the record but there is no issue tracker (T7) to receive it yet; the item anchors shown are the "score of 2" descriptions, not the full manual in section 10.
 
 ## Browser and admin site
 
@@ -87,13 +97,13 @@ The app runs on one of three backends, chosen when it is built:
 
 ## Release
 
-Signed release files are in `release/` (not in git), named by version. The current one is 1.0.1, the first that logs changes and sign-ins and separates admin from coordinator:
+Signed release files are in `release/` (not in git), named by version. The current one is 1.0.2, which adds the session observation and coaching record:
 
 | File | Use |
 | --- | --- |
-| `SomaSawa-1.0.1.apk` | Install directly on any Android phone (Android 7 or newer) |
-| `SomaSawa-1.0.1-arm64.apk` | Smaller file for recent phones |
-| `SomaSawa-1.0.1-playstore.aab` | Upload to the Play Store |
+| `SomaSawa-1.0.2.apk` | Install directly on any Android phone (Android 7 or newer) |
+| `SomaSawa-1.0.2-arm64.apk` | Smaller file for recent phones |
+| `SomaSawa-1.0.2-playstore.aab` | Upload to the Play Store |
 
 To build them again, raise `version:` in `pubspec.yaml` first (the number after `+` must go up for every Play Store upload), then:
 
@@ -142,7 +152,7 @@ With `mustChangePassword` true, the app makes the person choose their own passwo
 ```bash
 cd firebase
 npm install        # once
-npm test           # 49 tests against a local Firestore emulator
+npm test           # 53 tests against a local Firestore emulator
 ```
 
 Needs Java; Android Studio's works: `export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"`.

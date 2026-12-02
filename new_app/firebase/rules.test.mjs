@@ -182,6 +182,42 @@ describe('cycle assessments', () => {
   });
 });
 
+describe('session observations', () => {
+  const obs = (extra = {}) => ({ teacherId: 't1', schoolId: 'A', observerId: 'mentorAB', sessionType: 'CT-LIT', scores: { TP1: '2' }, ...extra });
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'observations', 'o1'), obs());
+    });
+  });
+  test('a mentor or coordinator observes a teacher at a school they see', async () => {
+    await assertSucceeds(setDoc(doc(db('mentorAB'), 'observations', 'new'), obs()));
+    await assertSucceeds(setDoc(doc(db('coord'), 'observations', 'new2'), obs({ observerId: 'coord' })));
+    await assertSucceeds(updateDoc(doc(db('mentorAB'), 'observations', 'o1'), { scores: { TP1: '3' } }));
+  });
+  test('not a lead teacher, a teacher, another school\'s mentor, or in someone else\'s name', async () => {
+    await assertFails(setDoc(doc(db('leadA'), 'observations', 'x'), obs({ observerId: 'leadA' })));
+    await assertFails(setDoc(doc(db('t2'), 'observations', 'x'), obs({ observerId: 't2' })));
+    await assertFails(setDoc(doc(db('mentorB'), 'observations', 'x'), obs({ observerId: 'mentorB' })));
+    await assertFails(setDoc(doc(db('mentorAB'), 'observations', 'x'), obs({ observerId: 'coord' })));
+    // The school named must be the teacher's school.
+    await assertFails(setDoc(doc(db('mentorAB'), 'observations', 'x'), obs({ schoolId: 'B' })));
+  });
+  test('the teacher reads their own; supervisors of the school read it; others do not', async () => {
+    await assertSucceeds(getDocs(query(collection(db('t1'), 'observations'), where('teacherId', '==', 't1'))));
+    await assertSucceeds(getDocs(query(collection(db('mentorAB'), 'observations'), where('teacherId', '==', 't1'), where('schoolId', '==', 'A'))));
+    await assertSucceeds(getDoc(doc(db('leadA'), 'observations', 'o1')));
+    await assertFails(getDoc(doc(db('t2'), 'observations', 'o1')));
+    await assertFails(getDoc(doc(db('mentorB'), 'observations', 'o1')));
+    await assertFails(getDocs(query(collection(db('t2'), 'observations'), where('teacherId', '==', 't1'))));
+  });
+  test('only the observer corrects a record; nobody moves or deletes it', async () => {
+    await assertFails(updateDoc(doc(db('t1'), 'observations', 'o1'), { scores: { TP1: '3' } }));
+    await assertFails(updateDoc(doc(db('coord'), 'observations', 'o1'), { scores: { TP1: '3' } }));
+    await assertFails(updateDoc(doc(db('mentorAB'), 'observations', 'o1'), { teacherId: 't2' }));
+    await assertFails(deleteDoc(doc(db('mentorAB'), 'observations', 'o1')));
+  });
+});
+
 describe('the activity log and sign-in history', () => {
   const entry = (by, at = serverTimestamp()) => ({ by, at, action: 'update', collection: 'classes', docId: 'c1' });
   test('anyone signed in adds entries in their own name with the server time', async () => {

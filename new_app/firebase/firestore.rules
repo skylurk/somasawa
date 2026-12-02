@@ -234,6 +234,29 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // ---- session observation and coaching (MLE tools T1 and T6) ---------------
+
+    // Lessons are observed by Sawa mentors and program coordinators at
+    // schools they see; a lead teacher (an in-school mentor) does not
+    // observe. The teacher reads their own records. Only the observer may
+    // correct a record, and nothing is deleted.
+    match /observations/{id} {
+      function mayObserve() {
+        return active() && me().role in ['mentor', 'programCoordinator'];
+      }
+      allow read: if active() && (
+        resource.data.teacherId == request.auth.uid
+        || (isSupervisor() && seesSchool(resource.data.schoolId)));
+      allow create: if mayObserve() && seesSchool(request.resource.data.schoolId)
+        && request.resource.data.observerId == request.auth.uid
+        && request.resource.data.teacherId != request.auth.uid
+        && request.resource.data.schoolId
+             in get(/databases/$(database)/documents/educators/$(request.resource.data.teacherId)).data.schoolIds;
+      allow update: if mayObserve() && resource.data.observerId == request.auth.uid
+        && keeps('teacherId') && keeps('schoolId') && keeps('observerId');
+      allow delete: if false;
+    }
+
     // ---- who did what, and when ---------------------------------------------
     //
     // Entries can only be added, only in your own name, and only with the
